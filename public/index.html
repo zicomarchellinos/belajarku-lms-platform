@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BelajarKu — Platform Kursus Online (LMS)</title>
+<meta name="description" content="BelajarKu: LMS kursus online Indonesia — Programming, Data, Desain, Bisnis, Bahasa. Topik, kuis, tugas, gradebook, dan sertifikat digital terverifikasi.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230f6cbf'/%3E%3Cpath d='M22 30 L50 20 L78 30 L78 72 L50 62 L22 72 Z' fill='%23fff'/%3E%3Cpath d='M50 20 L50 62' stroke='%230f6cbf' stroke-width='5'/%3E%3C/svg%3E">
+</head>
+<body>
+<!-- Moodle-style top navbar -->
+<header class="navbar">
+  <button id="drawerToggle" class="nav-icon-btn" type="button" aria-label="Toggle navigation drawer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#0f6cbf"/><path d="M22 30 L50 20 L78 30 L78 72 L50 62 L22 72 Z" fill="#fff"/><path d="M50 20 L50 62" stroke="#0f6cbf" stroke-width="5"/></svg>
+    </span>
+    <span class="brand-name">BelajarKu</span>
+  </a>
+  <nav class="primary-nav" aria-label="Primary">
+    <a href="#/" data-nav="home" data-i18n="home">Home</a>
+    <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
+    <a href="#/dashboard" data-nav="mycourses" data-i18n="myCourses">My courses</a>
+    <a href="#/kursus" data-nav="catalog" data-i18n="catalog">Katalog Kursus</a>
+  </nav>
+  <div class="navbar-right">
+    <form id="navSearch" class="nav-search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="navSearchInput" type="search" data-i18n-ph="searchPlaceholder" placeholder="Search courses" autocomplete="off" aria-label="Search courses">
+    </form>
+    <button id="bellBtn" class="nav-icon-btn" type="button" aria-label="Notifications" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 3h16zM10 21a2.2 2.2 0 004 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span id="bellBadge" class="badge" hidden>0</span>
+    </button>
+    <button id="msgBtn" class="nav-icon-btn" type="button" aria-label="Messages" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" class="active">ID</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <div id="authArea" class="auth-area"></div>
+  </div>
+</header>
+
+<div class="page-wrap">
+  <!-- Moodle-style left navigation drawer -->
+  <aside id="drawer" class="drawer" aria-label="Navigation">
+    <nav id="drawerNav" class="drawer-nav"></nav>
+  </aside>
+  <main id="view" class="main-region"><div class="loading">Memuat BelajarKu…</div></main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span><b>BelajarKu</b> · <span data-i18n="footerTag">BelajarKu — platform kursus online fiktif untuk portofolio.</span></span>
+    <span class="footer-links">
+      <a href="#/kursus" data-i18n="catalog">Katalog Kursus</a>
+      <a href="#/verifikasi" data-i18n="verifyTitle">Verifikasi Sertifikat</a>
+      <a href="#/masuk" data-i18n="login">Masuk</a>
+    </span>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

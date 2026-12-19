@@ -1,0 +1,52 @@
+/* ChainlyID demo SSO — navy/gold branding (original, simulated IdP). */
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(800px 500px at 85% -10%,rgba(245,197,66,.35),transparent 60%),
+    linear-gradient(140deg,#071633,#0B1F4A 55%,#132c63);min-height:100vh;color:#fff;
+  display:grid;place-items:center;padding:24px 16px}
+.sso-card{background:#fff;color:#131a2e;border-radius:18px;max-width:440px;width:100%;
+  padding:36px 34px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.brand{text-align:center;margin-bottom:8px}
+.brand-mark{width:64px;height:64px;margin:0 auto 12px;border-radius:18px;
+  background:linear-gradient(140deg,#0B1F4A,#1c3a7d);display:grid;place-items:center;
+  color:#F5C542;font-size:30px;font-weight:900;box-shadow:0 10px 24px rgba(11,31,74,.4)}
+.brand h1{margin:0;font-size:27px;color:#0B1F4A;letter-spacing:-.02em}
+.brand h1 em{font-style:normal;color:#c99612}
+.brand p{margin:6px 0 0;color:#66708a;font-size:14.5px}
+.app-line{text-align:center;background:#f4f6fb;border:1px solid #e4e8f2;border-radius:10px;
+  padding:11px 14px;font-size:14px;margin:20px 0}
+.app-line b{color:#0B1F4A}
+.tabs{display:flex;background:#eef1f8;border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:999px;font-weight:700;color:#66708a;cursor:pointer}
+.tabs button.active{background:#0B1F4A;color:#fff}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:#0B1F4A}
+.field input{width:100%;border:1.5px solid #d7dce8;border-radius:10px;padding:12px 14px;outline:0;font:inherit}
+.field input:focus{border-color:#c99612;box-shadow:0 0 0 3px rgba(245,197,66,.3)}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px;font-weight:800;
+  font-size:15.5px;cursor:pointer;text-align:center}
+.btn-gold{background:linear-gradient(135deg,#F5C542,#d9a514);color:#0B1F4A;box-shadow:0 8px 20px rgba(217,165,20,.4)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-ghost{background:#eef1f8;color:#0B1F4A;margin-top:10px}
+.demo-hint{background:#fff8e8;border:1.5px dashed #e3c878;border-radius:12px;padding:12px 15px;
+  font-size:13.5px;margin-top:18px;color:#6b5200}
+.error{background:#fdecea;border:1px solid #f3b8b0;color:#8c1d10;border-radius:10px;
+  padding:11px 14px;font-size:14px;margin-bottom:14px}
+.scopes{list-style:none;margin:16px 0;padding:0;display:grid;gap:11px}
+.scopes li{display:flex;gap:12px;align-items:flex-start;background:#f8f9fc;border:1px solid #e4e8f2;
+  border-radius:12px;padding:13px 15px}
+.scopes .ic{width:36px;height:36px;border-radius:10px;background:#0B1F4A;color:#F5C542;
+  display:grid;place-items:center;font-weight:900;flex:none}
+.scopes b{display:block}
+.scopes span{color:#66708a;font-size:13.5px}
+.account-line{display:flex;gap:12px;align-items:center;margin:16px 0}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0B1F4A,#c99612);
+  color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.account-line small{color:#66708a;display:block}
+.foot-note{text-align:center;color:#98a2bc;font-size:12.5px;margin-top:20px;line-height:1.55}
+.spinner{width:44px;height:44px;border-radius:50%;border:5px solid rgba(255,255,255,.25);
+  border-top-color:#F5C542;margin:0 auto 18px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.callback-box{text-align:center;color:#fff}
+.callback-box h1{color:#fff}
+.callback-box p{color:#b9c6e8}
