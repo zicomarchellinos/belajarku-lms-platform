@@ -1,0 +1,2707 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="BelajarKu — demo platform kursus online (LMS): katalog kursus, belajar dengan video dan kurikulum, kuis, tugas, sertifikat, dashboard siswa, mentor, dan admin. Data simulasi di browser.">
+<meta name="theme-color" content="#0B1F4A">
+<title>BelajarKu — Platform Kursus Online (Demo Live)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F4A'/%3E%3Cpath d='M32 13 57 24 32 35 7 24Z' fill='%23F5B301'/%3E%3Cpath d='M18 30v11c0 4.5 6.3 8 14 8s14-3.5 14-8V30L32 37Z' fill='white'/%3E%3Cpath d='M52 26v13' stroke='%238B5CF6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0B1F4A; --navy2:#14306B; --violet:#7C3AED; --violet-soft:#EFE9FE;
+  --amber:#F5B301; --amber-soft:#FFF4D6; --bg:#F4F6FB; --card:#fff; --ink:#101828;
+  --muted:#5B6B82; --line:rgba(11,31,74,.11); --green:#14804A; --green-bg:#E6F6EC;
+  --red:#C81E1E; --red-bg:#FDECEC; --blue:#0A5FD7; --blue-bg:#E7F0FE;
+  --radius:18px; --shadow:0 8px 28px rgba(11,31,74,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--navy2)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid rgba(124,58,237,.55);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+h1,h2,h3{color:var(--navy);letter-spacing:-.02em}
+h2{font-size:1.5rem;margin:0 0 6px} h3{font-size:1.05rem;margin:0 0 8px}
+
+/* ===== Top nav ala platform e-learning ===== */
+header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);
+  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;cursor:pointer;background:none;border:0;padding:0}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--violet));display:grid;place-items:center;flex:none}
+.brand em{font-style:normal;color:var(--violet)}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:#7A5E00;
+  font-size:.7rem;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.nav-search{flex:1 1 260px;max-width:460px;display:flex;align-items:center;gap:8px;background:#fff;
+  border:1.5px solid var(--line);border-radius:999px;padding:8px 16px}
+.nav-search input{border:0;outline:0;flex:1;min-width:0;background:transparent;font-size:.95rem}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav-links button{background:none;border:0;color:var(--navy);font-weight:600;font-size:.93rem;
+  padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.nav-links button:hover{background:rgba(124,58,237,.09)}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;display:grid;place-items:center;cursor:pointer;font-size:1.05rem;flex:none}
+.icon-btn .dot{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:.65rem;
+  font-weight:800;min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--amber));
+  color:#fff;font-weight:800;display:grid;place-items:center;flex:none;border:2px solid #fff;box-shadow:var(--shadow)}
+.seg{display:flex;background:rgba(11,31,74,.09);border-radius:999px;padding:3px;flex:none}
+.seg button{border:0;background:transparent;color:var(--navy);font-weight:700;font-size:.83rem;
+  padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 5px rgba(11,31,74,.2)}
+.catbar{background:#fff;border-bottom:1px solid var(--line)}
+.catbar .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+.catbar .wrap::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:600;
+  font-size:.88rem;padding:7px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--violet)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Demo banner */
+.banner{background:var(--navy);color:#D9E4F7}
+.banner .wrap{display:flex;gap:12px;align-items:center;padding-top:11px;padding-bottom:11px;font-size:.9rem;flex-wrap:wrap}
+.banner strong{color:#fff}
+.banner .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.banner a{color:#FFD34D;font-weight:700}
+.banner .spacer{margin-left:auto}
+
+/* Buttons & cards */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font-weight:700;border-radius:999px;padding:11px 22px;font-size:.95rem;text-decoration:none;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--violet);color:#fff}
+.btn-primary:hover{background:#6D28D9}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-amber{background:var(--amber);color:#3D2E00}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--violet)}
+.btn-sm{padding:8px 16px;font-size:.88rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill-free{background:var(--green-bg);color:var(--green)}
+.pill-paid{background:var(--violet-soft);color:var(--violet)}
+.pill-level{background:var(--blue-bg);color:var(--blue)}
+.pill-best{background:var(--amber);color:#3D2E00}
+.pill-cat{background:rgba(255,255,255,.9);color:var(--navy)}
+.progress{height:8px;background:rgba(11,31,74,.1);border-radius:999px;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--amber));border-radius:999px;transition:width .4s}
+.stars{color:var(--amber);letter-spacing:1px;font-size:.9rem}
+.price{font-weight:800;color:var(--navy);font-size:1.12rem}
+.price-old{color:var(--muted);text-decoration:line-through;font-size:.88rem;margin-left:6px}
+.price-free{color:var(--green)}
+
+/* Hero learning path */
+.hero{padding:28px 0 8px}
+.hero-card{border-radius:26px;overflow:hidden;color:#fff;position:relative;
+  background:linear-gradient(120deg,#0B1F4A 0%,#2B1B69 55%,#7C3AED 100%);box-shadow:0 24px 60px rgba(11,31,74,.3)}
+.hero-in{display:grid;grid-template-columns:1.25fr .95fr;gap:28px;padding:38px 40px;align-items:center;position:relative;z-index:1}
+.hero-card::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,179,1,.4),transparent 65%)}
+.eyebrow{color:#FFD34D;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.76rem;margin:0 0 10px}
+.hero h1{color:#fff;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.14;margin:0 0 12px}
+.hero h1 em{font-style:normal;color:#FFD34D}
+.hero .lede{color:#D9E4F7;margin:0 0 22px;max-width:52ch}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px}
+.hero-stats b{display:block;font-size:1.3rem;color:#fff}
+.hero-stats span{font-size:.82rem;color:#B9C8E8}
+.path{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:20px;backdrop-filter:blur(6px)}
+.path h3{color:#fff;margin:0 0 4px}
+.path p{color:#CBD8EE;font-size:.88rem;margin:0 0 14px}
+.path-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.path-step+.path-step{border-top:1px dashed rgba(255,255,255,.25)}
+.path-step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#3D2E00;
+  font-weight:800;display:grid;place-items:center;font-size:.88rem}
+.path-step b{color:#fff;display:block;font-size:.95rem}
+.path-step span{color:#CBD8EE;font-size:.83rem}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr;padding:28px 22px}}
+
+/* Sections */
+section.block{padding:30px 0 4px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head .grow{flex:1;min-width:220px}
+.sec-head p{margin:0;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar select,.field select,.field input,.field textarea{
+  border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;background:#fff;font-size:.93rem;width:100%}
+.toolbar select{width:auto;border-radius:999px;padding:8px 14px;font-weight:600;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.continue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+@media(max-width:420px){.continue-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+
+/* Course card ala Udemy/Ruangguru */
+.course{overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.course:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(11,31,74,.15)}
+.thumb{aspect-ratio:16/8.4;position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff;overflow:hidden}
+.thumb::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 42%),
+             radial-gradient(circle at 8% 95%,rgba(0,0,0,.28),transparent 48%)}
+.thumb .glyph{position:absolute;right:14px;top:8px;font-size:3.4rem;opacity:.92;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+.thumb .play{position:relative;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);
+  color:var(--navy);display:grid;place-items:center;font-size:1rem;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.thumb .dur{position:relative;margin-left:auto;background:rgba(0,0,0,.55);color:#fff;font-size:.76rem;
+  font-weight:700;padding:3px 9px;border-radius:999px}
+.course-body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.course-body h3{margin:0;font-size:1.02rem;line-height:1.35}
+.mentor-line{color:var(--muted);font-size:.86rem}
+.rating-line{display:flex;align-items:center;gap:7px;font-size:.87rem;flex-wrap:wrap}
+.rating-line b{color:#B45309}
+.course-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.heart{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);
+  background:#fff;cursor:pointer;font-size:1rem;display:grid;place-items:center;color:var(--muted)}
+.heart[aria-pressed="true"]{color:#E11D48;border-color:#FDA4AF;background:#FFF1F2}
+
+/* Continue learning */
+.continue-card{display:flex;gap:14px;padding:16px;align-items:center;cursor:pointer}
+.continue-card:hover{border-color:var(--violet)}
+.continue-thumb{width:86px;height:64px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:1.9rem;color:#fff}
+.continue-card h3{margin:0 0 3px;font-size:.98rem;line-height:1.35}
+.continue-card .grow{flex:1;min-width:0}
+
+/* Detail */
+.crumb{font-size:.88rem;color:var(--muted);margin:22px 0 12px}
+.crumb button{background:none;border:0;color:var(--violet);font-weight:700;cursor:pointer;padding:0}
+.detail-hero{border-radius:26px;color:#fff;padding:34px 36px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0B1F4A,#2B1B69 60%,#7C3AED)}
+.detail-hero h1{color:#fff;font-size:clamp(1.6rem,3.4vw,2.3rem);margin:10px 0 10px;max-width:22ch}
+.detail-hero p{color:#D9E4F7;max-width:62ch;margin:0 0 16px}
+.detail-grid{display:grid;grid-template-columns:1.65fr .9fr;gap:20px;margin-top:20px;align-items:start}
+@media(max-width:860px){.detail-grid{grid-template-columns:1fr}.detail-hero{padding:26px 22px}}
+.buy-card{padding:22px;position:sticky;top:118px}
+@media(max-width:860px){.buy-card{position:static}}
+.buy-card ul{margin:14px 0;padding:0;list-style:none;color:var(--muted);font-size:.92rem}
+.buy-card li{padding:5px 0}
+.panel{padding:22px;margin-bottom:18px}
+.module{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.module-head{display:flex;gap:10px;align-items:center;background:#F8FAFF;padding:14px 16px;flex-wrap:wrap}
+.module-head b{color:var(--navy)}
+.lesson-row{display:flex;gap:11px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lesson-row .grow{flex:1;min-width:160px}
+.check{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;
+  font-size:.8rem;color:#fff;flex:none;background:#fff}
+.check.done{background:var(--green);border-color:var(--green)}
+.review{display:flex;gap:12px;padding:14px 0}
+.review+.review{border-top:1px solid var(--line)}
+.review .avatar{width:38px;height:38px;font-size:.9rem}
+
+/* Player layout: video + curriculum sidebar */
+.player-grid{display:grid;grid-template-columns:1.7fr .95fr;gap:20px;align-items:start;margin-top:20px}
+@media(max-width:900px){.player-grid{grid-template-columns:1fr}}
+.video{aspect-ratio:16/9;border-radius:22px;position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(130deg,#081736,#2B1B69 60%,#7C3AED);display:grid;place-items:center;text-align:center}
+.video .glyph{font-size:4.2rem;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4))}
+.video h3{color:#fff;margin:8px 20px 4px;font-size:1.25rem}
+.video p{color:#CBD8EE;margin:0 20px;font-size:.92rem}
+.video .big-play{width:72px;height:72px;border-radius:50%;border:0;cursor:pointer;background:var(--amber);
+  color:#3D2E00;font-size:1.6rem;display:grid;place-items:center;margin:16px auto 0;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.video-bar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55));
+  display:flex;align-items:center;gap:12px;font-size:.85rem}
+.video-bar .progress{flex:1;background:rgba(255,255,255,.3)}
+.video-bar .progress>i{background:var(--amber)}
+.curriculum{padding:8px;position:sticky;top:118px;max-height:calc(100vh - 140px);overflow:auto}
+@media(max-width:900px){.curriculum{position:static;max-height:none}}
+.curriculum h3{padding:12px 12px 4px}
+.side-lesson{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;
+  padding:11px 12px;border-radius:13px;cursor:pointer;font-size:.92rem;color:var(--ink)}
+.side-lesson:hover{background:#F4F6FB}
+.side-lesson.active{background:var(--violet-soft);font-weight:700;color:var(--navy)}
+.side-module{padding:14px 12px 4px;font-weight:800;color:var(--navy);font-size:.9rem}
+
+/* Quiz */
+.quiz-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:15px;padding:14px 16px;cursor:pointer;margin-bottom:10px;font-size:.97rem}
+.quiz-opt:hover{border-color:var(--violet)}
+.quiz-opt[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-soft);font-weight:700}
+.quiz-opt .letter{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--navy);
+  font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.quiz-opt[aria-pressed="true"] .letter{background:var(--violet);color:#fff}
+.result{border-radius:18px;padding:20px;text-align:center}
+.result.pass{background:var(--green-bg);color:var(--green)}
+.result.fail{background:var(--red-bg);color:var(--red)}
+.result b{font-size:1.5rem;display:block}
+
+/* Certificate */
+.cert{border-radius:26px;padding:8px;background:linear-gradient(135deg,var(--amber),var(--violet),var(--navy))}
+.cert-in{background:#FFFDF5;border-radius:20px;padding:38px 34px;text-align:center;position:relative;overflow:hidden}
+.cert-in::before{content:"🎓";position:absolute;font-size:11rem;opacity:.06;right:-24px;top:-44px}
+.cert-in .seal{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--violet));color:#FFD34D;display:grid;place-items:center;font-size:2rem;
+  border:4px solid var(--amber)}
+.cert-in h2{font-size:1.7rem}
+.cert-code{display:inline-block;background:var(--navy);color:#FFD34D;font-weight:800;letter-spacing:.08em;
+  padding:9px 20px;border-radius:999px;margin:12px 0;font-size:1.05rem}
+
+/* Dashboard / stats / tables */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:18px}
+.stat{padding:20px}
+.stat .k{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--violet)}
+.stat .v{font-size:1.75rem;font-weight:800;color:var(--navy);line-height:1.2;margin-top:4px}
+.stat .s{color:var(--muted);font-size:.87rem}
+.dash-grid{display:grid;grid-template-columns:1.6fr .95fr;gap:18px;align-items:start}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{text-align:left;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto}
+.lb-row{display:flex;gap:12px;align-items:center;padding:11px 0}
+.lb-row+.lb-row{border-top:1px solid var(--line)}
+.lb-rank{width:32px;height:32px;border-radius:50%;background:var(--bg);color:var(--navy);font-weight:800;display:grid;place-items:center;flex:none}
+.lb-row.me{background:var(--amber-soft);border-radius:14px;padding-left:10px;padding-right:10px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;color:var(--navy);font-size:.9rem;margin-bottom:6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.notif{display:flex;gap:12px;padding:14px 0}
+.notif+.notif{border-top:1px solid var(--line)}
+.notif .ic{width:40px;height:40px;border-radius:13px;background:var(--violet-soft);display:grid;place-items:center;flex:none;font-size:1.05rem}
+.empty{padding:38px 22px;text-align:center;color:var(--muted)}
+.empty .big{font-size:2.6rem;display:block;margin-bottom:8px}
+
+/* Modal + toast */
+.modal-back{position:fixed;inset:0;background:rgba(8,23,54,.55);z-index:90;display:grid;place-items:center;padding:18px}
+.modal{background:#fff;border-radius:24px;max-width:460px;width:100%;padding:26px;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pay-opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+  border-radius:15px;padding:14px 16px;cursor:pointer;margin-bottom:10px;font-weight:600}
+.pay-opt[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:120;
+  background:var(--navy);color:#fff;font-weight:600;padding:13px 22px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;max-width:92vw;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{margin-top:56px;background:var(--navy);color:#B9C8E8;padding:34px 0 40px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:#FFD34D;font-weight:700}
+footer .spacer{margin-left:auto}
+main{padding-bottom:20px}
+@media(max-width:720px){
+  .nav-search{order:5;flex-basis:100%;max-width:none}
+  .banner .spacer{display:none}
+}
+
+/* ===== Template LMS gaya Moodle (Boost): biru #0f6cbf, abu muda, institusional ===== */
+:root{
+  --navy:#0f6cbf; --navy2:#0a4d8c; --violet:#0f6cbf; --violet-soft:#e7f0f9;
+  --amber:#f98012; --amber-soft:#fdf0e2; --bg:#f8f9fa; --card:#fff; --ink:#1d2125;
+  --muted:#6a737b; --line:#dee2e6; --radius:8px; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --blue:#0f6cbf; --blue-bg:#e7f0f9;
+}
+body{background:var(--bg);font-size:15.5px}
+h1,h2,h3{color:#1d2125;font-weight:600}
+.banner{background:#0a4d8c}
+.banner a{color:#ffd9ad}
+header.nav{background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.brand{color:#1d2125;font-size:1.15rem}
+.brand em{color:var(--blue)}
+.brand .mark{background:var(--blue);border-radius:6px}
+.badge{background:var(--amber-soft);color:#9a4d00;border-radius:4px}
+.nav-search{border-radius:6px;border-color:#ced4da;max-width:380px}
+.nav-links button{color:#495057;border-radius:4px}
+.nav-links button:hover{background:#e9ecef;color:var(--blue)}
+.icon-btn{border:0;background:transparent;color:#495057}
+.avatar{background:var(--blue);border-radius:50%}
+.seg{background:#e9ecef;border-radius:6px}
+.seg button{color:#495057;border-radius:4px}
+.catbar{background:#fff}
+.chip{border-radius:6px;border-color:#ced4da;color:#495057}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.btn{border-radius:6px;font-weight:600;padding:9px 18px}
+.btn-primary{background:var(--blue)} .btn-primary:hover{background:#0a4d8c}
+.btn-navy{background:#343a40} .btn-amber{background:var(--amber);color:#fff}
+.card{border-radius:8px;box-shadow:var(--shadow)}
+.pill{border-radius:4px}
+.progress{height:10px;background:#e9ecef;border-radius:4px}
+.progress>i{background:var(--blue);border-radius:4px}
+.price{color:#1d2125}
+.hero{padding-top:18px}
+.hero-card{border-radius:8px;background:linear-gradient(120deg,#0a4d8c,#0f6cbf 70%,#1177d1);box-shadow:var(--shadow)}
+.hero-card::after{background:radial-gradient(circle,rgba(249,128,18,.35),transparent 65%)}
+.hero h1{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700}
+.hero h1 em{color:#ffd9ad}
+.eyebrow{color:#ffd9ad}
+.path{background:rgba(255,255,255,.12);border-radius:8px}
+.path-step .n{background:var(--amber);color:#fff}
+.course:hover{transform:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.thumb .play{border-radius:6px}
+.continue-thumb{border-radius:6px}
+.detail-hero{border-radius:8px;background:linear-gradient(120deg,#0a4d8c,#0f6cbf)}
+.buy-card{top:132px}
+.module{border-radius:6px}
+.module-head{background:#f8f9fa;border-bottom:1px solid var(--line)}
+.check{border-radius:3px}
+.video{border-radius:8px;background:linear-gradient(130deg,#212529,#0a4d8c)}
+.video .big-play{background:var(--amber);color:#fff;border-radius:50%}
+.video-bar .progress>i{background:var(--amber)}
+.curriculum{top:132px}
+.side-lesson{border-radius:4px}
+.side-lesson.active{background:var(--blue-bg)}
+.quiz-opt{border-radius:6px}
+.quiz-opt .letter{border-radius:4px}
+.cert{border-radius:8px;background:linear-gradient(135deg,var(--amber),var(--blue))}
+.cert-in{border-radius:6px}
+.cert-code{background:var(--blue);color:#fff;border-radius:4px}
+.stat .k{color:var(--blue)} .stat .v{color:#1d2125}
+footer{background:#343a40;color:#ced4da}
+footer a{color:#ffd9ad}
+.toast{background:#212529;border-radius:6px}
+.modal{border-radius:8px}
+.pay-opt{border-radius:6px}
+.lb-row.me{background:var(--blue-bg)}
+/* Shell 3 kolom: nav drawer | konten | blocks */
+.moodle-shell{max-width:1460px;margin:0 auto;padding:0 16px;display:grid;
+  grid-template-columns:252px minmax(0,1fr) 292px;gap:18px;align-items:start}
+.moodle-shell main{min-width:0;padding-bottom:24px}
+.drawer,.blocks{position:sticky;top:128px;padding-top:18px;display:flex;flex-direction:column;gap:14px}
+.drawer-card,.block-card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
+.drawer-card h3,.block-card h3{font-size:.95rem;margin:0;padding:13px 16px 9px;color:#1d2125}
+.drawer a,.drawer button.dlink{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;
+  padding:9px 16px;color:#343a40;text-decoration:none;font-size:.93rem;cursor:pointer}
+.drawer a:hover,.drawer button.dlink:hover{background:#f1f3f5;color:var(--blue)}
+.drawer .dlink.active{background:var(--blue-bg);color:var(--blue);font-weight:700;box-shadow:inset 3px 0 0 var(--blue)}
+.drawer .sub{padding:6px 16px 4px;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.block-card .body{padding:0 16px 14px;font-size:.9rem}
+.block-card ul{margin:0;padding-left:18px;color:#343a40}
+.block-card li{margin:5px 0}
+.mini-cal{width:100%;border-collapse:collapse;font-size:.8rem;text-align:center}
+.mini-cal th{padding:4px 2px;color:var(--muted);border:0;text-transform:none;letter-spacing:0}
+.mini-cal td{padding:4px 2px;border:0}
+.mini-cal td.today{background:var(--blue);color:#fff;border-radius:50%;font-weight:700}
+.mini-cal td.event{color:var(--blue);font-weight:800}
+.online-row{display:flex;gap:9px;align-items:center;padding:5px 0}
+.online-dot{width:9px;height:9px;border-radius:50%;background:#28a745;flex:none}
+/* Course overview tabs */
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 16px;cursor:pointer;
+  font-weight:600;color:#495057;margin-bottom:-2px}
+.tabs button[aria-pressed="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.overview-row{display:flex;gap:14px;align-items:center;padding:13px 4px}
+.overview-row+.overview-row{border-top:1px solid var(--line)}
+/* Topic sections + activity rows */
+.topic{border:1px solid var(--line);border-radius:6px;margin-bottom:14px;overflow:hidden;background:#fff}
+.topic-head{background:#f8f9fa;padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topic-head b{font-size:1.02rem;color:#1d2125}
+.activity{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid #eef1f4;flex-wrap:wrap}
+.activity:first-of-type{border-top:0}
+.act-icon{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;font-size:1.05rem;flex:none}
+.act-page{background:#e7f0f9}.act-quiz{background:#fdf0e2}.act-assign{background:#e6f6ec}
+.act-forum{background:#f3e8fd}.act-url{background:#e0f2f1}
+.act-name{flex:1;min-width:170px}
+.act-name small{display:block;color:var(--muted)}
+.completion{width:22px;height:22px;border:2px solid #adb5bd;border-radius:3px;display:grid;place-items:center;
+  color:#fff;font-size:.78rem;flex:none;background:#fff}
+.completion.done{background:#28a745;border-color:#28a745}
+.crumb{margin-top:18px}
+.crumb .sep{color:var(--muted);margin:0 4px}
+/* Quiz attempt */
+.q-head{display:flex;gap:12px;flex-wrap:wrap;background:#f8f9fa;border:1px solid var(--line);
+  border-radius:6px;padding:10px 14px;margin:22px 0 12px;font-size:.88rem;color:#495057}
+.q-head b{color:#1d2125}
+.detail-hero .rating-line span b{color:#fff}
+@media(max-width:1180px){.moodle-shell{grid-template-columns:228px minmax(0,1fr)}.blocks{display:none}}
+/* Sidebar hide/unhide */
+.moodle-shell{transition:grid-template-columns .3s ease}
+.drawer{transition:opacity .25s ease,transform .3s ease}
+body.sidebar-hidden .moodle-shell{grid-template-columns:0 minmax(0,1fr) 292px;gap:0 18px}
+@media(max-width:1180px){body.sidebar-hidden .moodle-shell{grid-template-columns:0 minmax(0,1fr)}}
+body.sidebar-hidden .drawer{opacity:0;transform:translateX(-16px);pointer-events:none;visibility:hidden}
+.drawer-backdrop{display:none}
+#sidebarToggle{width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  color:var(--navy);font-size:1.15rem;cursor:pointer;flex:none;display:grid;place-items:center}
+#sidebarToggle:hover{background:var(--blue-bg);color:var(--blue)}
+#sidebarToggle:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.avatar{overflow:hidden;padding:0}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.sso-badge{display:inline-flex;align-items:center;gap:6px;background:#0B1F4A;color:#F5B301;
+  border:1px solid #C9A227;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:800}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.profile-ava{width:88px;height:88px;border-radius:50%;background:var(--blue);color:#fff;
+  display:grid;place-items:center;font-size:2rem;font-weight:800;overflow:hidden;flex:none}
+.profile-ava img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){
+  .moodle-shell{grid-template-columns:minmax(0,1fr);padding:0 12px}
+  body.sidebar-hidden .moodle-shell{grid-template-columns:minmax(0,1fr)}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);z-index:200;padding:16px 12px;
+    overflow-y:auto;background:#f8f9fa;box-shadow:8px 0 32px rgba(11,31,74,.25);
+    transform:translateX(0);opacity:1;visibility:visible;pointer-events:auto}
+  body.sidebar-hidden .drawer{transform:translateX(-105%);opacity:1;visibility:hidden}
+  .drawer-backdrop{display:block;position:fixed;inset:0;background:rgba(11,31,74,.5);z-index:190;
+    opacity:1;transition:opacity .25s ease}
+  body.sidebar-hidden .drawer-backdrop{opacity:0;pointer-events:none}
+  .drawer-card .dlinks{display:block;overflow:visible}
+  .drawer a,.drawer button.dlink{width:100%;white-space:normal}
+  .drawer .sub{display:block}
+}
+
+/* Header ramping + panel hide/unhide */
+.nav-in{flex-wrap:wrap;row-gap:6px}
+#headerToggle{margin-left:auto;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);
+  background:#fff;color:var(--navy);font-size:1rem;cursor:pointer;flex:none;display:grid;place-items:center;
+  transition:transform .25s ease}
+#headerToggle:hover{background:var(--blue-bg);color:var(--blue)}
+body.header-hidden #headerToggle{transform:rotate(-90deg)}
+#headerPanel{flex:1 1 100%;order:10;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:2px 0 6px;min-width:0}
+.header-icons{display:flex;align-items:center;gap:2px;flex:none}
+#navUserName{font-weight:700;color:var(--navy);max-width:170px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:821px){
+  body.header-hidden #headerPanel{display:none}
+  #headerPanel .nav-search{flex:1 1 170px;max-width:260px;padding:6px 13px}
+  #headerPanel .nav-links{flex-wrap:wrap;gap:2px}
+  #headerPanel .nav-links button{padding:7px 9px;font-size:.9rem}
+  #headerPanel .seg button{padding:5px 9px}
+  .catbar .wrap{padding-top:7px;padding-bottom:7px}
+}
+@media(min-width:821px) and (max-width:1400px){ #navUserName{display:none} }
+@media(max-width:820px){
+  header.nav .wrap{padding-left:12px;padding-right:12px}
+  .nav-in{min-height:56px;flex-wrap:nowrap;gap:10px;padding-top:6px;padding-bottom:6px}
+  #sidebarToggle{width:40px;height:40px}
+  .brand{font-size:1.08rem;gap:8px}
+  .brand .mark{width:34px;height:34px}
+  #headerToggle{display:none}
+  .avatar{width:36px;height:36px;margin-left:auto}
+  .catbar .wrap{padding-top:6px;padding-bottom:6px}
+  .banner .wrap{padding-top:8px;padding-bottom:8px;font-size:.84rem;gap:8px}
+  /* Panel header tinggal di dalam drawer pada mobile */
+  .drawer #headerPanel{flex:none;order:0;display:flex;flex-direction:column;align-items:stretch;
+    gap:12px;background:#fff;border:1px solid var(--line);border-radius:8px;
+    box-shadow:var(--shadow);padding:14px}
+  .drawer #headerPanel .nav-search{flex:none;max-width:none;width:100%;order:0}
+  .drawer #headerPanel .nav-links{flex-direction:column;align-items:stretch;gap:2px}
+  .drawer #headerPanel .nav-links button{text-align:left;padding:10px 12px;border-radius:6px;font-size:.97rem}
+  .drawer #headerPanel .header-icons{justify-content:flex-start;gap:6px}
+  .drawer #headerPanel .seg{width:100%}
+  .drawer #headerPanel .seg button{flex:1;padding:8px 6px}
+  #navUserName{max-width:none;white-space:normal}
+}
+@media(max-width:480px){ #demoBadge{display:none} }
+
+</style>
+</head>
+<body>
+<div class="banner"><div class="wrap">
+  <span class="dot" aria-hidden="true"></span>
+  <span id="bannerText"></span>
+  <span class="spacer"></span>
+  <a href="https://github.com/zicomarchellinos/belajarku-lms-platform" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  <a href="https://zmsg.my.id/" target="_blank" rel="noopener">zmsg.my.id ↗</a>
+  <button class="btn btn-ghost btn-sm" id="resetBtn" type="button"></button>
+</div></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <button id="sidebarToggle" type="button" aria-expanded="true" aria-controls="drawer" aria-label="Sembunyikan sidebar" title="Sembunyikan sidebar">☰</button>
+    <button class="brand" id="brandBtn" type="button" aria-label="BelajarKu">
+      <span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 64 64"><path d="M32 10 58 22 32 34 6 22Z" fill="#F5B301"/><path d="M18 29v11c0 4.5 6.3 8 14 8s14-3.5 14-8V29L32 36Z" fill="#fff"/><path d="M53 24v13" stroke="#C4B5FD" stroke-width="4" stroke-linecap="round"/></svg></span>
+      <span>Belajar<em>Ku</em></span>
+    </button>
+    <span class="badge" id="demoBadge"></span>
+    <button id="headerToggle" type="button" aria-expanded="true" aria-controls="headerPanel" aria-label="Sembunyikan menu header" title="Sembunyikan menu header">▾</button>
+    <button class="avatar" id="avatarEl" type="button" aria-label="Profil pengguna" title="Profil">A</button>
+    <div id="headerPanel">
+    <label class="nav-search"><span aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" autocomplete="off">
+    </label>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="header-icons">
+    <button class="icon-btn" id="wishBtn" type="button" aria-label="Wishlist">♡</button>
+    <button class="icon-btn" id="msgBtn" type="button" aria-label="Pesan">✉️</button>
+    <button class="icon-btn" id="bellBtn" type="button" aria-label="Notifikasi">🔔</button>
+    </div>
+    <div class="seg" id="roleSeg" role="group" aria-label="Role"></div>
+    <div class="seg" id="langSeg" role="group" aria-label="Language">
+      <button type="button" data-lang="id">ID</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <span id="navUserName"></span>
+    </div>
+  </div>
+  <div class="catbar"><div class="wrap" id="catBar"></div></div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+<div class="moodle-shell">
+<aside class="drawer" id="drawer" aria-label="Navigasi"></aside>
+<main id="app"></main>
+<aside class="blocks" id="blocks" aria-label="Blocks"></aside>
+</div>
+
+<footer><div class="wrap">
+  <span id="footerText"></span>
+  <span class="spacer"></span>
+  <a href="https://github.com/zicomarchellinos/belajarku-lms-platform" target="_blank" rel="noopener">Repo GitHub ↗</a>
+  <a href="https://zmsg.my.id/" target="_blank" rel="noopener">zmsg.my.id ↗</a>
+</div></footer>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= BelajarKu — demo LMS satu file =================
+   Semua data fiktif, tersimpan di localStorage browser. */
+var LS_KEY = "belajarku-demo-v1";
+var REPO = "https://github.com/zicomarchellinos/belajarku-lms-platform";
+
+var CATS = ["Programming","Data","Desain","Bisnis","Bahasa"];
+var CAT_ICON = {Programming:"💻",Data:"📊",Desain:"🎨",Bisnis:"💼",Bahasa:"🌐"};
+var CAT_GRAD = {
+  Programming:"linear-gradient(130deg,#0a4d8c,#0f6cbf)",
+  Data:"linear-gradient(130deg,#0b5394,#1177d1 60%,#5aa9e6)",
+  Desain:"linear-gradient(130deg,#7b3f00,#f98012 75%,#ffb25e)",
+  Bisnis:"linear-gradient(130deg,#14532d,#28a745 65%,#7ac74f)",
+  Bahasa:"linear-gradient(130deg,#4a2c82,#7b5ea7 65%,#b39ddb)"
+};
+
+/* Kursus fiktif. mods: [[judulModul,[lesson...]],...] quiz: [[soal,[opsi],idxBenar],...] */
+var SEED_COURSES = [
+{id:"js-dasar",cat:"Programming",level:"Pemula",rating:4.8,students:12480,price:0,old:0,mentor:"Rani Prameswari",glyph:"⚡",
+ title:"JavaScript dari Nol: Fondasi Web Modern",
+ desc:{id:"Mulai dari variabel, fungsi, DOM, sampai fetch API. Cocok untuk yang baru pertama kali ngoding dan ingin paham cara kerja web modern dengan praktik di setiap modul.",
+       en:"From variables and functions to the DOM and fetch API. Perfect for first-time coders who want to understand how the modern web works, with practice in every module."},
+ mods:[["Fondasi JavaScript",["Apa itu JavaScript dan cara menjalankannya","Variabel, tipe data, dan operator","Kondisi dan perulangan"]],
+       ["Fungsi dan Data",["Fungsi dan scope","Array dan object","Manipulasi DOM"]],
+       ["Web Modern",["Event dan form","Fetch API dan JSON","Proyek mini: aplikasi daftar tugas"]]],
+ quiz:[["Keyword mana yang dipakai untuk variabel yang nilainya tidak diubah?",["var","let","const","static"],2],
+       ["Hasil dari typeof [] adalah?",["array","object","list","undefined"],1],
+       ["Metode array untuk mengubah tiap elemen jadi array baru?",["forEach","map","push","find"],1],
+       ["fetch() mengembalikan apa?",["String","Object biasa","Promise","Array"],2]],
+ task:"Buat halaman daftar tugas sederhana: tambah, tandai selesai, dan hapus item dengan JavaScript murni."},
+{id:"react-lanjut",cat:"Programming",level:"Menengah",rating:4.9,students:8930,price:299000,old:599000,mentor:"Bima Aditya",glyph:"⚛️",
+ title:"React & TypeScript: Bangun Aplikasi Nyata",
+ desc:{id:"Komponen, hooks, routing, state management, dan deployment. Di akhir kursus kamu punya portofolio aplikasi React yang siap ditunjukkan.",
+       en:"Components, hooks, routing, state management, and deployment. Finish with a portfolio-ready React application."},
+ mods:[["React Modern",["Komponen dan props dengan TypeScript","useState dan useEffect mendalam","Form dan validasi"]],
+       ["Data dan Routing",["React Router","Fetching data dan caching","State management global"]],
+       ["Siap Produksi",["Testing komponen","Optimasi performa","Deploy dan CI sederhana"]]],
+ quiz:[["Hook untuk efek samping seperti fetching data?",["useState","useEffect","useMemo","useRef"],1],
+       ["Props di React bersifat?",["Bisa diubah anak","Read-only","Global","Opsional selalu"],1],
+       ["Key pada list React berfungsi untuk?",["Styling","Identitas elemen saat render ulang","Routing","Animasi"],1],
+       ["TypeScript menambah apa ke JavaScript?",["Runtime baru","Static typing","Database","CSS"],1]],
+ task:"Bangun aplikasi pencarian film dengan React Router, halaman detail, dan state favorit."},
+{id:"python-data",cat:"Data",level:"Pemula",rating:4.7,students:15230,price:249000,old:499000,mentor:"Sari Wulandari",glyph:"🐍",
+ title:"Python untuk Analisis Data",
+ desc:{id:"Pandas, visualisasi, dan statistik dasar untuk menjawab pertanyaan bisnis dari data mentah. Tanpa latar belakang matematika berat.",
+       en:"Pandas, visualization, and basic statistics to answer business questions from raw data. No heavy math background needed."},
+ mods:[["Python Dasar",["Sintaks Python dan struktur data","Fungsi dan file CSV","Jupyter Notebook"]],
+       ["Pandas",["DataFrame dan seleksi data","Membersihkan data kotor","Groupby dan agregasi"]],
+       ["Visualisasi & Insight",["Grafik dengan Matplotlib","Statistik deskriptif","Presentasi insight"]]],
+ quiz:[["Struktur utama Pandas untuk tabel data?",["List","DataFrame","Dict","Set"],1],
+       ["Fungsi membaca CSV di Pandas?",["pd.open()","pd.read_csv()","pd.load()","pd.csv()"],1],
+       ["Median adalah?",["Rata-rata","Nilai tengah","Nilai terbesar","Selisih"],1],
+       ["Groupby dipakai untuk?",["Menghapus data","Agregasi per kelompok","Mengurutkan file","Membuat grafik"],1]],
+ task:"Analisis dataset penjualan fiktif: temukan 3 insight dan buat 2 grafik pendukung."},
+{id:"sql-bisnis",cat:"Data",level:"Menengah",rating:4.8,students:6740,price:199000,old:399000,mentor:"Dimas Nugroho",glyph:"🗄️",
+ title:"SQL untuk Bisnis: Query yang Menjawab",
+ desc:{id:"SELECT sampai window function, dengan studi kasus e-commerce dan fintech Indonesia. Berhenti menunggu tim data untuk pertanyaan sederhana.",
+       en:"From SELECT to window functions, with Indonesian e-commerce and fintech case studies. Stop waiting on the data team for simple questions."},
+ mods:[["Query Dasar",["SELECT, WHERE, ORDER BY","Fungsi agregat","GROUP BY dan HAVING"]],
+       ["Join dan Subquery",["INNER dan LEFT JOIN","Subquery dan CTE","CASE WHEN"]],
+       ["Analitik Lanjutan",["Window function","Analisis cohort","Optimasi query"]]],
+ quiz:[["LEFT JOIN mempertahankan baris dari?",["Tabel kanan","Tabel kiri","Keduanya wajib cocok","Tidak ada"],1],
+       ["Klausa untuk memfilter hasil agregat?",["WHERE","HAVING","ORDER BY","LIMIT"],1],
+       ["COUNT(*) menghitung?",["Kolom","Semua baris","Baris unik","Nilai null"],1],
+       ["Window function ditandai kata kunci?",["GROUP","OVER","JOIN","UNION"],1]],
+ task:"Tulis 5 query analitik untuk toko online fiktif: omzet bulanan, produk terlaris, dan retensi pelanggan."},
+{id:"uiux-figma",cat:"Desain",level:"Pemula",rating:4.9,students:11050,price:279000,old:549000,mentor:"Alya Zahra",glyph:"🎨",
+ title:"UI/UX Design dengan Figma dari Nol",
+ desc:{id:"Riset pengguna, wireframe, design system, sampai prototype interaktif yang siap dipresentasikan ke stakeholder dan developer.",
+       en:"User research, wireframes, design systems, and interactive prototypes ready to present to stakeholders and developers."},
+ mods:[["Pondasi UX",["Proses desain dan empati pengguna","User persona dan journey map","Arsitektur informasi"]],
+       ["UI dengan Figma",["Layout, warna, dan tipografi","Komponen dan auto layout","Design system"]],
+       ["Prototype & Uji",["Prototype interaktif","Usability testing","Handoff ke developer"]]],
+ quiz:[["Auto layout di Figma berfungsi untuk?",["Animasi","Layout responsif otomatis","Export gambar","Komentar"],1],
+       ["Wireframe sebaiknya dibuat?",["Setelah UI final","Sebelum UI detail","Saat coding","Tidak perlu"],1],
+       ["Kontras teks minimum WCAG AA untuk teks normal?",["2:1","3:1","4.5:1","10:1"],2],
+       ["Persona dibuat berdasarkan?",["Selera desainer","Riset pengguna","Tren Dribbble","Warna brand"],1]],
+ task:"Desain ulang aplikasi pemesanan makanan fiktif: 5 layar, design system mini, dan prototype klik."},
+{id:"branding",cat:"Desain",level:"Menengah",rating:4.6,students:4320,price:0,old:0,mentor:"Galih Permana",glyph:"✒️",
+ title:"Branding untuk UMKM: Logo sampai Panduan Visual",
+ desc:{id:"Kursus gratis membangun identitas visual UMKM: strategi brand, logo sederhana, warna, tipografi, dan template konten media sosial.",
+       en:"A free course on SME visual identity: brand strategy, simple logos, color, typography, and social media templates."},
+ mods:[["Strategi Brand",["Kenali pelanggan dan pesaing","Nilai dan kepribadian brand","Nama dan tagline"]],
+       ["Identitas Visual",["Prinsip logo sederhana","Palet warna dan tipografi","Panduan visual satu halaman"]],
+       ["Konten & Konsistensi",["Template media sosial","Foto produk dengan HP","Konsistensi di semua kanal"]]],
+ quiz:[["Brand adalah?",["Hanya logo","Persepsi dan pengalaman pelanggan","Nama toko","Warna kemasan"],1],
+       ["Logo yang baik sebaiknya?",["Rumit dan detail","Sederhana dan mudah diingat","Banyak warna","Selalu 3D"],1],
+       ["Panduan visual berfungsi untuk?",["Membatasi kreativitas","Menjaga konsistensi","Menghemat kertas","Formalitas"],1],
+       ["Warna hijau sering diasosiasikan dengan?",["Bahaya","Segar dan alami","Mewah","Teknologi"],1]],
+ task:"Buat panduan visual satu halaman untuk UMKM fiktif pilihanmu."},
+{id:"marketing-digital",cat:"Bisnis",level:"Pemula",rating:4.7,students:9870,price:229000,old:459000,mentor:"Nadia Putri",glyph:"📣",
+ title:"Digital Marketing: Iklan, Konten, dan Analitik",
+ desc:{id:"Meta Ads, Google Ads, SEO dasar, dan membaca dashboard analitik untuk keputusan yang berbasis data, bukan perasaan.",
+       en:"Meta Ads, Google Ads, basic SEO, and reading analytics dashboards for data-driven decisions."},
+ mods:[["Strategi & Funnel",["Funnel pemasaran digital","Menentukan target audiens","Budget dan KPI"]],
+       ["Iklan Berbayar",["Meta Ads dari nol","Google Ads dan kata kunci","Copywriting iklan"]],
+       ["Organik & Analitik",["SEO dasar","Konten yang konsisten","Membaca Google Analytics"]]],
+ quiz:[["CTR adalah?",["Klik dibagi impresi","Biaya per klik","Total penjualan","Jumlah pengikut"],0],
+       ["Funnel tahap paling atas bertujuan?",["Penjualan langsung","Kesadaran (awareness)","Retensi","Advokasi"],1],
+       ["SEO bertujuan meningkatkan?",["Iklan berbayar","Peringkat organik pencarian","Followers","Harga produk"],1],
+       ["A/B testing membandingkan?",["Dua kompetitor","Dua varian untuk melihat yang lebih baik","Dua platform","Dua harga tetap"],1]],
+ task:"Susun rencana kampanye 30 hari untuk produk fiktif lengkap dengan budget dan KPI."},
+{id:"keuangan-pribadi",cat:"Bisnis",level:"Pemula",rating:4.8,students:13560,price:0,old:0,mentor:"Rizky Ramadhan",glyph:"💰",
+ title:"Keuangan Pribadi: Atur Gaji, Dana Darurat, Investasi",
+ desc:{id:"Kursus gratis mengatur arus kas, dana darurat, utang, dan investasi pemula (reksa dana, SBN, saham) dengan bahasa sederhana.",
+       en:"A free course on cash flow, emergency funds, debt, and beginner investing in plain language."},
+ mods:[["Arus Kas Sehat",["Mencatat dan mengevaluasi pengeluaran","Aturan 50/30/20","Dana darurat"]],
+       ["Utang & Proteksi",["Strategi melunasi utang","Asuransi dasar","Dana pensiun"]],
+       ["Investasi Pemula",["Reksa dana dan SBN","Saham untuk pemula","Rencana investasi bulanan"]]],
+ quiz:[["Dana darurat ideal untuk lajang minimal?",["1x pengeluaran bulanan","3-6x pengeluaran bulanan","12x gaji","Tidak perlu"],1],
+       ["Aturan 50/30/20 membagi untuk?",["Tabungan saja","Kebutuhan, keinginan, tabungan","Pajak","Investasi saja"],1],
+       ["Reksa dana pasar uang cocok untuk?",["Jangka sangat panjang","Dana darurat","Spekulasi","Tidak ada"],1],
+       ["Bunga majemuk artinya?",["Bunga tetap","Bunga menghasilkan bunga","Bunga bank saja","Denda"],1]],
+ task:"Buat anggaran bulanan pribadimu dan rencana dana darurat 6 bulan."},
+{id:"inggris-karier",cat:"Bahasa",level:"Menengah",rating:4.7,students:7640,price:189000,old:379000,mentor:"Sarah Chen",glyph:"🇬🇧",
+ title:"Bahasa Inggris untuk Karier & Wawancara",
+ desc:{id:"Percakapan kantor, email profesional, presentasi, dan simulasi wawancara kerja dalam Bahasa Inggris dengan umpan balik terstruktur.",
+       en:"Office conversation, professional email, presentations, and mock job interviews in English with structured feedback."},
+ mods:[["Komunikasi Kantor",["Small talk dan meeting","Email profesional","Menyampaikan pendapat"]],
+       ["Presentasi",["Membuka presentasi","Menjelaskan data","Menjawab pertanyaan sulit"]],
+       ["Wawancara Kerja",["Cerita diri dengan metode STAR","Pertanyaan umum wawancara","Negosiasi gaji"]]],
+ quiz:[["'Could you please...' adalah bentuk?",["Perintah kasar","Permintaan sopan","Pertanyaan waktu","Salam"],1],
+       ["STAR adalah singkatan dari?",["Situation Task Action Result","Start Talk Ask Reply","Simple Text And Reading","Story Time And Review"],0],
+       ["'Deadline' artinya?",["Garis mati","Batas waktu","Jadwal libur","Rapat"],1],
+       ["Kalimat pembuka email formal yang tepat?",["Hey!","Dear Ms. Lee,","Yo,","Hi hi"],1]],
+ task:"Rekam video 2 menit memperkenalkan diri dan pengalamanmu dalam Bahasa Inggris."},
+{id:"jepang-dasar",cat:"Bahasa",level:"Pemula",rating:4.6,students:5210,price:159000,old:319000,mentor:"Kenji Tanaka",glyph:"🇯🇵",
+ title:"Bahasa Jepang Dasar N5: Hiragana sampai Percakapan",
+ desc:{id:"Hiragana, katakana, kosakata harian, dan pola kalimat dasar setara JLPT N5 dengan latihan percakapan tiap modul.",
+       en:"Hiragana, katakana, everyday vocabulary, and basic sentence patterns at JLPT N5 level with speaking practice each module."},
+ mods:[["Huruf Jepang",["Hiragana 1","Hiragana 2 dan katakana","Kanji dasar"]],
+       ["Kalimat Dasar",["Perkenalan diri","Partikel wa, ga, wo, ni","Kata kerja bentuk -masu"]],
+       ["Percakapan Harian",["Belanja dan restoran","Arah dan transportasi","Hobi dan rencana"]]],
+ quiz:[["'Arigatou gozaimasu' artinya?",["Selamat pagi","Terima kasih","Maaf","Sampai jumpa"],1],
+       ["Partikel penanda topik kalimat?",["wo","ni","wa","e"],2],
+       ["'Watashi wa gakusei desu' artinya?",["Saya guru","Saya pelajar","Dia pelajar","Saya lapar"],1],
+       ["Angka 3 dalam Bahasa Jepang?",["ichi","ni","san","yon"],2]],
+ task:"Tulis dan ucapkan perkenalan diri 6 kalimat dalam Bahasa Jepang."}
+];
+
+var DEMO_STUDENTS = [
+ {name:"Andini Prameswari",xp:2450,streak:12},
+ {name:"Bagus Setiawan",xp:2210,streak:9},
+ {name:"Citra Lestari",xp:1980,streak:7},
+ {name:"Dewi Anggraini",xp:1640,streak:5},
+ {name:"Eko Prasetyo",xp:1320,streak:4}
+];
+
+var I18N = {
+id:{banner:"<strong>Mode Demo.</strong> Semua kursus, mentor, dan siswa fiktif. Data tersimpan hanya di browser ini (localStorage), tanpa pembayaran sungguhan.",
+ reset:"Reset Demo",demo:"Demo",searchPh:"Cari kursus, mentor, topik…",
+ navHome:"Beranda",navMy:"Kursus Saya",navDash:"Dashboard",navCert:"Sertifikat",navVerify:"Verifikasi",
+ roleStudent:"Siswa",roleMentor:"Mentor",roleAdmin:"Admin",
+ catAll:"Semua Kategori",catProgramming:"Programming",catData:"Data",catDesain:"Desain",catBisnis:"Bisnis",catBahasa:"Bahasa",
+ heroEyebrow:"Platform Kursus Online · LMS",heroTitle:"Belajar skill baru, <em>sampai dapat sertifikat.</em>",
+ heroLede:"Katalog kursus Bahasa Indonesia dengan video, kurikulum terstruktur, kuis tiap modul, tugas praktik, dan sertifikat terverifikasi. Mulai gratis, lanjutkan kapan saja.",
+ heroCta:"Jelajahi Kursus",heroCta2:"Kursus Saya",
+ statCourses:"Kursus",statStudents:"Siswa belajar",statRating:"Rating rata-rata",statCert:"Sertifikat terbit",
+ pathTitle:"Jalur Belajar Populer",pathSub:"Ikuti urutan ini untuk jadi web developer pemula.",
+ path1:"JavaScript dari Nol",path1s:"Fondasi web modern · Gratis",
+ path2:"React & TypeScript",path2s:"Bangun aplikasi nyata",
+ path3:"Sertifikat BelajarKu",path3s:"Kode verifikasi BK-2026",
+ continueTitle:"Lanjutkan Belajar",continueSub:"Kursus yang sedang kamu ikuti, Alya. Satu lesson lagi hari ini untuk menjaga streak.",
+ continueBtn:"Lanjut",doneOf:"selesai",
+ catalogTitle:"Katalog Kursus",catalogSub:"10 kursus pilihan mentor Indonesia. Filter kategori, level, dan harga.",
+ fAll:"Semua Harga",fFree:"Gratis",fPaid:"Berbayar",fLevel:"Semua Level",
+ sortPop:"Paling Populer",sortRating:"Rating Tertinggi",sortCheap:"Harga Terendah",sortExp:"Harga Tertinggi",
+ students:"siswa",free:"GRATIS",bestseller:"Terlaris",enrolled:"Terdaftar",
+ noResult:"Tidak ada kursus yang cocok. Coba ubah kata kunci atau filter.",
+ wishlistTitle:"Wishlist Saya",wishlistSub:"Kursus yang kamu simpan untuk nanti.",
+ wishlistEmpty:"Wishlist masih kosong. Tekan ikon hati pada kartu kursus untuk menyimpan.",
+ myTitle:"Kursus Saya",mySub:"Semua kursus yang sudah kamu ambil beserta progresnya.",
+ myEmpty:"Belum ada kursus. Jelajahi katalog dan ambil kursus pertamamu.",
+ dashTitle:"Dashboard Siswa",dashSub:"Progres, XP, streak, dan peringkat belajarmu minggu ini.",
+ dEnrolled:"Kursus Diikuti",dDone:"Lesson Selesai",dXp:"Total XP",dStreak:"Streak Belajar",dStreakS:"hari berturut-turut",dCert:"Sertifikat",
+ leaderboard:"Leaderboard Mingguan",you:"Kamu",xp:"XP",
+ recentNotif:"Notifikasi Terbaru",seeAll:"Lihat semua",
+ backCatalog:"← Kembali ke katalog",curriculum:"Kurikulum Kursus",modules:"modul",lessons:"lesson",
+ mentorBy:"Mentor",whatLearn:"Yang akan kamu pelajari",reviews:"Ulasan Siswa",
+ enrollFree:"Ambil Kursus Gratis",buyNow:"Beli Sekarang",startLearn:"Mulai Belajar",continueLearn:"Lanjutkan Belajar",
+ includes:"Kursus ini mencakup",incVideo:"Video lesson HD (simulasi)",incQuiz:"Kuis tiap modul",incTask:"Tugas praktik + umpan balik",incCert:"Sertifikat terverifikasi",incLife:"Akses selamanya",
+ writeReview:"Tulis Ulasan",reviewPh:"Bagikan pengalaman belajarmu…",sendReview:"Kirim Ulasan",
+ ratingLabel:"Rating kamu",reviewThanks:"Ulasan terkirim. Terima kasih!",
+ lessonText:"Materi Lesson",markDone:"Tandai Selesai",doneLabel:"Selesai ✓",nextLesson:"Lesson Berikutnya →",
+ prevLesson:"← Sebelumnya",videoSim:"Video simulasi — tekan play untuk memutar placeholder",
+ playing:"Memutar video simulasi…",paused:"Video dijeda",
+ quizTitle:"Kuis Modul",quizSub:"Jawab semua soal. Nilai lulus minimal 70. Kamu bisa mengulang sampai lulus.",
+ quizSubmit:"Kirim Jawaban",quizRetry:"Ulangi Kuis",quizPass:"Lulus! 🎉",quizFail:"Belum lulus",
+ quizScore:"Skor kamu",quizNeed:"Jawab semua soal dulu ya.",
+ taskTitle:"Tugas Mini",taskSubmit:"Kirim Tugas",taskPh:"Tulis jawaban atau tautan hasil tugasmu di sini…",
+ taskDone:"Tugas terkirim ✓ Mentor akan memberi umpan balik (simulasi).",taskNeed:"Isi jawaban tugas dulu ya.",
+ certTitle:"Sertifikat Saya",certSub:"Sertifikat terbit otomatis saat progres 100% dan semua kuis modul lulus.",
+ certEmpty:"Belum ada sertifikat. Selesaikan satu kursus 100% dan lulus semua kuis modulnya.",
+ certOf:"Sertifikat Penyelesaian",certGiven:"Diberikan kepada",certFor:"atas penyelesaian kursus",
+ certVerify:"Verifikasi kode ini di menu Verifikasi",certDate:"Tanggal terbit",
+ verifyTitle:"Verifikasi Sertifikat",verifySub:"Masukkan kode sertifikat (format BK-2026-XXXXXX) untuk memeriksa keasliannya.",
+ verifyBtn:"Verifikasi",verifyOk:"Sertifikat valid ✓",verifyBad:"Kode tidak ditemukan. Periksa kembali kode sertifikatnya.",
+ checkout:"Checkout (Simulasi)",payWith:"Metode pembayaran simulasi",payTotal:"Total bayar",
+ payNow:"Bayar Sekarang",payProcessing:"Memproses pembayaran simulasi…",paySuccess:"Pembayaran berhasil (simulasi). Selamat belajar!",
+ enrollSuccess:"Berhasil terdaftar. Selamat belajar!",close:"Tutup",cancel:"Batal",
+ notifTitle:"Notifikasi",notifEmpty:"Tidak ada notifikasi.",
+ mentorTitle:"Dashboard Mentor",mentorSub:"Kelola kursusmu, pantau siswa, dan lihat pendapatan (simulasi).",
+ mCourses:"Kursus Saya (Mentor)",mStudents:"Total Siswa",mRevenue:"Pendapatan Bulan Ini",mRating:"Rating Rata-rata",
+ createCourse:"Buat Kursus Baru",cTitle:"Judul kursus",cCat:"Kategori",cLevel:"Level",cPrice:"Harga (Rp, 0 = gratis)",
+ cDesc:"Deskripsi singkat",cCreate:"Terbitkan Kursus",cNeed:"Judul kursus wajib diisi.",
+ courseCreated:"Kursus baru diterbitkan dan muncul di katalog ✓",
+ mentorStudents:"Siswa & Progres",thStudent:"Siswa",thCourse:"Kursus",thProgress:"Progres",thQuiz:"Kuis Lulus",
+ revenueNote:"Pendapatan simulasi dari penjualan kursus berbayar bulan ini (setelah bagi hasil platform 30%).",
+ adminTitle:"Dashboard Admin",adminSub:"Statistik platform dan moderasi konten (simulasi).",
+ aUsers:"Total Pengguna",aCourses:"Total Kursus",aEnroll:"Total Pendaftaran",aRevenue:"Pendapatan Platform",
+ moderation:"Moderasi Ulasan & Kursus",modApprove:"Setujui",modHide:"Sembunyikan",modApproved:"Disetujui ✓",modHidden:"Disembunyikan",
+ modPending:"Menunggu moderasi",noMod:"Tidak ada item menunggu moderasi.",
+ footer:"BelajarKu — demo platform kursus online (LMS). Semua data fiktif dan tersimpan lokal di browser.",
+ progress:"Progres",quizPassed:"Kuis lulus",of:"dari",
+ toastReset:"Demo direset ke data awal.",toastWishAdd:"Ditambahkan ke wishlist ♡",toastWishRemove:"Dihapus dari wishlist",
+ toastLessonDone:"+50 XP · Lesson selesai ✓",toastQuizPass:"+100 XP · Kuis lulus 🎉",toastCert:"Sertifikat terbit! Cek menu Sertifikat 🎓",
+ levelPemula:"Pemula",levelMenengah:"Menengah",levelLanjut:"Lanjut",
+ greeting:"Halo, Alya 👋",certReady:"Sertifikat siap diterbitkan",
+ needQuiz:"Selesaikan semua lesson dan lulus semua kuis modul untuk mendapat sertifikat.",
+ yourProgress:"Progres kamu",allQuizPassed:"Semua kuis modul lulus ✓",
+ viewCert:"Lihat Sertifikat",takeQuiz:"Kerjakan Kuis Modul",moduleQuiz:"Kuis",
+ searchResults:"hasil pencarian untuk",siteHome:"Site home",calendar:"Calendar",privateFiles:"Private files",myCoursesList:"My courses",overview:"Course overview",tabProgress:"In progress",tabFuture:"Future",tabPast:"Past",available:"Available courses",topic:"Topic",participants:"Participants",gradebook:"Gradebook",upcoming:"Upcoming events",announcements:"Latest announcements",onlineUsers:"Online users",actPage:"Page",actQuiz:"Quiz",actAssign:"Assignment",actForum:"Forum",actUrl:"URL",question:"Question",notAnswered:"Not yet answered",answered:"Answered",markedOut:"Marked out of 1.00",quizNav:"Quiz navigation",finishAttempt:"Submit all and finish",yourAnswer:"Jawaban kamu",correctAns:"Jawaban benar",correct:"Benar",incorrect:"Salah",scoreLine:"Skor kamu",downloadCert:"Unduh Sertifikat",printCert:"Cetak",certScore:"Nilai akhir",forumToast:"Forum diskusi (simulasi): sapa teman sekelasmu di sini.",urlToast:"Tautan referensi eksternal (simulasi).",filesToast:"Private files (simulasi): belum ada berkas.",calToast:"Calendar (simulasi): tenggat kuis & tugas tampil di sini.",msgToast:"Pesan (simulasi): 1 pesan dari mentor Rani Prameswari.",
+    navPoints:"Poin & Voucher",pointsTitle:"Poin & Voucher E-Wallet",
+    pointsSub:"Selesaikan kursus untuk mendapat 500 poin per kursus, lalu tukar dengan voucher e-wallet (simulasi/demo).",
+    pointsBalance:"Saldo Poin",pointsHistory:"Riwayat Poin",earn:"Masuk",redeemLabel:"Keluar",
+    redeemTitle:"Tukar Voucher E-Wallet (Simulasi)",wallet:"Pilih e-wallet",denom:"Nominal voucher",
+    phone:"Nomor HP tujuan",phonePh:"cth. 081234567890",phoneBad:"Format nomor HP Indonesia tidak valid (mulai 08/+62, 10-14 digit).",
+    securityStep:"Verifikasi Keamanan",setPin:"Buat PIN 6 digit",enterPin:"Masukkan PIN 6 digit",
+    confirmPin:"Ulangi PIN",pinMismatch:"PIN dan ulangan PIN tidak sama.",pinFormat:"PIN harus 6 digit angka.",
+    pinWrong:"PIN salah. Percobaan tersisa",pinLocked:"PIN terkunci sementara karena terlalu banyak percobaan salah. Coba lagi nanti.",
+    totpCode:"Kode 2FA (TOTP) 6 digit",totpWrong:"Kode 2FA salah atau kedaluwarsa.",
+    totpSetup:"Aktifkan 2FA: simpan secret ini di aplikasi authenticator kamu",
+    totpHelper:"Pembantu demo (tanpa aplikasi authenticator): kode 2FA saat ini",
+    totpEnabled:"2FA aktif",totpDisabled:"2FA nonaktif",enable2fa:"Aktifkan 2FA",disable2fa:"Nonaktifkan 2FA",
+    redeemBtn:"Tukar Sekarang",redeemSuccess:"Voucher berhasil ditukar (simulasi/demo)!",
+    insufficient:"Poin tidak cukup untuk voucher ini.",voucherCode:"Kode voucher (simulasi)",
+    redemptionHistory:"Riwayat Penukaran",noHistory:"Belum ada riwayat.",
+    securitySettings:"Pengaturan Keamanan",changePin:"Ganti PIN",oldPin:"PIN lama",newPin:"PIN baru 6 digit",
+    pinChanged:"PIN berhasil diganti.",pinSet:"PIN berhasil dibuat.",activityLog:"Log Aktivitas Keamanan & Penukaran",
+    pointsEarned:"500 poin dari menyelesaikan kursus",seedPoints:"Bonus awal demo",
+    voucherSimNote:"Voucher ini simulasi/demo untuk portofolio — tidak bisa dipakai di GoPay/DANA/OVO sungguhan dan tidak ada saldo yang terkirim.",
+    costPoints:"poin",toPhone:"ke nomor",
+    navLogin:"Masuk",loginTitle:"Masuk ke BelajarKu",loginSub:"Masuk dengan email, atau satu klik lewat ChainlySSO (simulasi SSO demo).",
+    email:"Email",password:"Kata sandi",loginBtn:"Masuk",orWith:"atau",
+    ssoLogin:"Masuk dengan ChainlySSO",ssoRegister:"Daftar dengan ChainlySSO",
+    chainlyTagline:"ChainlySSO — Satu akun untuk semua aplikasi Chainly",
+    chainlySub:"Masuk ke ChainlySSO untuk melanjutkan ke BelajarKu. Ini simulasi SSO demo, bukan layanan sungguhan.",
+    chainlyRegisterSub:"Buat akun ChainlySSO baru untuk melanjutkan ke BelajarKu (simulasi demo).",
+    fullName:"Nama lengkap",createAccount:"Buat Akun & Lanjut",continueBtn2:"Lanjut",
+    demoCred:"Akun demo ChainlySSO: chainly@chainly.id / chainly-demo",
+    wrongPassword:"Email atau kata sandi ChainlySSO salah.",userExists:"Email ChainlySSO sudah terdaftar. Silakan masuk.",
+    consentTitle:"Izinkan BelajarKu mengakses akun ChainlySSO kamu?",
+    consentSub:"BelajarKu meminta izin berikut (simulasi OAuth2/OIDC):",
+    scopeProfile:"Profil dasar (nama & avatar)",scopeEmail:"Alamat email",scopePoints:"Poin BelajarKu (saldo & riwayat)",
+    allow:"Izinkan",cancelBtn:"Batal",techDetail:"Detail teknis (simulasi OAuth2 + PKCE)",
+    ssoCancelled:"Masuk dengan ChainlySSO dibatalkan. Kamu kembali ke halaman masuk.",
+    ssoSuccess:"Berhasil masuk dengan ChainlySSO. Akun BelajarKu terhubung otomatis.",
+    linkedChainly:"Terhubung dengan ChainlySSO",notLinked:"Belum terhubung dengan ChainlySSO",
+    connectedApps:"Aplikasi terhubung",revoke:"Putuskan Koneksi",revoked:"Koneksi ChainlySSO diputuskan.",
+    emailLoginHint:"Demo email: alya@belajarku.id / belajar-demo",
+    emailLoginOk:"Berhasil masuk dengan email (simulasi).",
+    profileSecurity:"Profil & Keamanan",navProfile:"Profil",profileTitle:"Profil Saya",profileSub:"Identitas akun BelajarKu kamu.",fullName:"Nama lengkap",emailAddr:"Alamat email",saveProfile:"Simpan Profil",profileSaved:"Profil tersimpan.",ssoBadge:"Terhubung via ChainlySSO",managedByChainly:"Dikelola di ChainlySSO",managedNote:"Nama, email, dan foto profil dikelola di portal ChainlySSO dan otomatis berlaku di BelajarKu.",openChainlyPortal:"Buka Portal ChainlySSO ↗",pointsHolder:"Pemilik akun poin",hideSidebar:"Sembunyikan sidebar",showSidebar:"Tampilkan sidebar",hideHeader:"Sembunyikan menu header",showHeader:"Tampilkan menu header",ssoSimNote:"SSO ChainlySSO ini simulasi demo di browser — tidak ada server ChainlySSO sungguhan dan kata sandi demo tidak dikirim ke mana pun."},
+en:{banner:"<strong>Demo Mode.</strong> All courses, mentors, and students are fictional. Data is stored only in this browser (localStorage), with no real payments.",
+ reset:"Reset Demo",demo:"Demo",searchPh:"Search courses, mentors, topics…",
+ navHome:"Home",navMy:"My Courses",navDash:"Dashboard",navCert:"Certificates",navVerify:"Verify",
+ roleStudent:"Student",roleMentor:"Mentor",roleAdmin:"Admin",
+ catAll:"All Categories",catProgramming:"Programming",catData:"Data",catDesain:"Design",catBisnis:"Business",catBahasa:"Language",
+ heroEyebrow:"Online Course Platform · LMS",heroTitle:"Learn a new skill, <em>all the way to a certificate.</em>",
+ heroLede:"Indonesian-language courses with video lessons, structured curriculum, module quizzes, practical assignments, and verified certificates. Start free, continue anytime.",
+ heroCta:"Explore Courses",heroCta2:"My Courses",
+ statCourses:"Courses",statStudents:"Students learning",statRating:"Average rating",statCert:"Certificates issued",
+ pathTitle:"Popular Learning Path",pathSub:"Follow this sequence to become a beginner web developer.",
+ path1:"JavaScript from Zero",path1s:"Modern web foundations · Free",
+ path2:"React & TypeScript",path2s:"Build real applications",
+ path3:"BelajarKu Certificate",path3s:"Verification code BK-2026",
+ continueTitle:"Continue Learning",continueSub:"Courses you are taking, Alya. One more lesson today keeps your streak alive.",
+ continueBtn:"Continue",doneOf:"completed",
+ catalogTitle:"Course Catalog",catalogSub:"10 courses by Indonesian mentors. Filter by category, level, and price.",
+ fAll:"All Prices",fFree:"Free",fPaid:"Paid",fLevel:"All Levels",
+ sortPop:"Most Popular",sortRating:"Highest Rating",sortCheap:"Lowest Price",sortExp:"Highest Price",
+ students:"students",free:"FREE",bestseller:"Bestseller",enrolled:"Enrolled",
+ noResult:"No courses match. Try changing your keyword or filters.",
+ wishlistTitle:"My Wishlist",wishlistSub:"Courses you saved for later.",
+ wishlistEmpty:"Your wishlist is empty. Tap the heart icon on a course card to save it.",
+ myTitle:"My Courses",mySub:"All courses you have taken and your progress.",
+ myEmpty:"No courses yet. Explore the catalog and take your first course.",
+ dashTitle:"Student Dashboard",dashSub:"Your progress, XP, streak, and learning rank this week.",
+ dEnrolled:"Enrolled Courses",dDone:"Lessons Completed",dXp:"Total XP",dStreak:"Learning Streak",dStreakS:"days in a row",dCert:"Certificates",
+ leaderboard:"Weekly Leaderboard",you:"You",xp:"XP",
+ recentNotif:"Recent Notifications",seeAll:"See all",
+ backCatalog:"← Back to catalog",curriculum:"Course Curriculum",modules:"modules",lessons:"lessons",
+ mentorBy:"Mentor",whatLearn:"What you will learn",reviews:"Student Reviews",
+ enrollFree:"Take Free Course",buyNow:"Buy Now",startLearn:"Start Learning",continueLearn:"Continue Learning",
+ includes:"This course includes",incVideo:"HD video lessons (simulated)",incQuiz:"Quiz in every module",incTask:"Practical assignment + feedback",incCert:"Verified certificate",incLife:"Lifetime access",
+ writeReview:"Write a Review",reviewPh:"Share your learning experience…",sendReview:"Send Review",
+ ratingLabel:"Your rating",reviewThanks:"Review sent. Thank you!",
+ lessonText:"Lesson Material",markDone:"Mark as Done",doneLabel:"Done ✓",nextLesson:"Next Lesson →",
+ prevLesson:"← Previous",videoSim:"Simulated video — press play to run the placeholder",
+ playing:"Playing simulated video…",paused:"Video paused",
+ quizTitle:"Module Quiz",quizSub:"Answer every question. Passing score is 70. You can retry until you pass.",
+ quizSubmit:"Submit Answers",quizRetry:"Retry Quiz",quizPass:"Passed! 🎉",quizFail:"Not passed yet",
+ quizScore:"Your score",quizNeed:"Please answer every question first.",
+ taskTitle:"Mini Assignment",taskSubmit:"Submit Assignment",taskPh:"Write your answer or a link to your work here…",
+ taskDone:"Assignment submitted ✓ Your mentor will give feedback (simulated).",taskNeed:"Please fill in your assignment first.",
+ certTitle:"My Certificates",certSub:"Certificates are issued automatically at 100% progress with all module quizzes passed.",
+ certEmpty:"No certificates yet. Finish a course at 100% and pass all its module quizzes.",
+ certOf:"Certificate of Completion",certGiven:"Awarded to",certFor:"for completing the course",
+ certVerify:"Verify this code in the Verify menu",certDate:"Issue date",
+ verifyTitle:"Verify Certificate",verifySub:"Enter a certificate code (format BK-2026-XXXXXX) to check its authenticity.",
+ verifyBtn:"Verify",verifyOk:"Valid certificate ✓",verifyBad:"Code not found. Please double-check the certificate code.",
+ checkout:"Checkout (Simulation)",payWith:"Simulated payment method",payTotal:"Total to pay",
+ payNow:"Pay Now",payProcessing:"Processing simulated payment…",paySuccess:"Payment successful (simulated). Happy learning!",
+ enrollSuccess:"Enrolled successfully. Happy learning!",close:"Close",cancel:"Cancel",
+ notifTitle:"Notifications",notifEmpty:"No notifications.",
+ mentorTitle:"Mentor Dashboard",mentorSub:"Manage your courses, monitor students, and view revenue (simulated).",
+ mCourses:"My Courses (Mentor)",mStudents:"Total Students",mRevenue:"Revenue This Month",mRating:"Average Rating",
+ createCourse:"Create New Course",cTitle:"Course title",cCat:"Category",cLevel:"Level",cPrice:"Price (Rp, 0 = free)",
+ cDesc:"Short description",cCreate:"Publish Course",cNeed:"Course title is required.",
+ courseCreated:"New course published and visible in the catalog ✓",
+ mentorStudents:"Students & Progress",thStudent:"Student",thCourse:"Course",thProgress:"Progress",thQuiz:"Quizzes Passed",
+ revenueNote:"Simulated revenue from paid course sales this month (after 30% platform share).",
+ adminTitle:"Admin Dashboard",adminSub:"Platform statistics and content moderation (simulated).",
+ aUsers:"Total Users",aCourses:"Total Courses",aEnroll:"Total Enrollments",aRevenue:"Platform Revenue",
+ moderation:"Review & Course Moderation",modApprove:"Approve",modHide:"Hide",modApproved:"Approved ✓",modHidden:"Hidden",
+ modPending:"Pending moderation",noMod:"Nothing pending moderation.",
+ footer:"BelajarKu — online course platform (LMS) demo. All data is fictional and stored locally in your browser.",
+ progress:"Progress",quizPassed:"Quizzes passed",of:"of",
+ toastReset:"Demo reset to initial data.",toastWishAdd:"Added to wishlist ♡",toastWishRemove:"Removed from wishlist",
+ toastLessonDone:"+50 XP · Lesson completed ✓",toastQuizPass:"+100 XP · Quiz passed 🎉",toastCert:"Certificate issued! Check the Certificates menu 🎓",
+ levelPemula:"Beginner",levelMenengah:"Intermediate",levelLanjut:"Advanced",
+ greeting:"Hi, Alya 👋",certReady:"Certificate ready to issue",
+ needQuiz:"Finish all lessons and pass all module quizzes to earn the certificate.",
+ yourProgress:"Your progress",allQuizPassed:"All module quizzes passed ✓",
+ viewCert:"View Certificate",takeQuiz:"Take Module Quiz",moduleQuiz:"Quiz",
+ searchResults:"search results for",siteHome:"Site home",calendar:"Calendar",privateFiles:"Private files",myCoursesList:"My courses",overview:"Course overview",tabProgress:"In progress",tabFuture:"Future",tabPast:"Past",available:"Available courses",topic:"Topic",participants:"Participants",gradebook:"Gradebook",upcoming:"Upcoming events",announcements:"Latest announcements",onlineUsers:"Online users",actPage:"Page",actQuiz:"Quiz",actAssign:"Assignment",actForum:"Forum",actUrl:"URL",question:"Question",notAnswered:"Not yet answered",answered:"Answered",markedOut:"Marked out of 1.00",quizNav:"Quiz navigation",finishAttempt:"Submit all and finish",yourAnswer:"Your answer",correctAns:"Correct answer",correct:"Correct",incorrect:"Incorrect",scoreLine:"Your score",downloadCert:"Download Certificate",printCert:"Print",certScore:"Final grade",forumToast:"Discussion forum (simulated): say hello to your classmates here.",urlToast:"External reference link (simulated).",filesToast:"Private files (simulated): no files yet.",calToast:"Calendar (simulated): quiz and assignment deadlines appear here.",msgToast:"Messages (simulated): 1 message from mentor Rani Prameswari.",
+    navPoints:"Points & Vouchers",pointsTitle:"Points & E-Wallet Vouchers",
+    pointsSub:"Complete a course to earn 500 points per course, then redeem e-wallet vouchers (simulation/demo).",
+    pointsBalance:"Points Balance",pointsHistory:"Points History",earn:"Earned",redeemLabel:"Redeemed",
+    redeemTitle:"Redeem E-Wallet Voucher (Simulation)",wallet:"Choose e-wallet",denom:"Voucher denomination",
+    phone:"Destination phone number",phonePh:"e.g. 081234567890",phoneBad:"Invalid Indonesian phone format (starts 08/+62, 10-14 digits).",
+    securityStep:"Security Verification",setPin:"Create a 6-digit PIN",enterPin:"Enter your 6-digit PIN",
+    confirmPin:"Repeat PIN",pinMismatch:"PIN and confirmation do not match.",pinFormat:"PIN must be 6 digits.",
+    pinWrong:"Wrong PIN. Attempts left",pinLocked:"PIN temporarily locked after too many wrong attempts. Try again later.",
+    totpCode:"2FA (TOTP) 6-digit code",totpWrong:"Wrong or expired 2FA code.",
+    totpSetup:"Enable 2FA: save this secret in your authenticator app",
+    totpHelper:"Demo helper (no authenticator app needed): current 2FA code",
+    totpEnabled:"2FA enabled",totpDisabled:"2FA disabled",enable2fa:"Enable 2FA",disable2fa:"Disable 2FA",
+    redeemBtn:"Redeem Now",redeemSuccess:"Voucher redeemed successfully (simulation/demo)!",
+    insufficient:"Not enough points for this voucher.",voucherCode:"Voucher code (simulation)",
+    redemptionHistory:"Redemption History",noHistory:"No history yet.",
+    securitySettings:"Security Settings",changePin:"Change PIN",oldPin:"Old PIN",newPin:"New 6-digit PIN",
+    pinChanged:"PIN changed successfully.",pinSet:"PIN created successfully.",activityLog:"Security & Redemption Activity Log",
+    pointsEarned:"500 points for completing the course",seedPoints:"Demo welcome bonus",
+    voucherSimNote:"This voucher is a simulation/demo for portfolio purposes — it cannot be used in real GoPay/DANA/OVO and no balance is sent.",
+    costPoints:"points",toPhone:"to number",
+    navLogin:"Log in",loginTitle:"Log in to BelajarKu",loginSub:"Log in with email, or one click via ChainlySSO (demo SSO simulation).",
+    email:"Email",password:"Password",loginBtn:"Log in",orWith:"or",
+    ssoLogin:"Log in with ChainlySSO",ssoRegister:"Register with ChainlySSO",
+    chainlyTagline:"ChainlySSO — One account for all Chainly apps",
+    chainlySub:"Log in to ChainlySSO to continue to BelajarKu. This is a demo SSO simulation, not a real service.",
+    chainlyRegisterSub:"Create a new ChainlySSO account to continue to BelajarKu (demo simulation).",
+    fullName:"Full name",createAccount:"Create Account & Continue",continueBtn2:"Continue",
+    demoCred:"Demo ChainlySSO account: chainly@chainly.id / chainly-demo",
+    wrongPassword:"Wrong ChainlySSO email or password.",userExists:"This ChainlySSO email is already registered. Please log in.",
+    consentTitle:"Allow BelajarKu to access your ChainlySSO account?",
+    consentSub:"BelajarKu requests the following permissions (OAuth2/OIDC simulation):",
+    scopeProfile:"Basic profile (name & avatar)",scopeEmail:"Email address",scopePoints:"BelajarKu points (balance & history)",
+    allow:"Allow",cancelBtn:"Cancel",techDetail:"Technical details (OAuth2 + PKCE simulation)",
+    ssoCancelled:"ChainlySSO login cancelled. You are back at the login page.",
+    ssoSuccess:"Logged in with ChainlySSO. Your BelajarKu account is linked automatically.",
+    linkedChainly:"Linked with ChainlySSO",notLinked:"Not linked with ChainlySSO",
+    connectedApps:"Connected apps",revoke:"Revoke Connection",revoked:"ChainlySSO connection revoked.",
+    emailLoginHint:"Demo email: alya@belajarku.id / belajar-demo",
+    emailLoginOk:"Logged in with email (simulated).",
+    profileSecurity:"Profile & Security",navProfile:"Profile",profileTitle:"My Profile",profileSub:"Your BelajarKu account identity.",fullName:"Full name",emailAddr:"Email address",saveProfile:"Save Profile",profileSaved:"Profile saved.",ssoBadge:"Connected via ChainlySSO",managedByChainly:"Managed in ChainlySSO",managedNote:"Your name, email, and profile photo are managed in the ChainlySSO portal and apply automatically in BelajarKu.",openChainlyPortal:"Open ChainlySSO Portal ↗",pointsHolder:"Points account holder",hideSidebar:"Hide sidebar",showSidebar:"Show sidebar",hideHeader:"Hide header menu",showHeader:"Show header menu",ssoSimNote:"This ChainlySSO SSO is a demo simulation in your browser — there is no real ChainlySSO server and the demo password is never sent anywhere."}
+};
+
+function seedState(){
+  return {
+    lang:"id", role:"student",
+    customCourses:[],
+    enrollments:{
+      "js-dasar":{done:["0-0","0-1","0-2","1-0","1-1","1-2"],quiz:{0:100,1:75},task:"",cert:null,enrolledAt:"2026-12-10"},
+      "python-data":{done:["0-0","0-1","0-2"],quiz:{0:75},task:"",cert:null,enrolledAt:"2026-12-12"},
+      "keuangan-pribadi":{done:["0-0","0-1"],quiz:{},task:"",cert:null,enrolledAt:"2026-12-15"}
+    },
+    wishlist:["uiux-figma","inggris-karier"],
+    reviews:{
+      "js-dasar":[{name:"Fajar Nugroho",rating:5,text:"Penjelasannya runtut, langsung praktik. Cocok banget buat pemula total.",status:"approved"},
+                  {name:"Maya Kusuma",rating:5,text:"Bagian DOM dan fetch API akhirnya bikin saya paham cara web bekerja.",status:"approved"}],
+      "react-lanjut":[{name:"Hendra Wijaya",rating:5,text:"Materi hooks-nya dalam, proyek akhirnya kepakai buat portofolio.",status:"approved"}],
+      "uiux-figma":[{name:"Tania Rahma",rating:5,text:"Design system-nya diajarkan step by step, sangat membantu.",status:"pending"}]
+    },
+    notifications:[
+      {icon:"🔥",id:"Streak 5 hari! Satu lesson lagi hari ini untuk mempertahankannya.",en:"5-day streak! One more lesson today to keep it alive.",time:"Hari ini"},
+      {icon:"🎯",id:"Kuis Modul 2 JavaScript dari Nol sudah lulus dengan skor 75.",en:"Module 2 quiz of JavaScript from Zero passed with a score of 75.",time:"Kemarin"},
+      {icon:"💸",id:"Promo akhir tahun: kursus berbayar diskon hingga 50% (simulasi).",en:"Year-end promo: paid courses up to 50% off (simulated).",time:"2 hari lalu"}
+    ],
+    xp:1850, streak:5,
+    points:1500, awardedCourses:{},
+    pointsLedger:[{type:"earn",amount:1500,label:"Bonus awal demo",time:"2026-12-15"}],
+    redemptions:[],
+    security:{pinHash:null,pinSalt:null,totpSecret:null,totpEnabled:false,pinAttempts:0,lockedUntil:0},
+    activityLog:[{icon:"🎁",text:"Bonus awal demo 1.500 poin",time:"2026-12-15"}],
+    chainly:null, chainlyUsers:{}, profile:{name:"Alya Pratama",email:"demo@belajarku.id"},
+    moderation:{}
+  };
+}
+var S;
+try{ S = JSON.parse(localStorage.getItem(LS_KEY)) || seedState(); }
+catch(e){ S = seedState(); }
+if(!S.enrollments) S = seedState();
+if(S.points===undefined){ S.points=1500; S.awardedCourses={};
+  S.pointsLedger=[{type:"earn",amount:1500,label:"Bonus awal demo",time:"2026-12-15"}];
+  S.redemptions=[]; S.activityLog=[{icon:"🎁",text:"Bonus awal demo 1.500 poin",time:"2026-12-15"}];
+  S.security={pinHash:null,pinSalt:null,totpSecret:null,totpEnabled:false,pinAttempts:0,lockedUntil:0}; }
+if(S.chainly===undefined){ S.chainly=null; S.chainlyUsers={}; }
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+function t(k){ return (I18N[S.lang] && I18N[S.lang][k]) || I18N.id[k] || k; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+/* Identitas aktif: ChainlySSO SSO bila sesi ada, selain itu akun demo. */
+function chainlyIdentity(){
+  try{
+    var sess=JSON.parse(localStorage.getItem("chainlyid_session")||"null");
+    if(!sess||!sess.email) return null;
+    var rev=JSON.parse(localStorage.getItem("chainlyid_revoked")||"[]");
+    if(Array.isArray(rev)&&rev.some(function(r){return r==="belajarku"||r==="/belajarku/"||(r&&r.app==="belajarku");})) return null;
+    var acc=JSON.parse(localStorage.getItem("chainlyid_account")||"null");
+    var prof=JSON.parse(localStorage.getItem("chainlyid_profile")||"null");
+    var photo=null;
+    if(prof&&prof.photoDataUrl&&Array.isArray(prof.appliedApps)&&
+       prof.appliedApps.some(function(a){return a==="/belajarku/"||a==="belajarku";})) photo=prof.photoDataUrl;
+    return {sso:true,name:sess.name||(acc&&acc.name)||sess.email.split("@")[0],
+      email:sess.email,photo:photo};
+  }catch(e){ return null; }
+}
+function identity(){
+  var c=chainlyIdentity(); if(c) return c;
+  var p=S.profile||{};
+  return {sso:false,name:p.name||"Alya Pratama",email:p.email||"demo@belajarku.id",photo:null};
+}
+function identityAvatarHtml(size){
+  var idn=identity(), st='width:'+size+'px;height:'+size+'px';
+  return idn.photo?'<img src="'+esc(idn.photo)+'" alt="" style="'+st+';border-radius:50%;object-fit:cover;vertical-align:middle">'
+    :'<span style="display:inline-flex;'+st+';border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-weight:800;vertical-align:middle">'+esc(idn.name.trim().charAt(0).toUpperCase())+'</span>';
+}
+function rp(n){ return n===0 ? t("free") : "Rp" + n.toLocaleString("id-ID"); }
+function courses(){ return SEED_COURSES.concat(S.customCourses||[]); }
+function courseById(id){ var c=courses(); for(var i=0;i<c.length;i++) if(c[i].id===id) return c[i]; return null; }
+function lessonCount(c){ return c.mods.reduce(function(a,m){return a+m[1].length;},0); }
+function totalDur(c){ return lessonCount(c)*12; }
+function enr(id){ return S.enrollments[id] || null; }
+function progressOf(id){ var c=courseById(id), e=enr(id); if(!c||!e) return 0;
+  return Math.round(e.done.length/lessonCount(c)*100); }
+function quizPassedCount(id){ var e=enr(id); if(!e) return 0;
+  return Object.keys(e.quiz).filter(function(k){return e.quiz[k]>=70;}).length; }
+function allQuizPassed(id){ var c=courseById(id); return quizPassedCount(id) >= c.mods.length; }
+function stars(r){ var full=Math.round(r), s=""; for(var i=0;i<5;i++) s += i<full?"★":"☆"; return s; }
+function levelLabel(l){ return t("level"+l) || l; }
+function catLabel(c){ return t("cat"+c) || c; }
+function toast(msg){ var el=document.getElementById("toast"); el.textContent=msg;
+  el.classList.add("show"); clearTimeout(el._h); el._h=setTimeout(function(){el.classList.remove("show");},3200); }
+function notify(icon,idText,enText){ S.notifications.unshift({icon:icon,id:idText,en:enText,time:S.lang==="id"?"Baru saja":"Just now"}); }
+function certCode(){ var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s="";
+  for(var i=0;i<6;i++) s+=chars[Math.floor(Math.random()*chars.length)]; return "BK-2026-"+s; }
+function maybeIssueCert(id){
+  var e=enr(id); if(!e || e.cert) return false;
+  if(progressOf(id)===100 && allQuizPassed(id)){
+    var scores=Object.keys(e.quiz).map(function(k){return e.quiz[k];});
+    var avg=scores.length?Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length):100;
+    e.cert={code:certCode(),date:new Date().toISOString().slice(0,10),name:identity().name,score:avg};
+    S.xp+=300;
+    if(!S.awardedCourses[id]){ S.awardedCourses[id]=true; S.points+=500;
+      S.pointsLedger.unshift({type:"earn",amount:500,
+        label:(S.lang==="id"?"500 poin dari menyelesaikan kursus ":"500 points for completing ")+courseById(id).title,
+        time:new Date().toISOString().slice(0,10)});
+      S.activityLog.unshift({icon:"⭐",text:"+500 poin — "+courseById(id).title,time:new Date().toISOString().slice(0,10)}); }
+    notify("🎓","Sertifikat kursus "+courseById(id).title+" terbit: "+e.cert.code,
+                 "Certificate for "+courseById(id).title+" issued: "+e.cert.code);
+    save(); toast(t("toastCert")); setTimeout(function(){ openCertModal(id); },350); return true;
+  } return false;
+}
+
+function openCertModal(id){
+  var c=courseById(id), e=enr(id); if(!c||!e||!e.cert) return;
+  var root=document.getElementById("modalRoot");
+  root.innerHTML='<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" style="max-width:640px">'
+    +'<h2 style="text-align:center">🎓 '+t("certReady")+'</h2>'
+    + certCard(c,e)
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+    +'<button class="btn btn-primary" id="certDownload" type="button" style="flex:1">⬇ '+t("downloadCert")+'</button>'
+    +'<button class="btn btn-navy" id="certPrint" type="button" style="flex:1">🖨 '+t("printCert")+'</button>'
+    +'<button class="btn btn-ghost" id="certVerifyGo" type="button" style="flex:1">🔎 '+t("navVerify")+'</button>'
+    +'<button class="btn btn-ghost" id="certClose" type="button" style="flex:1">'+t("close")+'</button></div>'
+    +'</div></div>';
+  document.getElementById("certClose").onclick=function(){ root.innerHTML=""; };
+  document.getElementById("modalBack").onclick=function(ev){ if(ev.target.id==="modalBack") root.innerHTML=""; };
+  document.getElementById("certVerifyGo").onclick=function(){ root.innerHTML=""; go("verify"); };
+  document.getElementById("certPrint").onclick=function(){ window.print(); };
+  document.getElementById("certDownload").onclick=function(){
+    var doc='<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Sertifikat BelajarKu '+e.cert.code+'</title>'
+      +'<style>body{font-family:Georgia,serif;background:#f8f9fa;display:grid;place-items:center;min-height:100vh;margin:0}'
+      +'.cert{background:#fffdf5;border:6px double #0f6cbf;border-radius:12px;padding:48px 56px;text-align:center;max-width:720px}'
+      +'h1{color:#0a4d8c}.code{background:#0f6cbf;color:#fff;padding:8px 20px;border-radius:4px;font-weight:bold;letter-spacing:.08em}</style></head>'
+      +'<body><div class="cert"><p>BelajarKu — Platform Kursus Online</p><h1>Sertifikat Penyelesaian</h1>'
+      +'<p>Diberikan kepada</p><h2>'+esc(identity().sso?identity().name:e.cert.name)+'</h2><p>atas penyelesaian kursus</p><h3>'+esc(c.title)+'</h3>'
+      +'<p>Nilai akhir: <b>'+(e.cert.score||100)+'/100</b> · Tanggal: '+esc(e.cert.date)+' · Mentor: '+esc(c.mentor)+'</p>'
+      +'<p><span class="code">'+esc(e.cert.code)+'</span></p>'
+      +'<p>Verifikasi kode ini di BelajarKu menu Verifikasi.</p></div></body></html>';
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([doc],{type:"text/html"}));
+    a.download="sertifikat-belajarku-"+e.cert.code+".html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+  };
+}
+/* ===== Router & chrome ===== */
+var view = {name:"home", courseId:null, mod:0, lesson:0};
+var filter = {cat:"all", price:"all", level:"all", sort:"pop", q:""};
+var overviewTab="progress";
+function go(name, courseId, mod, lesson){
+  view={name:name, courseId:courseId||null, mod:mod||0, lesson:lesson||0};
+  render(); window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderChrome(){
+  document.documentElement.lang = S.lang;
+  document.getElementById("bannerText").innerHTML = t("banner");
+  document.getElementById("resetBtn").textContent = "↺ " + t("reset");
+  document.getElementById("demoBadge").textContent = t("demo");
+  document.getElementById("searchInput").placeholder = t("searchPh");
+  document.getElementById("footerText").textContent = t("footer");
+  var idn=identity(), av=document.getElementById("avatarEl");
+  if(S.role==="student"){
+    av.innerHTML=idn.photo?'<img src="'+esc(idn.photo)+'" alt="">':esc(idn.name.trim().charAt(0).toUpperCase());
+    av.title=idn.name+(idn.sso?" · ChainlySSO":"");
+    document.getElementById("navUserName").textContent=idn.name;
+  }else{
+    av.textContent=S.role==="mentor"?"R":"AD";
+    av.title=S.role==="mentor"?"Rani Prameswari":"Admin BelajarKu";
+    document.getElementById("navUserName").textContent="";
+  }
+  syncSidebarToggle();
+  var nav = S.role==="student"
+    ? [["home",t("navHome")],["my",t("navMy")],["dash",t("navDash")],["points",t("navPoints")],["certs",t("navCert")],["login",t("navLogin")],["verify",t("navVerify")]]
+    : S.role==="mentor" ? [["mentor",t("navDash")],["home",t("catalogTitle")],["verify",t("navVerify")]]
+    : [["admin",t("navDash")],["home",t("catalogTitle")],["verify",t("navVerify")]];
+  document.getElementById("navLinks").innerHTML = nav.map(function(n){
+    return '<button type="button" data-nav="'+n[0]+'">'+esc(n[1])+'</button>'; }).join("");
+  document.querySelectorAll("[data-nav]").forEach(function(b){
+    b.onclick=function(){ closeSidebarMobile(); go(b.getAttribute("data-nav")); }; });
+  var roles=[["student",t("roleStudent")],["mentor",t("roleMentor")],["admin",t("roleAdmin")]];
+  document.getElementById("roleSeg").innerHTML = roles.map(function(r){
+    return '<button type="button" data-role="'+r[0]+'" aria-pressed="'+(S.role===r[0])+'">'+esc(r[1])+'</button>'; }).join("");
+  document.querySelectorAll("[data-role]").forEach(function(b){
+    b.onclick=function(){ S.role=b.getAttribute("data-role"); save(); closeSidebarMobile();
+      go(S.role==="mentor"?"mentor":S.role==="admin"?"admin":"home"); }; });
+  document.querySelectorAll("#langSeg button").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===S.lang));
+    b.onclick=function(){ S.lang=b.getAttribute("data-lang"); save(); render(); }; });
+  var cats=["all"].concat(CATS);
+  document.getElementById("catBar").innerHTML = cats.map(function(c){
+    var label = c==="all" ? t("catAll") : (CAT_ICON[c]+" "+catLabel(c));
+    return '<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(filter.cat===c)+'">'+esc(label)+'</button>'; }).join("");
+  document.querySelectorAll("[data-cat]").forEach(function(b){
+    b.onclick=function(){ filter.cat=b.getAttribute("data-cat");
+      if(view.name!=="home") view.name="home"; render();
+      var el=document.getElementById("katalog"); if(el) el.scrollIntoView({behavior:"smooth"}); }; });
+  var bell=document.getElementById("bellBtn");
+  bell.innerHTML = "🔔" + (S.notifications.length?'<span class="dot">'+Math.min(S.notifications.length,9)+'</span>':"");
+  var wish=document.getElementById("wishBtn");
+  wish.innerHTML = (S.wishlist.length?"♥":"♡") + (S.wishlist.length?'<span class="dot">'+S.wishlist.length+'</span>':"");
+  renderDrawer(); renderBlocks(); syncHeaderToggle();
+}
+function renderDrawer(){
+  var el=document.getElementById("drawer"); if(!el) return;
+  var savedPanel=document.getElementById("headerPanel");
+  if(savedPanel && savedPanel.parentNode===el) el.removeChild(savedPanel);
+  function link(viewName,icon,label){
+    return '<button type="button" class="dlink'+(view.name===viewName?" active":"")+'" data-drawer="'+viewName+'">'
+      +'<span aria-hidden="true">'+icon+'</span>'+esc(label)+'</button>'; }
+  var enrolled=Object.keys(S.enrollments);
+  el.innerHTML='<div class="drawer-card"><div class="dlinks">'
+    + link(S.role==="mentor"?"mentor":S.role==="admin"?"admin":"dash","📊",t("navDash"))
+    + link("home","🏠",t("siteHome"))
+    + '<button type="button" class="dlink" data-drawer-action="calendar"><span aria-hidden="true">📅</span>'+t("calendar")+'</button>'
+    + '<button type="button" class="dlink" data-drawer-action="files"><span aria-hidden="true">🗂️</span>'+t("privateFiles")+'</button>'
+    + link("profile","👤",t("navProfile"))
+    + link("login","🔑",t("navLogin"))
+    + link("points","⭐",t("navPoints"))
+    + link("certs","🎓",t("navCert"))
+    + link("verify","🔎",t("navVerify"))
+    + link("wishlist","♡","Wishlist")
+    + link("notif","🔔",t("notifTitle"))
+    +'</div><div class="sub">'+t("myCoursesList")+'</div><div class="dlinks">'
+    + (enrolled.length? enrolled.map(function(id){ var c=courseById(id); if(!c) return "";
+        return '<button type="button" class="dlink'+(view.courseId===id?" active":"")+'" data-drawer-course="'+id+'">'
+          +'<span aria-hidden="true">'+c.glyph+'</span><span>'+esc(c.title)
+          +'<br><span class="small muted">'+progressOf(id)+'%</span></span></button>'; }).join("")
+      : '<div style="padding:4px 16px 12px" class="small muted">—</div>')
+    +'</div></div>';
+  el.querySelectorAll("[data-drawer]").forEach(function(b){
+    b.onclick=function(){ closeSidebarMobile(); go(b.getAttribute("data-drawer")); }; });
+  el.querySelectorAll("[data-drawer-course]").forEach(function(b){
+    b.onclick=function(){ closeSidebarMobile(); go("detail", b.getAttribute("data-drawer-course")); }; });
+  el.querySelectorAll("[data-drawer-action]").forEach(function(b){
+    b.onclick=function(){ toast(t(b.getAttribute("data-drawer-action")==="calendar"?"calToast":"filesToast")); }; });
+  placeHeaderPanel(savedPanel);
+}
+function renderBlocks(){
+  var el=document.getElementById("blocks"); if(!el) return;
+  var days=["S","M","T","W","T","F","S"], cells="", first=2, total=31, today=19;
+  for(var i=0;i<first;i++) cells+="<td></td>";
+  for(var d=1;d<=total;d++){
+    var cls=d===today?"today":([21,24,28].indexOf(d)>=0?"event":"");
+    cells+='<td class="'+cls+'">'+d+"</td>";
+    if((first+d)%7===0) cells+="</tr><tr>";
+  }
+  var online=[identity().name,"Bagus Setiawan","Citra Lestari","Rani Prameswari (Mentor)"];
+  el.innerHTML=
+    '<div class="block-card"><h3>📅 '+t("calendar")+' — '+(S.lang==="id"?"Desember 2026":"December 2026")+'</h3><div class="body">'
+    +'<table class="mini-cal"><tr>'+days.map(function(d){return "<th>"+d+"</th>";}).join("")+"</tr><tr>"+cells+"</tr></table></div></div>"
+    +'<div class="block-card"><h3>⏰ '+t("upcoming")+'</h3><div class="body"><ul>'
+    +'<li><b>21 Des</b> — '+(S.lang==="id"?"Kuis Modul 3: JavaScript dari Nol":"Module 3 Quiz: JavaScript from Zero")+'</li>'
+    +'<li><b>24 Des</b> — '+(S.lang==="id"?"Tenggat Tugas Mini: Python untuk Analisis Data":"Mini Assignment due: Python for Data Analysis")+'</li>'
+    +'<li><b>28 Des</b> — '+(S.lang==="id"?"Sesi live mentor (simulasi)":"Live mentor session (simulated)")+'</li>'
+    +'</ul></div></div>'
+    +'<div class="block-card"><h3>📢 '+t("announcements")+'</h3><div class="body"><ul>'
+    +'<li>'+(S.lang==="id"?"Sertifikat kini terbit otomatis saat progres 100% dan semua kuis lulus.":"Certificates now issue automatically at 100% progress with all quizzes passed.")+'</li>'
+    +'<li>'+(S.lang==="id"?"Kursus baru tiap minggu dari mentor Indonesia.":"New courses every week from Indonesian mentors.")+'</li>'
+    +'</ul></div></div>'
+    +'<div class="block-card"><h3>🟢 '+t("onlineUsers")+' ('+online.length+')</h3><div class="body">'
+    + online.map(function(n){ return '<div class="online-row"><span class="online-dot"></span>'+esc(n)+"</div>"; }).join("")
+    +'</div></div>';
+}
+document.getElementById("brandBtn").onclick=function(){ go(S.role==="mentor"?"mentor":S.role==="admin"?"admin":"home"); };
+document.getElementById("wishBtn").onclick=function(){ closeSidebarMobile(); go("wishlist"); };
+document.getElementById("bellBtn").onclick=function(){ closeSidebarMobile(); go("notif"); };
+document.getElementById("msgBtn").onclick=function(){ closeSidebarMobile(); toast(t("msgToast")); go("notif"); };
+document.getElementById("avatarEl").onclick=function(){ go(S.role==="mentor"?"mentor":S.role==="admin"?"admin":"profile"); };
+document.getElementById("resetBtn").onclick=function(){
+  var lang=S.lang; S=seedState(); S.lang=lang; save();
+  filter={cat:"all",price:"all",level:"all",sort:"pop",q:""};
+  document.getElementById("searchInput").value="";
+  go("home"); toast(t("toastReset")); };
+document.getElementById("searchInput").addEventListener("input",function(e){
+  filter.q=e.target.value.trim().toLowerCase();
+  if(view.name!=="home"){ view.name="home"; }
+  render(true);
+});
+
+function courseCard(c){
+  var e=enr(c.id), wished=S.wishlist.indexOf(c.id)>=0;
+  var best = c.students>=10000;
+  return '<article class="card course" data-course="'+c.id+'" tabindex="0" role="button" aria-label="'+esc(c.title)+'">'
+    +'<div class="thumb" style="background:'+CAT_GRAD[c.cat]+'">'
+    +'<span class="glyph" aria-hidden="true">'+c.glyph+'</span>'
+    +'<span class="play" aria-hidden="true">▶</span>'
+    +'<span class="dur">'+lessonCount(c)+' '+t("lessons")+' · ±'+totalDur(c)+' '+(S.lang==="id"?"mnt":"min")+'</span></div>'
+    +'<div class="course-body">'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
+    +(best?'<span class="pill pill-best">'+t("bestseller")+'</span>':"")
+    +'<span class="pill '+(c.price===0?"pill-free":"pill-paid")+'">'+(c.price===0?t("free"):catLabel(c.cat))+'</span>'
+    +'<span class="pill pill-level">'+esc(levelLabel(c.level))+'</span>'
+    +(e?'<span class="pill pill-free">✓ '+t("enrolled")+'</span>':"")
+    +'</div>'
+    +'<h3>'+esc(c.title)+'</h3>'
+    +'<div class="mentor-line">'+esc(c.mentor)+' · '+esc(catLabel(c.cat))+'</div>'
+    +'<div class="rating-line"><b>'+c.rating.toFixed(1)+'</b><span class="stars">'+stars(c.rating)+'</span>'
+    +'<span class="muted">('+c.students.toLocaleString("id-ID")+' '+t("students")+')</span></div>'
+    +(e?'<div class="progress" aria-hidden="true"><i style="width:'+progressOf(c.id)+'%"></i></div>'
+        +'<div class="small muted">'+t("progress")+' '+progressOf(c.id)+'% · '+t("quizPassed")+' '+quizPassedCount(c.id)+'/'+c.mods.length+'</div>':"")
+    +'<div class="course-foot"><span class="price'+(c.price===0?" price-free":"")+'">'+rp(c.price)+'</span>'
+    +(c.old?'<span class="price-old">'+rp(c.old)+'</span>':"")
+    +'<button type="button" class="heart" data-wish="'+c.id+'" aria-pressed="'+wished+'" aria-label="Wishlist">'+(wished?"♥":"♡")+'</button>'
+    +'</div></div></article>';
+}
+function bindCards(root){
+  root.querySelectorAll("[data-course]").forEach(function(el){
+    el.onclick=function(ev){ if(ev.target.closest("[data-wish]")) return;
+      go("detail", el.getAttribute("data-course")); };
+    el.onkeydown=function(ev){ if(ev.key==="Enter") go("detail", el.getAttribute("data-course")); };
+  });
+  root.querySelectorAll("[data-wish]").forEach(function(b){
+    b.onclick=function(ev){ ev.stopPropagation(); toggleWish(b.getAttribute("data-wish")); };
+  });
+}
+function toggleWish(id){
+  var i=S.wishlist.indexOf(id);
+  if(i>=0){ S.wishlist.splice(i,1); toast(t("toastWishRemove")); }
+  else { S.wishlist.push(id); toast(t("toastWishAdd")); }
+  save(); render(true);
+}
+
+function viewHome(){
+  var enrolledIds=Object.keys(S.enrollments);
+  var totalStudents=courses().reduce(function(a,c){return a+c.students;},0);
+  var certCount=enrolledIds.filter(function(id){return S.enrollments[id].cert;}).length + 12840;
+  var list=courses().filter(function(c){
+    if(filter.cat!=="all" && c.cat!==filter.cat) return false;
+    if(filter.price==="free" && c.price!==0) return false;
+    if(filter.price==="paid" && c.price===0) return false;
+    if(filter.level!=="all" && c.level!==filter.level) return false;
+    if(filter.q){ var hay=(c.title+" "+c.mentor+" "+c.cat+" "+catLabel(c.cat)).toLowerCase();
+      if(hay.indexOf(filter.q)<0) return false; }
+    return true;
+  });
+  if(filter.sort==="pop") list.sort(function(a,b){return b.students-a.students;});
+  if(filter.sort==="rating") list.sort(function(a,b){return b.rating-a.rating;});
+  if(filter.sort==="cheap") list.sort(function(a,b){return a.price-b.price;});
+  if(filter.sort==="exp") list.sort(function(a,b){return b.price-a.price;});
+
+  var html = '<div class="hero"><div class="hero-card"><div class="hero-in"><div>'
+    +'<p class="eyebrow">'+t("heroEyebrow")+'</p><h1>'+t("heroTitle")+'</h1>'
+    +'<p class="lede">'+t("heroLede")+'</p>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+    +'<button class="btn btn-amber" id="heroCatalog" type="button">'+t("heroCta")+' ↓</button>'
+    +'<button class="btn btn-ghost" id="heroMy" type="button">'+t("heroCta2")+'</button></div>'
+    +'<div class="hero-stats">'
+    +'<div><b>'+courses().length+'</b><span>'+t("statCourses")+'</span></div>'
+    +'<div><b>'+totalStudents.toLocaleString("id-ID")+'</b><span>'+t("statStudents")+'</span></div>'
+    +'<div><b>4.8 ★</b><span>'+t("statRating")+'</span></div>'
+    +'<div><b>'+certCount.toLocaleString("id-ID")+'</b><span>'+t("statCert")+'</span></div>'
+    +'</div></div>'
+    +'<div class="path"><h3>🗺️ '+t("pathTitle")+'</h3><p>'+t("pathSub")+'</p>'
+    +'<div class="path-step"><span class="n">1</span><div><b>'+t("path1")+'</b><span>'+t("path1s")+'</span></div></div>'
+    +'<div class="path-step"><span class="n">2</span><div><b>'+t("path2")+'</b><span>'+t("path2s")+'</span></div></div>'
+    +'<div class="path-step"><span class="n">3</span><div><b>'+t("path3")+'</b><span>'+t("path3s")+'</span></div></div>'
+    +'</div></div></div></div>';
+
+  var ovLists={
+    progress: enrolledIds.filter(function(id){return progressOf(id)<100;}),
+    future: S.wishlist.filter(function(id){return !enr(id);}),
+    past: enrolledIds.filter(function(id){return progressOf(id)===100;})
+  };
+  html += '<section class="block"><div class="card panel" style="margin-bottom:0">'
+    +'<h2>📚 '+t("overview")+'</h2>'
+    +'<div class="tabs" role="tablist">'
+    + [["progress",t("tabProgress")],["future",t("tabFuture")],["past",t("tabPast")]].map(function(tb){
+        return '<button type="button" role="tab" data-ovtab="'+tb[0]+'" aria-pressed="'+(overviewTab===tb[0])+'">'
+          +tb[1]+' ('+ovLists[tb[0]].length+')</button>'; }).join("")
+    +'</div>'
+    + (ovLists[overviewTab].length? ovLists[overviewTab].map(function(id){ var c=courseById(id); if(!c) return "";
+        var pct=enr(id)?progressOf(id):0;
+        return '<div class="overview-row"><div class="continue-thumb" style="width:64px;height:48px;font-size:1.4rem;background:'+CAT_GRAD[c.cat]+'">'+c.glyph+'</div>'
+          +'<div style="flex:1;min-width:0"><b>'+esc(c.title)+'</b>'
+          +'<div class="small muted">'+esc(c.mentor)+' · '+esc(catLabel(c.cat))+' · '+pct+'% '+t("doneOf")+'</div>'
+          +'<div class="progress" style="margin-top:6px"><i style="width:'+pct+'%"></i></div></div>'
+          +'<button class="btn btn-primary btn-sm" data-ov-open="'+id+'" type="button">'
+          +(enr(id)?t("continueBtn"):t("heroCta"))+'</button></div>'; }).join("")
+      : '<p class="muted" style="margin:6px 0">—</p>')
+    +'</div></section>';
+
+  if(enrolledIds.length){
+    html += '<section class="block"><div class="sec-head"><div class="grow"><h2>▶ '+t("continueTitle")+'</h2>'
+      +'<p>'+t("continueSub")+'</p></div>'
+      +'<span class="pill pill-best">🔥 '+S.streak+' '+(S.lang==="id"?"hari streak":"day streak")+' · '+S.xp.toLocaleString("id-ID")+' XP</span></div>'
+      +'<div class="continue-grid">'
+      + enrolledIds.map(function(id){ var c=courseById(id); if(!c) return "";
+          var next=nextLesson(id);
+          return '<article class="card continue-card" data-continue="'+id+'" tabindex="0" role="button">'
+            +'<div class="continue-thumb" style="background:'+CAT_GRAD[c.cat]+'">'+c.glyph+'</div>'
+            +'<div class="grow"><h3>'+esc(c.title)+'</h3>'
+            +'<div class="small muted">'+(next?esc(next.title):"✓ 100%")+' · '+progressOf(id)+'% '+t("doneOf")+'</div>'
+            +'<div class="progress" style="margin-top:8px"><i style="width:'+progressOf(id)+'%"></i></div></div>'
+            +'<span class="btn btn-primary btn-sm">'+t("continueBtn")+'</span></article>'; }).join("")
+      +'</div></section>';
+  }
+
+  html += '<section class="block" id="katalog"><div class="sec-head"><div class="grow">'
+    +'<h2>'+t("available")+' · '+t("catalogTitle")+'</h2><p>'+t("catalogSub")
+    +(filter.q?' · '+list.length+' '+t("searchResults")+' “'+esc(filter.q)+'”':"")+'</p></div>'
+    +'<div class="toolbar">'
+    +'<select id="fPrice" aria-label="Harga"><option value="all">'+t("fAll")+'</option>'
+    +'<option value="free"'+(filter.price==="free"?" selected":"")+'>'+t("fFree")+'</option>'
+    +'<option value="paid"'+(filter.price==="paid"?" selected":"")+'>'+t("fPaid")+'</option></select>'
+    +'<select id="fLevel" aria-label="Level"><option value="all">'+t("fLevel")+'</option>'
+    +["Pemula","Menengah","Lanjut"].map(function(l){
+        return '<option value="'+l+'"'+(filter.level===l?" selected":"")+'>'+levelLabel(l)+'</option>'; }).join("")
+    +'</select>'
+    +'<select id="fSort" aria-label="Urutkan">'
+    +[["pop",t("sortPop")],["rating",t("sortRating")],["cheap",t("sortCheap")],["exp",t("sortExp")]].map(function(o){
+        return '<option value="'+o[0]+'"'+(filter.sort===o[0]?" selected":"")+'>'+o[1]+'</option>'; }).join("")
+    +'</select></div></div>'
+    + (list.length? '<div class="grid">'+list.map(courseCard).join("")+'</div>'
+                  : '<div class="card empty"><span class="big">🔍</span>'+t("noResult")+'</div>')
+    +'</section>';
+  return html;
+}
+function nextLesson(id){
+  var c=courseById(id), e=enr(id); if(!c||!e) return null;
+  for(var m=0;m<c.mods.length;m++) for(var l=0;l<c.mods[m][1].length;l++)
+    if(e.done.indexOf(m+"-"+l)<0) return {mod:m,lesson:l,title:c.mods[m][1][l]};
+  return null;
+}
+function bindHome(app){
+  bindCards(app);
+  app.querySelectorAll("[data-ovtab]").forEach(function(b){
+    b.onclick=function(){ overviewTab=b.getAttribute("data-ovtab"); render(true); }; });
+  app.querySelectorAll("[data-ov-open]").forEach(function(b){
+    b.onclick=function(){ var id=b.getAttribute("data-ov-open");
+      if(enr(id)){ var n=nextLesson(id); go("player",id,n?n.mod:0,n?n.lesson:0); }
+      else go("detail",id); }; });
+  var hc=document.getElementById("heroCatalog");
+  if(hc) hc.onclick=function(){ document.getElementById("katalog").scrollIntoView({behavior:"smooth"}); };
+  var hm=document.getElementById("heroMy"); if(hm) hm.onclick=function(){ go("my"); };
+  app.querySelectorAll("[data-continue]").forEach(function(el){
+    el.onclick=function(){ var id=el.getAttribute("data-continue"), n=nextLesson(id);
+      go("player", id, n?n.mod:0, n?n.lesson:0); }; });
+  [["fPrice","price"],["fLevel","level"],["fSort","sort"]].forEach(function(pair){
+    var el=document.getElementById(pair[0]);
+    if(el) el.onchange=function(){ filter[pair[1]]=el.value; render(true); }; });
+}
+
+function viewDetail(c){
+  var e=enr(c.id), wished=S.wishlist.indexOf(c.id)>=0;
+  var revs=(S.reviews[c.id]||[]).filter(function(r){return r.status!=="hidden";});
+  var html='<p class="crumb"><button type="button" id="backBtn">Home</button><span class="sep">›</span>'
+    +'<button type="button" id="crumbMy">My courses</button><span class="sep">›</span>'
+    +'<span>'+esc(c.title)+'</span></p>'
+    +'<div class="detail-hero"><span class="pill pill-cat">'+CAT_ICON[c.cat]+' '+esc(catLabel(c.cat))+'</span> '
+    +'<span class="pill pill-best">'+c.glyph+'</span>'
+    +'<h1>'+esc(c.title)+'</h1><p>'+esc(c.desc[S.lang]||c.desc.id)+'</p>'
+    +'<div class="rating-line" style="color:#fff"><b style="color:#FFD34D">'+c.rating.toFixed(1)+'</b>'
+    +'<span class="stars">'+stars(c.rating)+'</span><span>'+c.students.toLocaleString("id-ID")+' '+t("students")
+    +' · '+t("mentorBy")+': <b>'+esc(c.mentor)+'</b></span></div></div>'
+    +'<div class="detail-grid"><div>'
+    +'<div class="card panel"><h2>'+t("whatLearn")+'</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">'
+    + c.mods.map(function(m){ return '<div>✓ <b>'+esc(m[0])+'</b><div class="small muted">'+esc(m[1].join(" · "))+'</div></div>'; }).join("")
+    +'</div></div>'
+    +'<div class="card panel"><h2>'+t("curriculum")+'</h2><p class="muted small" style="margin-top:0">'
+    +c.mods.length+' '+t("modules")+' · '+lessonCount(c)+' '+t("lessons")+' · '+c.mods.length+' '+t("moduleQuiz")+'</p>'
+    + c.mods.map(function(m,mi){
+        var q=e?e.quiz[mi]:undefined;
+        return '<div class="topic"><div class="topic-head"><b>'+t("topic")+' '+(mi+1)+'</b>'
+          +'<span>'+esc(m[0])+'</span><span class="small muted">'+m[1].length+' '+t("lessons")+'</span>'
+          +(q!==undefined?'<span class="pill '+(q>=70?"pill-free":"pill-paid")+'">'+t("actQuiz")+': '+q+'/100</span>':"")
+          +'</div>'
+          + m[1].map(function(l,li){
+              var done=e && e.done.indexOf(mi+"-"+li)>=0;
+              return '<div class="activity"><span class="act-icon act-page" aria-hidden="true">📄</span>'
+                +'<span class="act-name"><b>'+esc(l)+'</b><small>'+t("actPage")+' · 12 '+(S.lang==="id"?"mnt":"min")+'</small></span>'
+                +(e?'<button class="btn btn-ghost btn-sm" data-open-lesson="'+mi+'-'+li+'" type="button">'+t("continueBtn")+'</button>':"")
+                +'<span class="completion'+(done?" done":"")+'" title="Completion">'+(done?"✓":"")+'</span></div>'; }).join("")
+          +'<div class="activity"><span class="act-icon act-quiz" aria-hidden="true">❓</span>'
+          +'<span class="act-name"><b>'+t("quizTitle")+' '+(mi+1)+'</b><small>'+t("actQuiz")+' · 4 '+(S.lang==="id"?"soal pilihan ganda":"multiple-choice questions")+(q!==undefined?' · '+t("scoreLine")+': '+q+'/100':"")+'</small></span>'
+          +(e?'<button class="btn btn-primary btn-sm" data-open-quiz="'+mi+'" type="button">'+t("takeQuiz")+'</button>':"")
+          +'<span class="completion'+(q>=70?" done":"")+'" title="Completion">'+(q>=70?"✓":"")+'</span></div>'
+          +'<div class="activity"><span class="act-icon act-forum" aria-hidden="true">💬</span>'
+          +'<span class="act-name"><b>'+(S.lang==="id"?"Forum diskusi":"Discussion forum")+' — '+esc(m[0])+'</b><small>'+t("actForum")+'</small></span>'
+          +'<button class="btn btn-ghost btn-sm" data-act-toast="forumToast" type="button">'+t("continueBtn")+'</button>'
+          +'<span class="completion" title="Completion"></span></div>'
+          +'<div class="activity"><span class="act-icon act-url" aria-hidden="true">🔗</span>'
+          +'<span class="act-name"><b>'+(S.lang==="id"?"Referensi eksternal":"External reference")+' — '+esc(m[0])+'</b><small>'+t("actUrl")+'</small></span>'
+          +'<button class="btn btn-ghost btn-sm" data-act-toast="urlToast" type="button">'+t("continueBtn")+'</button>'
+          +'<span class="completion" title="Completion"></span></div>'
+          +'</div>'; }).join("")
+    +'<div class="topic"><div class="topic-head"><b>'+t("topic")+' '+(c.mods.length+1)+'</b><span>'+t("taskTitle")+'</span></div>'
+    +'<div class="activity"><span class="act-icon act-assign" aria-hidden="true">📝</span>'
+    +'<span class="act-name"><b>'+t("taskTitle")+'</b><small>'+t("actAssign")+'</small><span>'+esc(c.task)+'</span>'
+    +(e&&e.task?'<small style="color:var(--green)">'+t("taskDone")+'</small>':"")
+    +'</span><span class="completion'+(e&&e.task?" done":"")+'" title="Completion">'+(e&&e.task?"✓":"")+'</span></div></div></div>'
+    +'<div class="card panel"><h2>'+t("reviews")+' ('+revs.length+')</h2>'
+    + (revs.length? revs.map(function(r){
+        return '<div class="review"><div class="avatar">'+esc(r.name.charAt(0))+'</div><div>'
+          +'<b>'+esc(r.name)+'</b> <span class="stars">'+stars(r.rating)+'</span>'
+          +'<div>'+esc(r.text)+'</div></div></div>'; }).join("")
+      : '<p class="muted">'+(S.lang==="id"?"Belum ada ulasan.":"No reviews yet.")+'</p>')
+    +'<h3 style="margin-top:20px">'+t("writeReview")+'</h3>'
+    +'<div class="field"><label for="revRating">'+t("ratingLabel")+'</label>'
+    +'<select id="revRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option>'
+    +'<option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>'
+    +'<div class="field"><textarea id="revText" rows="3" placeholder="'+esc(t("reviewPh"))+'"></textarea></div>'
+    +'<button class="btn btn-navy btn-sm" id="revSend" type="button">'+t("sendReview")+'</button>'
+    +'</div>'
+    +'<div class="card panel"><h2>👥 '+t("participants")+'</h2><div class="table-wrap"><table>'
+    +'<tr><th>'+t("thStudent")+'</th><th>Role</th><th>'+t("thProgress")+'</th></tr>'
+    +'<tr><td><b>'+esc(c.mentor)+'</b></td><td>Mentor</td><td>—</td></tr>'
+    + DEMO_STUDENTS.map(function(st,i){
+        var prog=[88,64,45,100,30][i];
+        return '<tr><td>'+esc(st.name)+'</td><td>'+t("roleStudent")+'</td><td>'+prog+'%</td></tr>'; }).join("")
+    +(e?'<tr><td><b>'+esc(identity().name)+' ('+t("you")+')</b></td><td>'+t("roleStudent")+'</td><td>'+progressOf(c.id)+'%</td></tr>':"")
+    +'</table></div></div>'
+    +(e?'<div class="card panel"><h2>📊 '+t("gradebook")+'</h2><div class="table-wrap"><table>'
+      +'<tr><th>'+t("actQuiz")+'</th><th>'+t("scoreLine")+'</th><th>Status</th></tr>'
+      + c.mods.map(function(m,mi){ var q=e.quiz[mi];
+          return '<tr><td>'+t("quizTitle")+' '+(mi+1)+' — '+esc(m[0])+'</td><td>'+(q!==undefined?q+'/100':'—')+'</td>'
+            +'<td>'+(q!==undefined?(q>=70?'✅ '+t("quizPass"):'❌ '+t("quizFail")):'—')+'</td></tr>'; }).join("")
+      +'<tr><td><b>'+t("certScore")+'</b></td><td><b>'+(e.cert?(e.cert.score||100)+'/100':'—')+'</b></td>'
+      +'<td>'+(e.cert?'🎓 '+esc(e.cert.code):t("needQuiz"))+'</td></tr>'
+      +'</table></div></div>':"")
+    +'</div>'
+    +'<aside class="card buy-card">'
+    +'<div class="thumb" style="background:'+CAT_GRAD[c.cat]+';border-radius:14px;margin-bottom:16px">'
+    +'<span class="glyph">'+c.glyph+'</span><span class="play">▶</span></div>'
+    +'<div><span class="price" style="font-size:1.6rem">'+rp(c.price)+'</span>'
+    +(c.old?'<span class="price-old">'+rp(c.old)+'</span> <span class="pill pill-best">-50%</span>':"")+'</div>'
+    +(e?'<div style="margin:14px 0"><div class="small muted">'+t("yourProgress")+': <b>'+progressOf(c.id)+'%</b> · '
+        +t("quizPassed")+' '+quizPassedCount(c.id)+'/'+c.mods.length+'</div>'
+        +'<div class="progress" style="margin-top:8px"><i style="width:'+progressOf(c.id)+'%"></i></div>'
+        +(e.cert?'<div class="small" style="color:var(--green);margin-top:8px">🎓 '+esc(e.cert.code)+'</div>'
+                :'<div class="small muted" style="margin-top:8px">'+t("needQuiz")+'</div>')
+        +'</div>'
+        +'<button class="btn btn-primary" id="ctaLearn" type="button" style="width:100%">'
+        +(progressOf(c.id)>0?t("continueLearn"):t("startLearn"))+'</button>'
+        +(e.cert?'<button class="btn btn-amber" id="ctaCert" type="button" style="width:100%;margin-top:10px">🎓 '+t("viewCert")+'</button>':"")
+      :'<button class="btn btn-primary" id="ctaEnroll" type="button" style="width:100%;margin-top:14px">'
+        +(c.price===0?t("enrollFree"):t("buyNow"))+'</button>')
+    +'<button class="btn btn-ghost" id="ctaWish" type="button" style="width:100%;margin-top:10px" aria-pressed="'+wished+'">'
+    +(wished?"♥":"♡")+' Wishlist</button>'
+    +'<ul><li>🎬 '+lessonCount(c)+' × '+t("incVideo")+'</li><li>❓ '+t("incQuiz")+'</li>'
+    +'<li>📝 '+t("incTask")+'</li><li>🎓 '+t("incCert")+'</li><li>♾️ '+t("incLife")+'</li></ul>'
+    +'<div class="small muted">'+t("mentorBy")+': <b>'+esc(c.mentor)+'</b></div>'
+    +'</aside></div>';
+  return html;
+}
+function enroll(id){
+  if(!S.enrollments[id]) S.enrollments[id]={done:[],quiz:{},task:"",cert:null,enrolledAt:new Date().toISOString().slice(0,10)};
+  var c=courseById(id); c.students+=1;
+  notify("🎉","Kamu terdaftar di kursus "+c.title+". Selamat belajar!",
+               "You are enrolled in "+c.title+". Happy learning!");
+  save();
+}
+function openCheckout(c){
+  var methods=[["💳","Kartu / Card"],["📱","E-Wallet (simulasi)"],["🏦","Virtual Account (simulasi)"],["🔳","QRIS (simulasi)"]];
+  var root=document.getElementById("modalRoot");
+  root.innerHTML='<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true">'
+    +'<h2>'+t("checkout")+'</h2><p class="muted" style="margin-top:0">'+esc(c.title)+'</p>'
+    +'<div class="field"><label>'+t("payWith")+'</label>'
+    + methods.map(function(m,i){ return '<button type="button" class="pay-opt" data-pay="'+i+'" aria-pressed="'+(i===0)+'">'+m[0]+' '+m[1]+'</button>'; }).join("")
+    +'</div>'
+    +'<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)">'
+    +'<span>'+t("payTotal")+'</span><b class="price">'+rp(c.price)+'</b></div>'
+    +'<button class="btn btn-primary" id="payBtn" type="button" style="width:100%">'+t("payNow")+' · '+rp(c.price)+'</button>'
+    +'<button class="btn btn-ghost" id="payCancel" type="button" style="width:100%;margin-top:10px">'+t("cancel")+'</button>'
+    +'</div></div>';
+  root.querySelectorAll("[data-pay]").forEach(function(b){
+    b.onclick=function(){ root.querySelectorAll("[data-pay]").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true"); }; });
+  document.getElementById("payCancel").onclick=function(){ root.innerHTML=""; };
+  document.getElementById("modalBack").onclick=function(ev){ if(ev.target.id==="modalBack") root.innerHTML=""; };
+  document.getElementById("payBtn").onclick=function(){
+    var btn=this; btn.disabled=true; btn.textContent=t("payProcessing");
+    setTimeout(function(){ root.innerHTML=""; enroll(c.id); toast(t("paySuccess"));
+      go("player", c.id, 0, 0); }, 900); };
+}
+function bindDetail(app,c){
+  document.getElementById("backBtn").onclick=function(){ go("home"); };
+  var cm=document.getElementById("crumbMy"); if(cm) cm.onclick=function(){ go("my"); };
+  app.querySelectorAll("[data-act-toast]").forEach(function(b){ b.onclick=function(){ toast(t(b.getAttribute("data-act-toast"))); }; });
+  app.querySelectorAll("[data-open-lesson]").forEach(function(b){
+    b.onclick=function(){ var p=b.getAttribute("data-open-lesson").split("-");
+      go("player", c.id, +p[0], +p[1]); }; });
+  app.querySelectorAll("[data-open-quiz]").forEach(function(b){
+    b.onclick=function(){ go("quiz", c.id, +b.getAttribute("data-open-quiz"), 0); }; });
+  var en=document.getElementById("ctaEnroll");
+  if(en) en.onclick=function(){ if(c.price===0){ enroll(c.id); toast(t("enrollSuccess")); go("player",c.id,0,0); }
+    else openCheckout(c); };
+  var ln=document.getElementById("ctaLearn");
+  if(ln) ln.onclick=function(){ var n=nextLesson(c.id); go("player",c.id,n?n.mod:0,n?n.lesson:0); };
+  var ct=document.getElementById("ctaCert"); if(ct) ct.onclick=function(){ go("certs"); };
+  document.getElementById("ctaWish").onclick=function(){ toggleWish(c.id); };
+  document.getElementById("revSend").onclick=function(){
+    var txt=document.getElementById("revText").value.trim();
+    if(!txt){ toast(t("taskNeed")); return; }
+    if(!S.reviews[c.id]) S.reviews[c.id]=[];
+    S.reviews[c.id].unshift({name:identity().name,rating:+document.getElementById("revRating").value,text:txt,status:"pending"});
+    notify("⭐","Ulasanmu untuk "+c.title+" terkirim dan menunggu moderasi.",
+                 "Your review for "+c.title+" was sent and is pending moderation.");
+    save(); toast(t("reviewThanks")); render(true); };
+}
+
+function lessonBody(c,mod,lesson){
+  var title=c.mods[mod][1][lesson];
+  if(S.lang==="en") return [
+    "In this lesson we break down “"+title+"” step by step, starting from the core concept and why it matters in real projects.",
+    "Watch the video, then try the small exercise at the end of the material. Mark the lesson as done when you can explain the idea in your own words — that is worth +50 XP.",
+    "Key takeaway: small, consistent practice beats marathon sessions. Finish this module, then take the module quiz (passing score 70) to move toward your certificate."];
+  return [
+    "Di lesson ini kita membedah “"+title+"” langkah demi langkah, mulai dari konsep inti dan kenapa materi ini penting di proyek nyata.",
+    "Tonton videonya, lalu kerjakan latihan kecil di akhir materi. Tandai lesson selesai kalau kamu sudah bisa menjelaskan idenya dengan kata-katamu sendiri — itu bernilai +50 XP.",
+    "Intinya: latihan kecil tapi konsisten mengalahkan belajar maraton. Selesaikan modul ini, lalu kerjakan kuis modul (nilai lulus 70) untuk makin dekat ke sertifikatmu."];
+}
+function viewPlayer(c,mod,lesson){
+  var e=enr(c.id);
+  if(!e) return viewDetail(c);
+  mod=Math.min(mod,c.mods.length-1); lesson=Math.min(lesson,c.mods[mod][1].length-1);
+  var title=c.mods[mod][1][lesson], key=mod+"-"+lesson, done=e.done.indexOf(key)>=0;
+  var flat=[]; c.mods.forEach(function(m,mi){ m[1].forEach(function(l,li){ flat.push([mi,li]); }); });
+  var idx=flat.findIndex(function(p){return p[0]===mod&&p[1]===lesson;});
+  var prev=flat[idx-1], next=flat[idx+1];
+  var sidebar='<aside class="card curriculum"><h3>'+t("curriculum")+'</h3>'
+    +'<div style="padding:0 12px 8px"><div class="small muted">'+t("progress")+' '+progressOf(c.id)+'% · '
+    +e.done.length+'/'+lessonCount(c)+' '+t("lessons")+'</div>'
+    +'<div class="progress" style="margin-top:6px"><i style="width:'+progressOf(c.id)+'%"></i></div></div>'
+    + c.mods.map(function(m,mi){
+        var q=e.quiz[mi];
+        return '<div class="side-module">'+(S.lang==="id"?"Modul":"Module")+' '+(mi+1)+': '+esc(m[0])+'</div>'
+          + m[1].map(function(l,li){
+              var d=e.done.indexOf(mi+"-"+li)>=0;
+              return '<button type="button" class="side-lesson'+(mi===mod&&li===lesson?" active":"")+'" data-side="'+mi+'-'+li+'">'
+                +'<span class="check'+(d?" done":"")+'" style="width:22px;height:22px;font-size:.7rem">'+(d?"✓":"▶")+'</span>'
+                +'<span>'+esc(l)+'<br><span class="small muted">12 '+(S.lang==="id"?"mnt":"min")+'</span></span></button>'; }).join("")
+          +'<button type="button" class="side-lesson" data-side-quiz="'+mi+'">'
+          +'<span class="check'+(q>=70?" done":"")+'" style="width:22px;height:22px;font-size:.7rem">'+(q>=70?"✓":"?")+'</span>'
+          +'<span><b>'+t("quizTitle")+' '+(mi+1)+'</b>'+(q!==undefined?'<br><span class="small muted">'+t("quizScore")+': '+q+'</span>':"")+'</span></button>';
+      }).join("")
+    +'</aside>';
+  var html='<p class="crumb"><button type="button" id="backBtn">Home</button><span class="sep">›</span>'
+    +'<button type="button" id="crumbMy">My courses</button><span class="sep">›</span>'
+    +'<button type="button" id="detailBtn">'+esc(c.title)+'</button><span class="sep">›</span>'
+    +'<span>'+t("topic")+' '+(mod+1)+'</span></p>'
+    +'<div class="player-grid"><div>'
+    +'<div class="video"><div><div class="glyph">'+c.glyph+'</div>'
+    +'<h3>'+esc(title)+'</h3><p>'+t("videoSim")+'</p>'
+    +'<button class="big-play" id="playBtn" type="button" aria-label="Play">▶</button></div>'
+    +'<div class="video-bar"><span id="playState">00:00</span>'
+    +'<div class="progress"><i id="videoProg" style="width:0%"></i></div><span>12:00</span></div></div>'
+    +'<div class="card panel" style="margin-top:18px">'
+    +'<span class="pill pill-level">'+(S.lang==="id"?"Modul":"Module")+' '+(mod+1)+' · '+esc(c.mods[mod][0])+'</span>'
+    +'<h2 style="margin-top:10px">'+esc(title)+'</h2>'
+    + lessonBody(c,mod,lesson).map(function(p){return '<p>'+esc(p)+'</p>';}).join("")
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'
+    +(prev?'<button class="btn btn-ghost" id="prevBtn" type="button">'+t("prevLesson")+'</button>':"")
+    +'<button class="btn '+(done?"btn-ghost":"btn-primary")+'" id="doneBtn" type="button" '+(done?"disabled":"")+'>'
+    +(done?t("doneLabel"):t("markDone")+" (+50 XP)")+'</button>'
+    +(next?'<button class="btn btn-navy" id="nextBtn" type="button">'+t("nextLesson")+'</button>'
+          :'<button class="btn btn-amber" id="quizBtn" type="button">❓ '+t("takeQuiz")+'</button>')
+    +'</div></div>'
+    +'<div class="card panel"><h2>📝 '+t("taskTitle")+'</h2><p>'+esc(c.task)+'</p>'
+    +(e.task?'<p style="color:var(--green)"><b>'+t("taskDone")+'</b></p><p class="muted small">“'+esc(e.task)+'”</p>'
+            :'<div class="field"><textarea id="taskText" rows="3" placeholder="'+esc(t("taskPh"))+'"></textarea></div>'
+             +'<button class="btn btn-navy btn-sm" id="taskBtn" type="button">'+t("taskSubmit")+'</button>')
+    +'</div></div>'+sidebar+'</div>';
+  return {html:html, prev:prev, next:next, key:key, done:done};
+}
+function bindPlayer(app,c,meta){
+  document.getElementById("backBtn").onclick=function(){ go("home"); };
+  var cm2=document.getElementById("crumbMy"); if(cm2) cm2.onclick=function(){ go("my"); };
+  document.getElementById("detailBtn").onclick=function(){ go("detail",c.id); };
+  app.querySelectorAll("[data-side]").forEach(function(b){
+    b.onclick=function(){ var p=b.getAttribute("data-side").split("-"); go("player",c.id,+p[0],+p[1]); }; });
+  app.querySelectorAll("[data-side-quiz]").forEach(function(b){
+    b.onclick=function(){ go("quiz",c.id,+b.getAttribute("data-side-quiz"),0); }; });
+  var playing=false, pct=0, timer=null;
+  var playBtn=document.getElementById("playBtn");
+  playBtn.onclick=function(){
+    playing=!playing; playBtn.textContent=playing?"⏸":"▶";
+    document.getElementById("playState").textContent=playing?t("playing"):t("paused");
+    if(playing){ timer=setInterval(function(){ pct=Math.min(100,pct+4);
+      var bar=document.getElementById("videoProg"); if(!bar){clearInterval(timer);return;}
+      bar.style.width=pct+"%";
+      if(pct>=100){ clearInterval(timer); playing=false; playBtn.textContent="↺"; } },300); }
+    else clearInterval(timer);
+  };
+  var doneBtn=document.getElementById("doneBtn");
+  if(doneBtn && !meta.done) doneBtn.onclick=function(){
+    var e=enr(c.id);
+    if(e.done.indexOf(meta.key)<0){ e.done.push(meta.key); S.xp+=50; save(); toast(t("toastLessonDone")); }
+    if(!maybeIssueCert(c.id)) render(true); else render(true);
+  };
+  var pv=document.getElementById("prevBtn");
+  if(pv) pv.onclick=function(){ go("player",c.id,meta.prev[0],meta.prev[1]); };
+  var nx=document.getElementById("nextBtn");
+  if(nx) nx.onclick=function(){ go("player",c.id,meta.next[0],meta.next[1]); };
+  var qz=document.getElementById("quizBtn");
+  if(qz) qz.onclick=function(){ go("quiz",c.id,view.mod,0); };
+  var tb=document.getElementById("taskBtn");
+  if(tb) tb.onclick=function(){
+    var txt=document.getElementById("taskText").value.trim();
+    if(!txt){ toast(t("taskNeed")); return; }
+    enr(c.id).task=txt; S.xp+=75;
+    notify("📝","Tugas mini "+c.title+" terkirim ke mentor.","Mini assignment for "+c.title+" sent to your mentor.");
+    save(); toast(t("taskDone")); render(true); };
+}
+
+var quizState=null;
+function viewQuiz(c,mod){
+  var e=enr(c.id); if(!e) return viewDetail(c);
+  if(!quizState || quizState.courseId!==c.id || quizState.mod!==mod)
+    quizState={courseId:c.id,mod:mod,answers:{},result:null};
+  var qs=c.quiz.map(function(_,i){return c.quiz[(i+mod)%c.quiz.length];}), answered=Object.keys(quizState.answers).length;
+  var html='<p class="crumb"><button type="button" id="backBtn">Home</button><span class="sep">›</span>'
+    +'<button type="button" id="crumbMy">My courses</button><span class="sep">›</span>'
+    +'<button type="button" id="crumbCourse">'+esc(c.title)+'</button><span class="sep">›</span>'
+    +'<span>'+t("actQuiz")+'</span></p>'
+    +'<div style="max-width:820px;margin:10px auto">'
+    +'<span class="pill pill-paid">❓ '+t("actQuiz")+' · '+t("topic")+' '+(mod+1)+' · '+esc(c.mods[mod][0])+'</span>'
+    +'<h2 style="margin:10px 0 4px;font-size:1.6rem">'+t("quizTitle")+' '+(mod+1)+': '+esc(c.title)+'</h2>'
+    +'<p class="muted" style="margin-top:0">'+t("quizSub")+'</p>'
+    /* Quiz navigation palette ala Moodle */
+    +'<div class="card panel" style="padding:14px 18px"><b>'+t("quizNav")+'</b> '
+    +'<span class="small muted">('+answered+'/'+qs.length+' '+t("answered").toLowerCase()+')</span>'
+    +'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'
+    + qs.map(function(q,qi){
+        var st=quizState.result?(quizState.answers[qi]===q[2]?"background:#28a745;color:#fff;border-color:#28a745":"background:#dc3545;color:#fff;border-color:#dc3545")
+          :(quizState.answers[qi]!==undefined?"background:var(--blue);color:#fff;border-color:var(--blue)":"");
+        return '<button type="button" data-qnav="'+qi+'" style="width:38px;height:38px;border-radius:6px;'
+          +'border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer;'+st+'">'+(qi+1)+'</button>'; }).join("")
+    +'</div></div>';
+  if(quizState.result){
+    var r=quizState.result;
+    html+='<div class="result '+(r.pass?"pass":"fail")+'" id="quizResult" style="margin-bottom:16px">'
+      +'<b>'+t("scoreLine")+': '+r.score+'/100 — '+(r.pass?t("quizPass"):t("quizFail"))+'</b>'
+      +'('+r.correct+'/'+qs.length+' '+(S.lang==="id"?"benar":"correct")+')'
+      +(enr(c.id).cert?'<div style="margin-top:8px">🎓 '+esc(enr(c.id).cert.code)+'</div>':"")
+      +'</div>';
+  }
+  html+= qs.map(function(q,qi){
+    var sel=quizState.answers[qi];
+    var head='<div class="q-head" id="q-'+qi+'"><span><b>'+t("question")+' '+(qi+1)+'</b></span>'
+      +'<span>'+(quizState.result?(sel===q[2]?"✅ "+t("correct"):"❌ "+t("incorrect"))
+                :(sel!==undefined?t("answered"):t("notAnswered")))+'</span>'
+      +'<span>'+t("markedOut")+'</span></div>';
+    var opts=q[1].map(function(opt,oi){
+      var isSel=sel===oi, isRight=q[2]===oi;
+      var style="";
+      if(quizState.result && isRight) style="border-color:#28a745;background:#e6f6ec;font-weight:700";
+      else if(quizState.result && isSel && !isRight) style="border-color:#dc3545;background:#fdecec";
+      else if(isSel) style="border-color:var(--blue);background:var(--blue-bg);font-weight:700";
+      return '<label class="quiz-opt" style="'+style+'">'
+        +'<input type="radio" name="q'+qi+'" value="'+oi+'" data-q="'+qi+'" data-o="'+oi+'"'
+        +(isSel?" checked":"")+(quizState.result?" disabled":"")
+        +' style="width:19px;height:19px;accent-color:var(--blue);flex:none;margin-top:2px">'
+        +'<span class="letter">'+"ABCD"[oi]+'</span><span>'+esc(opt)
+        +(quizState.result&&isRight?' <b style="color:#14804A">✓ '+t("correctAns")+'</b>':"")
+        +(quizState.result&&isSel&&!isRight?' <b style="color:#C81E1E">✕ '+t("yourAnswer")+'</b>':"")
+        +'</span></label>'; }).join("");
+    return head+'<div class="card panel" style="margin-bottom:8px"><h3 style="margin-bottom:14px">'+esc(q[0])+'</h3>'+opts+'</div>';
+  }).join("");
+  if(quizState.result){
+    html+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:center">'
+      +'<button class="btn btn-ghost" id="quizRetry" type="button">↺ '+t("quizRetry")+'</button>'
+      +'<button class="btn btn-primary" id="quizBack" type="button">'+t("continueLearn")+'</button>'
+      +(enr(c.id).cert?'<button class="btn btn-amber" id="quizCert" type="button">🎓 '+t("viewCert")+'</button>':"")
+      +'</div>';
+  } else {
+    html+='<button class="btn btn-primary" id="quizSubmit" type="button" style="width:100%;margin-top:14px;padding:14px">'
+      +t("finishAttempt")+'</button>';
+  }
+  return html+'</div>';
+}
+function bindQuiz(app,c,mod){
+  document.getElementById("backBtn").onclick=function(){ quizState=null; go("home"); };
+  var cm=document.getElementById("crumbMy"); if(cm) cm.onclick=function(){ quizState=null; go("my"); };
+  var cc=document.getElementById("crumbCourse"); if(cc) cc.onclick=function(){ quizState=null; go("detail",c.id); };
+  app.querySelectorAll("[data-qnav]").forEach(function(b){
+    b.onclick=function(){ var el=document.getElementById("q-"+b.getAttribute("data-qnav"));
+      if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); }; });
+  app.querySelectorAll('input[type="radio"][data-q]').forEach(function(r){
+    r.onchange=function(){ quizState.answers[+r.getAttribute("data-q")]=+r.getAttribute("data-o"); render(true); }; });
+  var sub=document.getElementById("quizSubmit");
+  if(sub) sub.onclick=function(){
+    if(Object.keys(quizState.answers).length<c.quiz.length){ toast(t("quizNeed")); return; }
+    var qs=c.quiz.map(function(_,i){return c.quiz[(i+mod)%c.quiz.length];});
+    var correct=qs.filter(function(q,qi){return quizState.answers[qi]===q[2];}).length;
+    var score=Math.round(correct/c.quiz.length*100), pass=score>=70;
+    var e=enr(c.id), prev=e.quiz[mod];
+    if(prev===undefined || score>prev) e.quiz[mod]=score;
+    if(pass && !(prev>=70)){ S.xp+=100; toast(t("toastQuizPass")); }
+    quizState.result={score:score,correct:correct,pass:pass};
+    save();
+    /* Sertifikat terbit seketika (modal) bila progres 100% + semua kuis lulus */
+    maybeIssueCert(c.id);
+    render(true);
+    var res=document.getElementById("quizResult");
+    if(res) res.scrollIntoView({behavior:"smooth",block:"center"}); };
+  var rt=document.getElementById("quizRetry");
+  if(rt) rt.onclick=function(){ quizState={courseId:c.id,mod:mod,answers:{},result:null}; render(true); };
+  var bk=document.getElementById("quizBack");
+  if(bk) bk.onclick=function(){ quizState=null; var n=nextLesson(c.id);
+    go("player",c.id,n?n.mod:mod,n?n.lesson:0); };
+  var ct=document.getElementById("quizCert");
+  if(ct) ct.onclick=function(){ quizState=null; go("certs"); };
+}
+
+function pageHead(title,sub){
+  return '<section class="block"><div class="sec-head"><div class="grow"><h2>'+title+'</h2><p>'+sub+'</p></div></div>';
+}
+function viewMy(){
+  var ids=Object.keys(S.enrollments);
+  return pageHead(t("myTitle"),t("mySub"))
+    +(ids.length?'<div class="grid">'+ids.map(function(id){return courseCard(courseById(id));}).join("")+'</div>'
+                :'<div class="card empty"><span class="big">🎒</span>'+t("myEmpty")+'</div>')
+    +'</section>';
+}
+function viewWishlist(){
+  var list=S.wishlist.map(courseById).filter(Boolean);
+  return pageHead("♡ "+t("wishlistTitle"),t("wishlistSub"))
+    +(list.length?'<div class="grid">'+list.map(courseCard).join("")+'</div>'
+                 :'<div class="card empty"><span class="big">♡</span>'+t("wishlistEmpty")+'</div>')
+    +'</section>';
+}
+function notifList(limit){
+  var list=S.notifications.slice(0,limit||99);
+  if(!list.length) return '<p class="muted">'+t("notifEmpty")+'</p>';
+  return list.map(function(n){
+    return '<div class="notif"><div class="ic">'+n.icon+'</div><div><div>'+esc(S.lang==="id"?n.id:n.en)+'</div>'
+      +'<div class="small muted">'+esc(n.time)+'</div></div></div>'; }).join("");
+}
+function viewNotif(){
+  return pageHead("🔔 "+t("notifTitle"),"")
+    +'<div class="card panel">'+notifList()+'</div></section>';
+}
+function viewDash(){
+  var ids=Object.keys(S.enrollments);
+  var doneLessons=ids.reduce(function(a,id){return a+S.enrollments[id].done.length;},0);
+  var certs=ids.filter(function(id){return S.enrollments[id].cert;}).length;
+  var board=DEMO_STUDENTS.concat([{name:identity().name,xp:S.xp,streak:S.streak,me:true}])
+    .sort(function(a,b){return b.xp-a.xp;});
+  return pageHead((S.lang==="id"?"Halo, ":"Hi, ")+esc(identity().name.split(" ")[0])+" 👋 · "+t("dashTitle"),t("dashSub")+(identity().sso?' <span class="sso-badge">🔗 '+t("ssoBadge")+'</span>':""))
+    +'<div class="stat-grid">'
+    +'<div class="card stat"><div class="k">🎒 '+t("dEnrolled")+'</div><div class="v">'+ids.length+'</div><div class="s">'+t("catalogTitle")+': '+courses().length+'</div></div>'
+    +'<div class="card stat"><div class="k">✅ '+t("dDone")+'</div><div class="v">'+doneLessons+'</div><div class="s">+50 XP / lesson</div></div>'
+    +'<div class="card stat"><div class="k">⭐ '+t("dXp")+'</div><div class="v">'+S.xp.toLocaleString("id-ID")+'</div><div class="s">Level '+(Math.floor(S.xp/1000)+1)+'</div></div>'
+    +'<div class="card stat"><div class="k">🔥 '+t("dStreak")+'</div><div class="v">'+S.streak+'</div><div class="s">'+t("dStreakS")+'</div></div>'
+    +'<div class="card stat"><div class="k">🎓 '+t("dCert")+'</div><div class="v">'+certs+'</div><div class="s">BK-2026-XXXXXX</div></div>'
+    +'<div class="card stat"><div class="k">⭐ '+t("pointsBalance")+'</div><div class="v">'+S.points.toLocaleString("id-ID")+'</div>'
+    +'<div class="s">'+(identity().sso?'🔗 ChainlySSO: '+esc(identity().email):t("notLinked"))+'</div></div>'
+    +'</div><div class="dash-grid"><div>'
+    +'<div class="card panel"><h2>▶ '+t("continueTitle")+'</h2>'
+    + ids.map(function(id){ var c=courseById(id), n=nextLesson(id);
+        return '<div class="lb-row"><div class="continue-thumb" style="width:56px;height:44px;font-size:1.3rem;background:'+CAT_GRAD[c.cat]+'">'+c.glyph+'</div>'
+          +'<div style="flex:1;min-width:0"><b>'+esc(c.title)+'</b>'
+          +'<div class="small muted">'+(n?esc(n.title):"✓ 100%")+' · '+t("quizPassed")+' '+quizPassedCount(id)+'/'+c.mods.length+'</div>'
+          +'<div class="progress" style="margin-top:6px"><i style="width:'+progressOf(id)+'%"></i></div></div>'
+          +'<b>'+progressOf(id)+'%</b>'
+          +'<button class="btn btn-primary btn-sm" data-dash-continue="'+id+'" type="button">'+t("continueBtn")+'</button></div>'; }).join("")
+    +'</div>'
+    +'<div class="card panel"><h2>📊 '+t("gradebook")+'</h2><div class="table-wrap"><table>'
+    +'<tr><th>'+t("navMy")+'</th><th>'+t("actQuiz")+'</th><th>'+t("certScore")+'</th></tr>'
+    + ids.map(function(id){ var c=courseById(id), e=S.enrollments[id];
+        var qs=c.mods.map(function(m,mi){return e.quiz[mi]!==undefined?e.quiz[mi]:"—";}).join(" · ");
+        return '<tr><td><b>'+esc(c.title)+'</b></td><td>'+qs+'</td><td>'
+          +(e.cert?'<b>'+(e.cert.score||100)+'/100</b> 🎓':'—')+'</td></tr>'; }).join("")
+    +'</table></div></div>'
+    +'<div class="card panel"><h2>🔔 '+t("recentNotif")+'</h2>'+notifList(3)
+    +'<button class="btn btn-ghost btn-sm" id="seeNotif" type="button" style="margin-top:12px">'+t("seeAll")+'</button></div>'
+    +'</div><div class="card panel"><h2>🏆 '+t("leaderboard")+'</h2>'
+    + board.map(function(s,i){
+        return '<div class="lb-row'+(s.me?" me":"")+'"><span class="lb-rank">'+(i+1)+'</span>'
+          +'<div class="avatar" style="width:38px;height:38px;font-size:.9rem">'+esc(s.name.charAt(0))+'</div>'
+          +'<div style="flex:1;min-width:0"><b>'+esc(s.name)+(s.me?" ("+t("you")+")":"")+'</b>'
+          +'<div class="small muted">🔥 '+s.streak+' '+(S.lang==="id"?"hari":"days")+'</div></div>'
+          +'<b>'+s.xp.toLocaleString("id-ID")+' XP</b></div>'; }).join("")
+    +'</div></div></section>';
+}
+/* ===== Poin, voucher e-wallet, PIN + TOTP 2FA ===== */
+var VOUCHERS=[{amount:10000,cost:500},{amount:25000,cost:1200},{amount:50000,cost:2300}];
+var WALLETS=["GoPay","DANA","OVO"];
+function hexBuf(buf){ return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join(""); }
+function fallbackHashHex(text){
+  // Demo fallback when Web Crypto is unavailable (non-secure context).
+  var out="";
+  for(var seed=0;seed<4;seed++){
+    var h1=0xdeadbeef^seed, h2=0x41c6ce57^seed;
+    for(var i=0;i<text.length;i++){ var ch=text.charCodeAt(i);
+      h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    out+=(h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");
+  }
+  return out;
+}
+async function sha256Hex(text){
+  if(!(window.crypto&&crypto.subtle)) return fallbackHashHex(text);
+  var buf=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return hexBuf(buf);
+}
+function randomSalt(){ var a=new Uint8Array(8); crypto.getRandomValues(a); return hexBuf(a.buffer); }
+async function hashPin(pin,salt){ return sha256Hex(salt+":"+pin); }
+function base32Encode(bytes){
+  var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", out="", bits=0, val=0;
+  bytes.forEach(function(b){ val=(val<<8)|b; bits+=8;
+    while(bits>=5){ out+=chars[(val>>>(bits-5))&31]; bits-=5; } });
+  if(bits>0) out+=chars[(val<<(5-bits))&31];
+  return out;
+}
+function base32Decode(str){
+  var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", bytes=[], bits=0, val=0;
+  str.toUpperCase().replace(/[^A-Z2-7]/g,"").split("").forEach(function(ch){
+    val=(val<<5)|chars.indexOf(ch); bits+=5;
+    if(bits>=8){ bytes.push((val>>>(bits-8))&255); bits-=8; } });
+  return new Uint8Array(bytes);
+}
+function newTotpSecret(){ var a=new Uint8Array(10); crypto.getRandomValues(a); return base32Encode(a); }
+async function totpCode(secret, offsetSteps){
+  var counter=Math.floor(Date.now()/30000)+(offsetSteps||0);
+  var msg=new ArrayBuffer(8), view=new DataView(msg);
+  view.setUint32(0, Math.floor(counter/4294967296)); view.setUint32(4, counter>>>0);
+  if(!(window.crypto&&crypto.subtle)){
+    return String(parseInt(fallbackHashHex(secret+":"+counter).slice(0,8),16)%1000000).padStart(6,"0");
+  }
+  var key=await crypto.subtle.importKey("raw", base32Decode(secret), {name:"HMAC",hash:"SHA-1"}, false, ["sign"]);
+  var sig=new Uint8Array(await crypto.subtle.sign("HMAC", key, msg));
+  var o=sig[sig.length-1]&15;
+  var code=((sig[o]&127)<<24)|((sig[o+1]&255)<<16)|((sig[o+2]&255)<<8)|(sig[o+3]&255);
+  return String(code%1000000).padStart(6,"0");
+}
+async function verifyTotp(secret, code){
+  if(!secret || !/^\d{6}$/.test(code||"")) return false;
+  for(var i=-1;i<=1;i++){ if(await totpCode(secret,i)===code) return true; }
+  return false;
+}
+function ensureTotpSecret(){
+  if(!S.security.totpSecret){ S.security.totpSecret=newTotpSecret(); save(); }
+  return S.security.totpSecret;
+}
+var redeemState={wallet:"GoPay",denom:10000,result:null,error:""};
+function viewPoints(){
+  var sec=S.security, secret=ensureTotpSecret();
+  var html=pageHead("⭐ "+t("pointsTitle"),t("pointsSub"))
+    +'<div class="card panel" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+identityAvatarHtml(44)
+    +'<div style="flex:1;min-width:180px"><div class="small muted">'+t("pointsHolder")+'</div><b>'+esc(identity().name)+'</b>'
+    +'<div class="small muted">'+esc(identity().email)+'</div></div>'
+    +(identity().sso?'<span class="sso-badge">🔗 '+t("ssoBadge")+'</span>':"")+'</div>'
+    +'<div class="stat-grid">'
+    +'<div class="card stat"><div class="k">⭐ '+t("pointsBalance")+'</div>'
+    +'<div class="v" id="pointsBalance">'+S.points.toLocaleString("id-ID")+'</div>'
+    +'<div class="s">500 '+t("costPoints")+' / '+(S.lang==="id"?"kursus selesai":"completed course")+'</div></div>'
+    +'<div class="card stat"><div class="k">🔐 PIN</div><div class="v" style="font-size:1.2rem">'
+    +(sec.pinHash?"•••••• ✓":(S.lang==="id"?"Belum dibuat":"Not set"))+'</div></div>'
+    +'<div class="card stat"><div class="k">🛡️ 2FA (TOTP)</div><div class="v" style="font-size:1.2rem">'
+    +(sec.totpEnabled?t("totpEnabled"):t("totpDisabled"))+'</div></div></div>'
+    +'<div class="dash-grid"><div>'
+    /* Redeem */
+    +'<div class="card panel"><h2>🎟️ '+t("redeemTitle")+'</h2>'
+    +'<p class="small muted">'+t("voucherSimNote")+'</p>'
+    +'<div class="field"><label>'+t("wallet")+'</label><div style="display:flex;gap:8px;flex-wrap:wrap">'
+    + WALLETS.map(function(w){
+        return '<button type="button" class="chip" data-wallet="'+w+'" aria-pressed="'+(redeemState.wallet===w)+'">'+w+'</button>'; }).join("")
+    +'</div></div>'
+    +'<div class="field"><label>'+t("denom")+'</label>'
+    + VOUCHERS.map(function(v){
+        var sel=redeemState.denom===v.amount;
+        return '<label class="quiz-opt" style="'+(sel?"border-color:var(--blue);background:var(--blue-bg);font-weight:700":"")+'">'
+          +'<input type="radio" name="denom" value="'+v.amount+'" data-denom="'+v.amount+'"'+(sel?" checked":"")
+          +' style="width:19px;height:19px;accent-color:var(--blue)">'
+          +'<span style="flex:1">Voucher '+redeemState.wallet+' Rp'+v.amount.toLocaleString("id-ID")+'</span>'
+          +'<b>'+v.cost.toLocaleString("id-ID")+' '+t("costPoints")+'</b></label>'; }).join("")
+    +'</div>'
+    +'<div class="field"><label for="redeemPhone">'+t("phone")+'</label>'
+    +'<input id="redeemPhone" inputmode="tel" placeholder="'+esc(t("phonePh"))+'" autocomplete="off"></div>'
+    +'<h3 style="margin-top:20px">🔐 '+t("securityStep")+'</h3>'
+    +(sec.pinHash
+      ? '<div class="field"><label for="redeemPin">'+t("enterPin")+'</label>'
+        +'<input id="redeemPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"></div>'
+      : '<div class="field"><label for="redeemPin">'+t("setPin")+'</label>'
+        +'<input id="redeemPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"></div>'
+        +'<div class="field"><label for="redeemPin2">'+t("confirmPin")+'</label>'
+        +'<input id="redeemPin2" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"></div>')
+    +'<div class="field"><label for="redeemTotp">'+t("totpCode")+'</label>'
+    +'<input id="redeemTotp" inputmode="numeric" maxlength="6" placeholder="123456"></div>'
+    +'<div class="card" style="padding:14px 16px;background:#fff8e6;border-color:#f0d48a;margin-bottom:14px">'
+    +'<div class="small"><b>'+t("totpSetup")+'</b><br><code id="totpSecret" style="font-size:1rem;letter-spacing:.08em">'+esc(secret)+'</code></div>'
+    +'<div class="small" style="margin-top:8px">🧪 '+t("totpHelper")+': '
+    +'<b id="totpHelper" style="font-size:1.15rem;letter-spacing:.15em">······</b></div></div>'
+    +(redeemState.error?'<div class="result fail" id="redeemError" style="margin-bottom:14px"><b>✕</b>'+esc(redeemState.error)+'</div>':"")
+    +(redeemState.result?'<div class="result pass" id="redeemResult" style="margin-bottom:14px"><b>'+t("redeemSuccess")+'</b>'
+      +t("voucherCode")+': <b style="display:inline;font-size:1.15rem" id="voucherCode">'+esc(redeemState.result.code)+'</b><br>'
+      +esc(redeemState.result.wallet)+' Rp'+redeemState.result.amount.toLocaleString("id-ID")+' '+t("toPhone")+' '+esc(redeemState.result.phone)
+      +' · -'+redeemState.result.cost.toLocaleString("id-ID")+' '+t("costPoints")+'</div>':"")
+    +'<button class="btn btn-primary" id="redeemBtn" type="button" style="width:100%;padding:14px">🎟️ '+t("redeemBtn")+'</button>'
+    +'</div>'
+    /* Security settings */
+    +'<div class="card panel"><h2>🛡️ '+t("securitySettings")+'</h2>'
+    +(sec.pinHash
+      ? '<div class="form-grid"><div class="field"><label for="oldPin">'+t("oldPin")+'</label>'
+        +'<input id="oldPin" type="password" inputmode="numeric" maxlength="6"></div>'
+        +'<div class="field"><label for="newPin">'+t("newPin")+'</label>'
+        +'<input id="newPin" type="password" inputmode="numeric" maxlength="6"></div></div>'
+        +'<button class="btn btn-navy btn-sm" id="changePinBtn" type="button">'+t("changePin")+'</button>'
+      : '<p class="muted small">'+t("setPin")+' — '+(S.lang==="id"?"dibuat pada langkah verifikasi penukaran pertama.":"created during your first redemption verification step.")+'</p>')
+    +'<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+    +'<span class="pill '+(sec.totpEnabled?"pill-free":"pill-paid")+'">'+(sec.totpEnabled?t("totpEnabled"):t("totpDisabled"))+'</span>'
+    +(sec.totpEnabled
+      ? '<button class="btn btn-ghost btn-sm" id="disable2faBtn" type="button">'+t("disable2fa")+'</button>'
+      : '<button class="btn btn-primary btn-sm" id="enable2faBtn" type="button">'+t("enable2fa")+'</button>')
+    +'</div><p class="small muted" style="margin-top:10px">'+t("totpSetup")+'<br><code>'+esc(secret)+'</code><br>'
+    +'🧪 '+t("totpHelper")+': <b id="totpHelper2" style="letter-spacing:.15em">······</b></p>'
+    +'<h3 style="margin-top:20px">🔗 '+t("profileSecurity")+' — ChainlySSO</h3>'
+    +(identity().sso
+      ? '<p>'+identityAvatarHtml(34)+' <span class="pill pill-free">✓ '+t("linkedChainly")+'</span> <b>'+esc(identity().name)+'</b> · '+esc(identity().email)+'</p>'
+        +'<div class="small muted">'+t("connectedApps")+':</div><ul class="small" style="margin:6px 0 12px;padding-left:18px">'
+        +'<li>BelajarKu ✓</li><li>Chainly SuperApp ✓</li><li>ChainlyVerify ✓</li></ul>'
+        +'<button class="btn btn-ghost btn-sm" id="revokeChainlyBtn" type="button">'+t("revoke")+'</button>'
+      : '<p class="muted small">'+t("notLinked")+'</p>'
+        +'<button class="btn btn-navy btn-sm" id="linkChainlyBtn" type="button">'+t("ssoLogin")+'</button>')
+    +'</div>'
+    +'</div><div>'
+    /* Ledger */
+    +'<div class="card panel"><h2>🧾 '+t("pointsHistory")+'</h2>'
+    +(S.pointsLedger.length? S.pointsLedger.map(function(l){
+        return '<div class="lb-row"><span class="lb-rank">'+(l.type==="earn"?"＋":"－")+'</span>'
+          +'<div style="flex:1;min-width:0"><b>'+esc(l.label)+'</b><div class="small muted">'+esc(l.time)+'</div></div>'
+          +'<b style="color:'+(l.type==="earn"?"var(--green)":"var(--red)")+'">'+(l.type==="earn"?"+":"-")
+          +l.amount.toLocaleString("id-ID")+'</b></div>'; }).join("")
+      : '<p class="muted">'+t("noHistory")+'</p>')
+    +'</div>'
+    +'<div class="card panel"><h2>🎟️ '+t("redemptionHistory")+'</h2>'
+    +(S.redemptions.length? S.redemptions.map(function(r){
+        return '<div class="lb-row"><div style="flex:1;min-width:0"><b>'+esc(r.code)+'</b>'
+          +'<div class="small muted">'+esc(r.wallet)+' Rp'+r.amount.toLocaleString("id-ID")+' '+t("toPhone")+' '+esc(r.phone)+' · '+esc(r.time)+'</div></div>'
+          +'<b>-'+r.cost.toLocaleString("id-ID")+'</b></div>'; }).join("")
+      : '<p class="muted">'+t("noHistory")+'</p>')
+    +'</div>'
+    +'<div class="card panel"><h2>📋 '+t("activityLog")+'</h2>'
+    +(S.activityLog.length? S.activityLog.slice(0,12).map(function(a){
+        return '<div class="notif"><div class="ic">'+a.icon+'</div><div><div>'+esc(a.text)+'</div>'
+          +'<div class="small muted">'+esc(a.time)+'</div></div></div>'; }).join("")
+      : '<p class="muted">'+t("noHistory")+'</p>')
+    +'</div></div></div></section>';
+  return html;
+}
+function logActivity(icon,text){
+  S.activityLog.unshift({icon:icon,text:text,time:new Date().toISOString().slice(0,10)});
+}
+function bindPoints(app){
+  app.querySelectorAll("[data-wallet]").forEach(function(b){
+    b.onclick=function(){ redeemState.wallet=b.getAttribute("data-wallet"); redeemState.result=null; render(true); }; });
+  app.querySelectorAll("[data-denom]").forEach(function(r){
+    r.onchange=function(){ redeemState.denom=+r.getAttribute("data-denom"); render(true); }; });
+  function tickHelper(){
+    var secret=S.security.totpSecret; if(!secret) return;
+    totpCode(secret).then(function(code){
+      ["totpHelper","totpHelper2"].forEach(function(id){
+        var el=document.getElementById(id); if(el) el.textContent=code; });
+    });
+  }
+  tickHelper();
+  if(window._totpTimer) clearInterval(window._totpTimer);
+  window._totpTimer=setInterval(function(){
+    if(!document.getElementById("totpHelper")){ clearInterval(window._totpTimer); return; }
+    tickHelper();
+  },1000);
+
+  var en=document.getElementById("enable2faBtn");
+  if(en) en.onclick=function(){ S.security.totpEnabled=true;
+    logActivity("🛡️",t("totpEnabled")); save(); toast(t("totpEnabled")); render(true); };
+  var dis=document.getElementById("disable2faBtn");
+  if(dis) dis.onclick=function(){ S.security.totpEnabled=false;
+    logActivity("🛡️",t("totpDisabled")); save(); toast(t("totpDisabled")); render(true); };
+  var cp=document.getElementById("changePinBtn");
+  if(cp) cp.onclick=async function(){
+    var oldPin=document.getElementById("oldPin").value, newPin=document.getElementById("newPin").value;
+    if(!/^\d{6}$/.test(newPin)){ toast(t("pinFormat")); return; }
+    if(await hashPin(oldPin,S.security.pinSalt)!==S.security.pinHash){ toast(t("pinWrong")); return; }
+    S.security.pinSalt=randomSalt();
+    S.security.pinHash=await hashPin(newPin,S.security.pinSalt);
+    logActivity("🔐",t("pinChanged")); save(); toast(t("pinChanged")); render(true); };
+
+  var rv=document.getElementById("revokeChainlyBtn");
+  if(rv) rv.onclick=function(){ S.chainly=null;
+    try{var rev=JSON.parse(localStorage.getItem("chainlyid_revoked")||"[]");
+      if(!Array.isArray(rev))rev=[]; if(rev.indexOf("belajarku")<0)rev.push("belajarku");
+      localStorage.setItem("chainlyid_revoked",JSON.stringify(rev));}catch(e){}
+    logActivity("🔗",t("revoked")); save(); toast(t("revoked")); render(true); };
+  var lk=document.getElementById("linkChainlyBtn");
+  if(lk) lk.onclick=function(){ go("login"); };
+  document.getElementById("redeemBtn").onclick=async function(){
+    redeemState.error=""; redeemState.result=null;
+    var voucher=VOUCHERS.filter(function(v){return v.amount===redeemState.denom;})[0];
+    var phone=document.getElementById("redeemPhone").value.trim().replace(/[\s-]/g,"");
+    var pin=document.getElementById("redeemPin").value;
+    var totp=document.getElementById("redeemTotp").value.trim();
+    function fail(msg){ redeemState.error=msg; logActivity("⚠️",msg); save(); render(true);
+      var ph=document.getElementById("redeemPhone"); if(ph) ph.value=phone; }
+    if(!/^(\+62|62|0)8\d{7,12}$/.test(phone)) return fail(t("phoneBad"));
+    if(S.points<voucher.cost) return fail(t("insufficient")+" ("+S.points.toLocaleString("id-ID")+" < "+voucher.cost.toLocaleString("id-ID")+")");
+    if(!/^\d{6}$/.test(pin)) return fail(t("pinFormat"));
+    var sec=S.security;
+    if(sec.lockedUntil && Date.now()<sec.lockedUntil) return fail(t("pinLocked"));
+    if(!sec.pinHash){
+      var pin2=document.getElementById("redeemPin2").value;
+      if(pin!==pin2) return fail(t("pinMismatch"));
+    } else {
+      if(await hashPin(pin,sec.pinSalt)!==sec.pinHash){
+        sec.pinAttempts=(sec.pinAttempts||0)+1;
+        if(sec.pinAttempts>=5){ sec.lockedUntil=Date.now()+5*60*1000; sec.pinAttempts=0; return fail(t("pinLocked")); }
+        return fail(t("pinWrong")+" "+(5-sec.pinAttempts)+".");
+      }
+      sec.pinAttempts=0;
+    }
+    if(!(await verifyTotp(sec.totpSecret, totp))) return fail(t("totpWrong"));
+    if(!sec.pinHash){
+      sec.pinSalt=randomSalt(); sec.pinHash=await hashPin(pin,sec.pinSalt);
+      logActivity("🔐",t("pinSet"));
+    }
+    if(!sec.totpEnabled){ sec.totpEnabled=true; logActivity("🛡️",t("totpEnabled")); }
+    S.points-=voucher.cost;
+    var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", part=function(){
+      var x=""; for(var i=0;i<4;i++) x+=chars[Math.floor(Math.random()*chars.length)]; return x; };
+    var code="BK-"+redeemState.wallet.toUpperCase()+"-"+part()+"-"+part();
+    var rec={code:code,wallet:redeemState.wallet,amount:voucher.amount,cost:voucher.cost,
+             phone:phone,time:new Date().toISOString().slice(0,10)};
+    S.redemptions.unshift(rec);
+    S.pointsLedger.unshift({type:"redeem",amount:voucher.cost,
+      label:"Voucher "+rec.wallet+" Rp"+voucher.amount.toLocaleString("id-ID")+" ("+code+")",time:rec.time});
+    logActivity("🎟️",code+" · "+rec.wallet+" Rp"+voucher.amount.toLocaleString("id-ID")+" "+t("toPhone")+" "+phone);
+    notify("🎟️","Voucher "+rec.wallet+" Rp"+voucher.amount.toLocaleString("id-ID")+" berhasil ditukar (simulasi): "+code,
+                 rec.wallet+" voucher Rp"+voucher.amount.toLocaleString("id-ID")+" redeemed (simulated): "+code);
+    redeemState.result=rec; save(); toast(t("redeemSuccess")); render(true);
+  };
+}
+
+/* Avatar ChainlySSO bersama: foto hanya bila /belajarku/ ada di appliedApps chainlyid_profile. */
+function chainlyAvatarHtml(){
+  var name=identity().name||"C";
+  var initial=String(name).trim().charAt(0).toUpperCase();
+  var photo=null;
+  try{var prof=JSON.parse(localStorage.getItem("chainlyid_profile")||"null");
+    if(prof&&prof.photoDataUrl&&Array.isArray(prof.appliedApps)&&
+       prof.appliedApps.indexOf("/belajarku/")>=0)photo=prof.photoDataUrl;
+  }catch(e){}
+  return photo
+    ?'<img class="cid-photo" src="'+esc(photo)+'" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid #C9A227">'
+    :'<span class="cid-ava-initial" style="display:inline-flex;width:34px;height:34px;border-radius:50%;background:#C9A227;color:#0B1F4A;align-items:center;justify-content:center;font-weight:800;vertical-align:middle">'+esc(initial)+'</span>';
+}
+window.addEventListener("storage",function(e){
+  if(["chainlyid_profile","chainlyid_session","chainlyid_account","chainlyid_revoked"].indexOf(e.key)>=0)render(true);
+});
+/* ===== SSO ChainlySSO (simulasi OAuth2/OIDC + PKCE) ===== */
+var ssoState={mode:"login",email:"",name:"",error:"",loginMsg:"",
+  code:"",token:"",state:"",verifier:"",challenge:""};
+function randToken(n){
+  var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", a=new Uint8Array(n||32);
+  crypto.getRandomValues(a);
+  return Array.from(a).map(function(b){return chars[b%chars.length];}).join("");
+}
+async function pkceChallenge(verifier){
+  if(!(window.crypto&&crypto.subtle)) return fallbackHashHex(verifier);
+  var buf=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+  return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))
+    .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function chainlyShell(inner){
+  return '<section class="block"><div style="max-width:480px;margin:10px auto">'
+    +'<div class="card" style="overflow:hidden">'
+    +'<div style="background:linear-gradient(130deg,#0B1F4A,#12306E);color:#fff;padding:26px 28px;text-align:center">'
+    +'<div style="font-size:2rem">🔗</div>'
+    +'<div style="font-size:1.5rem;font-weight:800">Chainly<span style="color:#F5B301">ID</span></div>'
+    +'<div style="color:#CBD8EE;font-size:.92rem">'+t("chainlyTagline")+'</div></div>'
+    +'<div style="padding:24px 28px">'+inner
+    +'<p class="small muted" style="margin-top:16px">🧪 '+t("ssoSimNote")+'</p>'
+    +'</div></div></div></section>';
+}
+function viewLogin(){
+  return '<section class="block"><div class="card panel" style="max-width:480px;margin:10px auto">'
+    +'<h2 style="text-align:center">🎓 '+t("loginTitle")+'</h2>'
+    +'<p class="muted" style="text-align:center">'+t("loginSub")+'</p>'
+    +(S.chainly?'<p style="text-align:center"><span class="pill pill-free">🔗 '+t("linkedChainly")+': '+esc(S.chainly.email)+'</span></p>':"")
+    +(ssoState.loginMsg?'<div class="result fail" id="loginMsg" style="margin-bottom:14px">'+esc(ssoState.loginMsg)+'</div>':"")
+    +'<div class="field"><label for="loginEmail">'+t("email")+'</label>'
+    +'<input id="loginEmail" type="email" placeholder="alya@belajarku.id" autocomplete="off"></div>'
+    +'<div class="field"><label for="loginPass">'+t("password")+'</label>'
+    +'<input id="loginPass" type="password" placeholder="••••••••"></div>'
+    +'<p class="small muted">'+t("emailLoginHint")+'</p>'
+    +'<button class="btn btn-primary" id="emailLoginBtn" type="button" style="width:100%;padding:13px">'+t("loginBtn")+'</button>'
+    +'<div style="display:flex;align-items:center;gap:12px;margin:18px 0"><hr style="flex:1;border-color:var(--line)">'
+    +'<span class="muted small">'+t("orWith")+'</span><hr style="flex:1;border-color:var(--line)"></div>'
+    +'<button class="btn" id="ssoLoginBtn" type="button" style="width:100%;padding:13px;background:#0B1F4A;color:#fff;margin-bottom:10px">'
+    +'🔗 '+t("ssoLogin")+'</button>'
+    +'<button class="btn btn-ghost" id="ssoRegisterBtn" type="button" style="width:100%;padding:13px;border-color:#F5B301">'
+    +'✨ '+t("ssoRegister")+'</button>'
+    +'</div></section>';
+}
+function bindLogin(app){
+  document.getElementById("emailLoginBtn").onclick=function(){
+    var email=document.getElementById("loginEmail").value.trim().toLowerCase();
+    var pass=document.getElementById("loginPass").value;
+    if(email==="alya@belajarku.id" && pass==="belajar-demo"){
+      ssoState.loginMsg=""; toast(t("emailLoginOk")); go("dash");
+    } else { ssoState.loginMsg=t("wrongPassword"); render(true); } };
+  document.getElementById("ssoLoginBtn").onclick=function(){
+    ssoState={mode:"login",email:"",name:"",error:"",loginMsg:"",code:"",token:"",state:"",verifier:"",challenge:""};
+    go("chainly"); };
+  document.getElementById("ssoRegisterBtn").onclick=function(){
+    ssoState={mode:"register",email:"",name:"",error:"",loginMsg:"",code:"",token:"",state:"",verifier:"",challenge:""};
+    go("chainly"); };
+}
+function viewChainly(){
+  var reg=ssoState.mode==="register";
+  return chainlyShell(
+    '<p class="muted" style="margin-top:0;text-align:center">'+(reg?t("chainlyRegisterSub"):t("chainlySub"))+'</p>'
+    +(ssoState.error?'<div class="result fail" id="chainlyError" style="margin-bottom:14px"><b>✕</b>'+esc(ssoState.error)+'</div>':"")
+    +(reg?'<div class="field"><label for="chName">'+t("fullName")+'</label>'
+          +'<input id="chName" placeholder="Alya Pratama" autocomplete="off"></div>':"")
+    +'<div class="field"><label for="chEmail">'+t("email")+'</label>'
+    +'<input id="chEmail" type="email" placeholder="chainly@chainly.id" autocomplete="off"></div>'
+    +'<div class="field"><label for="chPass">'+t("password")+'</label>'
+    +'<input id="chPass" type="password" placeholder="••••••••"></div>'
+    +(!reg?'<p class="small muted">🧪 '+t("demoCred")+'</p>':"")
+    +'<button class="btn" id="chainlySubmit" type="button" style="width:100%;padding:13px;background:#F5B301;color:#0B1F4A;font-weight:800">'
+    +(reg?t("createAccount"):t("continueBtn2"))+'</button>'
+    +'<button class="btn btn-ghost" id="chainlyCancel" type="button" style="width:100%;padding:12px;margin-top:10px">'+t("cancelBtn")+'</button>');
+}
+function bindChainly(app){
+  document.getElementById("chainlyCancel").onclick=function(){
+    ssoState.loginMsg=t("ssoCancelled"); go("login"); };
+  document.getElementById("chainlySubmit").onclick=async function(){
+    var email=document.getElementById("chEmail").value.trim().toLowerCase();
+    var pass=document.getElementById("chPass").value;
+    ssoState.error="";
+    if(ssoState.mode==="register"){
+      var name=document.getElementById("chName").value.trim();
+      if(!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || pass.length<6){
+        ssoState.error=t("wrongPassword"); render(true); return; }
+      if(email==="chainly@chainly.id" || S.chainlyUsers[email]){
+        ssoState.error=t("userExists"); render(true); return; }
+      var salt=randomSalt();
+      S.chainlyUsers[email]={name:name,salt:salt,passHash:await hashPin(pass,salt)};
+      save(); ssoState.email=email; ssoState.name=name;
+    } else {
+      if(email==="chainly@chainly.id" && pass==="chainly-demo"){
+        ssoState.email=email; ssoState.name="Alya Pratama";
+      } else if(S.chainlyUsers[email] &&
+          await hashPin(pass,S.chainlyUsers[email].salt)===S.chainlyUsers[email].passHash){
+        ssoState.email=email; ssoState.name=S.chainlyUsers[email].name;
+      } else { ssoState.error=t("wrongPassword"); render(true); return; }
+    }
+    ssoState.state=randToken(16);
+    ssoState.verifier=randToken(43);
+    ssoState.challenge=await pkceChallenge(ssoState.verifier);
+    ssoState.code=""; ssoState.token="";
+    go("consent");
+  };
+}
+function viewConsent(){
+  return chainlyShell(
+    '<h3 style="text-align:center;font-size:1.15rem">'+t("consentTitle")+'</h3>'
+    +'<p class="muted" style="text-align:center"><b>'+esc(ssoState.name)+'</b> · '+esc(ssoState.email)+'</p>'
+    +'<p>'+t("consentSub")+'</p><ul style="padding-left:20px">'
+    +'<li>👤 '+t("scopeProfile")+'</li><li>✉️ '+t("scopeEmail")+'</li><li>⭐ '+t("scopePoints")+'</li></ul>'
+    +'<details style="margin:16px 0;background:#f8f9fa;border:1px solid var(--line);border-radius:6px;padding:12px 14px">'
+    +'<summary style="cursor:pointer;font-weight:700">🔧 '+t("techDetail")+'</summary>'
+    +'<div class="small" style="word-break:break-all;margin-top:10px">'
+    +'client_id: <code>belajarku-web</code><br>redirect_uri: <code>https://zmsg.my.id/belajarku/</code><br>'
+    +'scope: <code>openid profile email points</code><br>'
+    +'state: <code id="ssoStateVal">'+esc(ssoState.state)+'</code><br>'
+    +'code_challenge (S256): <code id="ssoChallenge">'+esc(ssoState.challenge)+'</code><br>'
+    +'code_verifier: <code>'+esc(ssoState.verifier)+'</code>'
+    +(ssoState.code?'<br>authorization_code: <code id="ssoCode">'+esc(ssoState.code)+'</code>'
+      +'<br>access_token: <code id="ssoToken">'+esc(ssoState.token)+'</code>':"")
+    +'</div></details>'
+    +'<button class="btn" id="consentAllow" type="button" style="width:100%;padding:13px;background:#0B1F4A;color:#fff">✓ '+t("allow")+'</button>'
+    +'<button class="btn btn-ghost" id="consentCancel" type="button" style="width:100%;padding:12px;margin-top:10px">'+t("cancelBtn")+'</button>');
+}
+function bindConsent(app){
+  document.getElementById("consentCancel").onclick=function(){
+    ssoState.loginMsg=t("ssoCancelled"); go("login"); };
+  document.getElementById("consentAllow").onclick=function(){
+    ssoState.code="chly_code_"+randToken(24);
+    ssoState.token="chly_at_"+randToken(32);
+    /* Auto-provision: akun BelajarKu terhubung ke ChainlySSO */
+    S.chainly={email:ssoState.email,name:ssoState.name,
+      linkedAt:new Date().toISOString().slice(0,10),
+      apps:["BelajarKu","Chainly SuperApp","ChainlyVerify"]};
+    logActivity("🔗",t("linkedChainly")+": "+ssoState.email);
+    notify("🔗","Akun ChainlySSO "+ssoState.email+" terhubung ke BelajarKu.",
+                 "ChainlySSO account "+ssoState.email+" linked to BelajarKu.");
+    save(); toast(t("ssoSuccess"));
+    render(true); /* tampilkan code/token di detail teknis */
+    setTimeout(function(){ go("dash"); },1400);
+  };
+}
+
+function certCard(c,e){
+  return '<div class="cert" style="margin-bottom:20px"><div class="cert-in">'
+    +'<div class="seal">🎓</div><p class="eyebrow" style="color:var(--violet)">BelajarKu</p>'
+    +'<h2>'+t("certOf")+'</h2><p class="muted">'+t("certGiven")+'</p>'
+    +'<div style="font-size:1.7rem;font-weight:800;color:var(--navy)">'+esc(identity().sso?identity().name:e.cert.name)+'</div>'
+    +'<p class="muted">'+t("certFor")+'</p><h3 style="font-size:1.25rem">'+esc(c.title)+'</h3>'
+    +'<div class="cert-code">'+esc(e.cert.code)+'</div>'
+    +'<p><b>'+t("certScore")+': '+(e.cert.score||100)+'/100</b></p>'
+    +'<p class="small muted">'+t("certDate")+': '+esc(e.cert.date)+' · '+t("mentorBy")+': '+esc(c.mentor)
+    +'<br>'+t("certVerify")+'</p></div></div>';
+}
+function viewCerts(){
+  var ids=Object.keys(S.enrollments).filter(function(id){return S.enrollments[id].cert;});
+  return pageHead("🎓 "+t("certTitle"),t("certSub"))
+    +(ids.length? ids.map(function(id){return certCard(courseById(id),S.enrollments[id])
+        +'<div style="display:flex;gap:10px;margin:-8px 0 22px;flex-wrap:wrap">'
+        +'<button class="btn btn-primary btn-sm" data-cert-open="'+id+'" type="button">⬇ '+t("downloadCert")+' / 🖨 '+t("printCert")+'</button>'
+        +'<button class="btn btn-ghost btn-sm" data-cert-verify="'+id+'" type="button">🔎 '+t("navVerify")+'</button></div>';}).join("")
+                : '<div class="card empty"><span class="big">🎓</span>'+t("certEmpty")+'</div>')
+    +'</section>';
+}
+var verifyResult=null;
+function viewVerify(){
+  var html=pageHead("🔎 "+t("verifyTitle"),t("verifySub"))
+    +'<div class="card panel" style="max-width:640px"><div class="field">'
+    +'<label for="verifyInput">'+(S.lang==="id"?"Kode Sertifikat":"Certificate Code")+'</label>'
+    +'<input id="verifyInput" placeholder="BK-2026-XXXXXX" style="text-transform:uppercase" autocomplete="off"></div>'
+    +'<button class="btn btn-primary" id="verifyBtn" type="button" style="width:100%">'+t("verifyBtn")+'</button>';
+  if(verifyResult){
+    if(verifyResult.ok) html+='<div class="result pass" style="margin-top:18px"><b>'+t("verifyOk")+'</b>'
+      +esc(verifyResult.name)+' · '+esc(verifyResult.course)+'<br><span class="small">'+esc(verifyResult.code)
+      +' · '+t("certDate")+': '+esc(verifyResult.date)+'</span></div>';
+    else html+='<div class="result fail" style="margin-top:18px"><b>✕</b>'+t("verifyBad")+'</div>';
+  }
+  return html+'</div></section>';
+}
+function bindVerify(){
+  document.getElementById("verifyBtn").onclick=function(){
+    var code=document.getElementById("verifyInput").value.trim().toUpperCase();
+    var found=null;
+    Object.keys(S.enrollments).forEach(function(id){
+      var e=S.enrollments[id];
+      if(e.cert && e.cert.code===code) found={ok:true,code:code,name:e.cert.name,
+        course:courseById(id).title,date:e.cert.date}; });
+    /* Kode contoh demo agar verifikasi bisa dicoba tanpa menyelesaikan kursus */
+    if(!found && code==="BK-2026-DEMO26") found={ok:true,code:code,name:"Alya Pratama",
+      course:"JavaScript dari Nol: Fondasi Web Modern",date:"2026-12-19"};
+    verifyResult=found||{ok:false};
+    render(true);
+    var inp=document.getElementById("verifyInput"); if(inp) inp.value=code;
+  };
+}
+
+function viewProfile(){
+  var idn=identity();
+  return pageHead("👤 "+t("profileTitle"),t("profileSub"))
+    +'<div class="card panel"><div class="profile-head"><div class="profile-ava">'
+    +(idn.photo?'<img src="'+esc(idn.photo)+'" alt="">':esc(idn.name.trim().charAt(0).toUpperCase()))+'</div>'
+    +'<div style="flex:1;min-width:200px"><h2 style="margin:0">'+esc(idn.name)+'</h2>'
+    +'<div class="muted">'+esc(idn.email)+'</div>'
+    +(idn.sso?'<div style="margin-top:8px"><span class="sso-badge">🔗 '+t("ssoBadge")+'</span></div>':"")
+    +'</div></div>'
+    +'<div class="form-grid" style="margin-top:20px">'
+    +'<div class="field"><label for="profName">'+t("fullName")+'</label>'
+    +'<input id="profName" value="'+esc(idn.name)+'"'+(idn.sso?" disabled":"")+'></div>'
+    +'<div class="field"><label for="profEmail">'+t("emailAddr")+'</label>'
+    +'<input id="profEmail" type="email" value="'+esc(idn.email)+'"'+(idn.sso?" disabled":"")+'></div></div>'
+    +(idn.sso
+      ? '<p class="small muted">🔒 <b>'+t("managedByChainly")+'</b> — '+t("managedNote")+'</p>'
+        +'<a class="btn btn-navy btn-sm" href="/chainlyid/">'+t("openChainlyPortal")+'</a>'
+      : '<button class="btn btn-primary btn-sm" id="saveProfileBtn" type="button">'+t("saveProfile")+'</button>'
+        +' <a class="btn btn-ghost btn-sm" href="/chainlyid/">'+t("ssoLogin")+' ↗</a>')
+    +'</div></section>';
+}
+function bindProfile(){
+  var b=document.getElementById("saveProfileBtn"); if(!b) return;
+  b.onclick=function(){
+    var name=document.getElementById("profName").value.trim();
+    var email=document.getElementById("profEmail").value.trim();
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast(t("loginBad")); return; }
+    S.profile={name:name,email:email}; save(); toast(t("profileSaved")); render(true);
+  };
+}
+function viewMentor(){
+  var mine=courses().filter(function(c){return c.mentor==="Rani Prameswari"||c.mine;});
+  var students=mine.reduce(function(a,c){return a+c.students;},0);
+  var revenue=mine.reduce(function(a,c){return a+Math.round(c.price*c.students*0.7/12);},0);
+  var rows=[
+    ["Alya Pratama","js-dasar"],["Bagus Setiawan","js-dasar"],["Citra Lestari","js-dasar"],
+    ["Dewi Anggraini","js-dasar"],["Eko Prasetyo","js-dasar"]];
+  return pageHead("🧑‍🏫 "+t("mentorTitle"),t("mentorSub"))
+    +'<div class="stat-grid">'
+    +'<div class="card stat"><div class="k">🎬 '+t("mCourses")+'</div><div class="v">'+mine.length+'</div></div>'
+    +'<div class="card stat"><div class="k">👥 '+t("mStudents")+'</div><div class="v">'+students.toLocaleString("id-ID")+'</div></div>'
+    +'<div class="card stat"><div class="k">💰 '+t("mRevenue")+'</div><div class="v" style="font-size:1.3rem">'+rp(revenue)+'</div><div class="s">'+t("revenueNote")+'</div></div>'
+    +'<div class="card stat"><div class="k">⭐ '+t("mRating")+'</div><div class="v">4.8</div></div>'
+    +'</div><div class="dash-grid"><div>'
+    +'<div class="card panel"><h2>'+t("mCourses")+'</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">'
+    + mine.map(courseCard).join("") +'</div></div>'
+    +'<div class="card panel"><h2>👥 '+t("mentorStudents")+'</h2><div class="table-wrap"><table>'
+    +'<tr><th>'+t("thStudent")+'</th><th>'+t("thCourse")+'</th><th>'+t("thProgress")+'</th><th>'+t("thQuiz")+'</th></tr>'
+    + rows.map(function(r,i){
+        var isMe=r[0]==="Alya Pratama";
+        var prog=isMe?progressOf("js-dasar"):[88,64,45,100][i-1]||30;
+        var qz=isMe?quizPassedCount("js-dasar")+"/"+courseById("js-dasar").mods.length:["2/3","1/3","0/3","3/3"][i-1];
+        return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(courseById(r[1]).title)+'</td>'
+          +'<td><div class="progress" style="width:110px;display:inline-block;vertical-align:middle"><i style="width:'+prog+'%"></i></div> '+prog+'%</td>'
+          +'<td>'+qz+'</td></tr>'; }).join("")
+    +'</table></div></div></div>'
+    +'<div class="card panel"><h2>➕ '+t("createCourse")+'</h2>'
+    +'<div class="field"><label for="ncTitle">'+t("cTitle")+'</label><input id="ncTitle" placeholder="cth. Go untuk Backend Pemula"></div>'
+    +'<div class="form-grid"><div class="field"><label for="ncCat">'+t("cCat")+'</label><select id="ncCat">'
+    + CATS.map(function(c){return '<option value="'+c+'">'+catLabel(c)+'</option>';}).join("")+'</select></div>'
+    +'<div class="field"><label for="ncLevel">'+t("cLevel")+'</label><select id="ncLevel">'
+    + ["Pemula","Menengah","Lanjut"].map(function(l){return '<option value="'+l+'">'+levelLabel(l)+'</option>';}).join("")+'</select></div></div>'
+    +'<div class="field"><label for="ncPrice">'+t("cPrice")+'</label><input id="ncPrice" type="number" min="0" step="1000" value="149000"></div>'
+    +'<div class="field"><label for="ncDesc">'+t("cDesc")+'</label><textarea id="ncDesc" rows="3"></textarea></div>'
+    +'<button class="btn btn-primary" id="ncCreate" type="button" style="width:100%">'+t("cCreate")+'</button>'
+    +'</div></div></section>';
+}
+function bindMentor(app){
+  bindCards(app);
+  document.getElementById("ncCreate").onclick=function(){
+    var title=document.getElementById("ncTitle").value.trim();
+    if(!title){ toast(t("cNeed")); return; }
+    var cat=document.getElementById("ncCat").value;
+    var price=Math.max(0,+document.getElementById("ncPrice").value||0);
+    var desc=document.getElementById("ncDesc").value.trim()||title;
+    var id="kursus-"+Date.now().toString(36);
+    S.customCourses.push({id:id,cat:cat,level:document.getElementById("ncLevel").value,
+      rating:5.0,students:0,price:price,old:price?price*2:0,mentor:"Rani Prameswari",glyph:CAT_ICON[cat],mine:true,
+      title:title,desc:{id:desc,en:desc},
+      mods:[["Pengantar",["Selamat datang dan peta belajar","Konsep inti pertama","Latihan pembuka"]],
+            ["Materi Inti",["Konsep inti kedua","Studi kasus","Latihan terapan"]],
+            ["Penutup",["Proyek akhir","Review dan refleksi","Langkah berikutnya"]]],
+      quiz:[["Apa langkah pertama yang disarankan di kursus ini?",["Langsung proyek akhir","Ikuti peta belajar modul 1","Lewati semua lesson","Hanya tonton video terakhir"],1],
+            ["Kuis modul berfungsi untuk?",["Hiasan","Menguji pemahaman sebelum lanjut","Menghapus progres","Mengganti sertifikat"],1],
+            ["Nilai lulus kuis BelajarKu adalah?",["50","60","70","100"],2],
+            ["Sertifikat terbit saat?",["Baru daftar","Progres 100% dan semua kuis lulus","Membayar kursus","Menulis ulasan"],1]],
+      task:"Selesaikan proyek akhir sesuai panduan modul penutup."});
+    notify("🎬","Kursus barumu “"+title+"” diterbitkan.","Your new course “"+title+"” is published.");
+    save(); toast(t("courseCreated")); render(true); };
+}
+
+function viewAdmin(){
+  var totalEnroll=Object.keys(S.enrollments).length+84210;
+  var revenue=courses().reduce(function(a,c){return a+Math.round(c.price*c.students*0.3/12);},0);
+  var pending=[];
+  Object.keys(S.reviews).forEach(function(cid){
+    S.reviews[cid].forEach(function(r,i){
+      if(r.status==="pending") pending.push({cid:cid,idx:i,r:r}); }); });
+  return pageHead("🛡️ "+t("adminTitle"),t("adminSub"))
+    +'<div class="stat-grid">'
+    +'<div class="card stat"><div class="k">👥 '+t("aUsers")+'</div><div class="v">96.420</div></div>'
+    +'<div class="card stat"><div class="k">🎬 '+t("aCourses")+'</div><div class="v">'+courses().length+'</div></div>'
+    +'<div class="card stat"><div class="k">🎒 '+t("aEnroll")+'</div><div class="v">'+totalEnroll.toLocaleString("id-ID")+'</div></div>'
+    +'<div class="card stat"><div class="k">💰 '+t("aRevenue")+'</div><div class="v" style="font-size:1.3rem">'+rp(revenue)+'</div></div>'
+    +'</div><div class="dash-grid"><div class="card panel"><h2>📊 '+t("catalogTitle")+'</h2>'
+    +'<div class="table-wrap"><table><tr><th>Kursus</th><th>'+t("cCat")+'</th><th>'+t("students")+'</th><th>Rating</th><th>Harga</th></tr>'
+    + courses().map(function(c){
+        return '<tr><td><b>'+c.glyph+' '+esc(c.title)+'</b><br><span class="small muted">'+esc(c.mentor)+'</span></td>'
+          +'<td>'+esc(catLabel(c.cat))+'</td><td>'+c.students.toLocaleString("id-ID")+'</td>'
+          +'<td>★ '+c.rating.toFixed(1)+'</td><td>'+rp(c.price)+'</td></tr>'; }).join("")
+    +'</table></div></div>'
+    +'<div class="card panel"><h2>🚩 '+t("moderation")+'</h2>'
+    + (pending.length? pending.map(function(p){
+        return '<div class="review"><div class="avatar">'+esc(p.r.name.charAt(0))+'</div><div style="flex:1">'
+          +'<b>'+esc(p.r.name)+'</b> <span class="stars">'+stars(p.r.rating)+'</span>'
+          +'<div class="small muted">'+esc(courseById(p.cid).title)+' · '+t("modPending")+'</div>'
+          +'<div>'+esc(p.r.text)+'</div>'
+          +'<div style="display:flex;gap:8px;margin-top:10px">'
+          +'<button class="btn btn-primary btn-sm" data-mod-ok="'+p.cid+':'+p.idx+'" type="button">'+t("modApprove")+'</button>'
+          +'<button class="btn btn-ghost btn-sm" data-mod-hide="'+p.cid+':'+p.idx+'" type="button">'+t("modHide")+'</button>'
+          +'</div></div></div>'; }).join("")
+      : '<p class="muted">'+t("noMod")+'</p>')
+    +'</div></div></section>';
+}
+function bindAdmin(app){
+  function mod(attr,status,msg){
+    app.querySelectorAll("["+attr+"]").forEach(function(b){
+      b.onclick=function(){ var p=b.getAttribute(attr).split(":");
+        S.reviews[p[0]][+p[1]].status=status; save(); toast(msg); render(true); }; });
+  }
+  mod("data-mod-ok","approved",t("modApproved"));
+  mod("data-mod-hide","hidden",t("modHidden"));
+}
+
+function render(keepScroll){
+  renderChrome();
+  var app=document.getElementById("app"), c=courseById(view.courseId);
+  if(view.name==="detail" && c){ app.innerHTML=viewDetail(c); bindDetail(app,c); }
+  else if(view.name==="player" && c){
+    if(!enr(c.id)){ app.innerHTML=viewDetail(c); bindDetail(app,c); }
+    else { var meta=viewPlayer(c,view.mod,view.lesson); app.innerHTML=meta.html; bindPlayer(app,c,meta); } }
+  else if(view.name==="quiz" && c){ app.innerHTML=viewQuiz(c,view.mod); bindQuiz(app,c,view.mod); }
+  else if(view.name==="my"){ app.innerHTML=viewMy(); bindCards(app); }
+  else if(view.name==="wishlist"){ app.innerHTML=viewWishlist(); bindCards(app); }
+  else if(view.name==="dash"){ app.innerHTML=viewDash();
+    app.querySelectorAll("[data-dash-continue]").forEach(function(b){
+      b.onclick=function(){ var id=b.getAttribute("data-dash-continue"), n=nextLesson(id);
+        go("player",id,n?n.mod:0,n?n.lesson:0); }; });
+    var sn=document.getElementById("seeNotif"); if(sn) sn.onclick=function(){ go("notif"); }; }
+  else if(view.name==="points"){ app.innerHTML=viewPoints(); bindPoints(app); }
+  else if(view.name==="login"){ app.innerHTML=viewLogin(); bindLogin(app); }
+  else if(view.name==="chainly"){ app.innerHTML=viewChainly(); bindChainly(app); }
+  else if(view.name==="consent"){ app.innerHTML=viewConsent(); bindConsent(app); }
+  else if(view.name==="certs"){ app.innerHTML=viewCerts();
+    app.querySelectorAll("[data-cert-open]").forEach(function(b){
+      b.onclick=function(){ openCertModal(b.getAttribute("data-cert-open")); }; });
+    app.querySelectorAll("[data-cert-verify]").forEach(function(b){
+      b.onclick=function(){ go("verify"); }; }); }
+  else if(view.name==="verify"){ app.innerHTML=viewVerify(); bindVerify(); }
+  else if(view.name==="profile"){ app.innerHTML=viewProfile(); bindProfile(); }
+  else if(view.name==="notif"){ app.innerHTML=viewNotif(); }
+  else if(view.name==="mentor"){ app.innerHTML=viewMentor(); bindMentor(app); }
+  else if(view.name==="admin"){ app.innerHTML=viewAdmin(); bindAdmin(app); }
+  else { app.innerHTML=viewHome(); bindHome(app); }
+  if(!keepScroll) window.scrollTo(0,0);
+}
+/* ===== Sidebar hide/unhide ===== */
+var SIDEBAR_KEY="belajarku_sidebar_hidden";
+function sidebarHidden(){ return document.body.classList.contains("sidebar-hidden"); }
+function syncSidebarToggle(){
+  var btn=document.getElementById("sidebarToggle"); if(!btn) return;
+  var hidden=sidebarHidden();
+  btn.setAttribute("aria-expanded",String(!hidden));
+  btn.setAttribute("aria-label",hidden?t("showSidebar"):t("hideSidebar"));
+  btn.title=hidden?t("showSidebar"):t("hideSidebar");
+  var dr=document.getElementById("drawer");
+  if(dr) dr.setAttribute("aria-hidden",String(hidden));
+}
+function setSidebarHidden(hidden,persist){
+  document.body.classList.toggle("sidebar-hidden",!!hidden);
+  if(persist!==false){ try{localStorage.setItem(SIDEBAR_KEY,hidden?"1":"0");}catch(e){} }
+  syncSidebarToggle();
+}
+function closeSidebarMobile(){ if(window.innerWidth<=820) setSidebarHidden(true); }
+/* ===== Header panel hide/unhide + relokasi mobile ke drawer ===== */
+var HEADER_KEY="belajarku_header_hidden";
+function placeHeaderPanel(panel){
+  panel=panel||document.getElementById("headerPanel"); if(!panel) return;
+  if(window.innerWidth<=820){
+    var dr=document.getElementById("drawer");
+    if(dr && panel.parentNode!==dr) dr.insertBefore(panel,dr.firstChild);
+  }else{
+    var slot=document.querySelector("header.nav .nav-in");
+    if(slot && panel.parentNode!==slot) slot.appendChild(panel);
+  }
+}
+function syncHeaderToggle(){
+  var btn=document.getElementById("headerToggle"); if(!btn) return;
+  var hidden=document.body.classList.contains("header-hidden");
+  btn.setAttribute("aria-expanded",String(!hidden));
+  btn.setAttribute("aria-label",hidden?t("showHeader"):t("hideHeader"));
+  btn.title=hidden?t("showHeader"):t("hideHeader");
+}
+function setHeaderHidden(hidden,persist){
+  document.body.classList.toggle("header-hidden",!!hidden);
+  if(persist!==false){ try{localStorage.setItem(HEADER_KEY,hidden?"1":"0");}catch(e){} }
+  syncHeaderToggle();
+}
+(function initHeader(){
+  var stored=null; try{stored=localStorage.getItem(HEADER_KEY);}catch(e){}
+  setHeaderHidden(stored==="1",false);
+  document.getElementById("headerToggle").onclick=function(){
+    setHeaderHidden(!document.body.classList.contains("header-hidden")); };
+  var rz=null;
+  window.addEventListener("resize",function(){
+    clearTimeout(rz); rz=setTimeout(function(){placeHeaderPanel();},120); });
+  placeHeaderPanel();
+})();
+(function initSidebar(){
+  var stored=null; try{stored=localStorage.getItem(SIDEBAR_KEY);}catch(e){}
+  setSidebarHidden(stored!==null?stored==="1":window.innerWidth<=820,false);
+  document.getElementById("sidebarToggle").onclick=function(){ setSidebarHidden(!sidebarHidden()); };
+  document.getElementById("drawerBackdrop").onclick=function(){ setSidebarHidden(true); };
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&window.innerWidth<=820&&!sidebarHidden()) setSidebarHidden(true);
+  });
+})();
+render();
+</script>
+<script>
+/* chainlyid-activity v1 */
+(function(){try{
+var s=JSON.parse(localStorage.getItem("chainlyid_session")||"null");
+if(!s||!s.email)return;
+var app="BelajarKu",path=location.pathname,now=Date.now();
+var log=[];try{log=JSON.parse(localStorage.getItem("chainlyid_activity")||"[]")}catch(e){}
+if(!Array.isArray(log))log=[];
+var dup=log.some(function(e){return e&&e.app===app&&e.email===s.email&&e.type==="visit"&&
+(now-Date.parse(e.at))>=0&&(now-Date.parse(e.at))<60000});
+if(dup)return;
+log.push({app:app,path:path,at:new Date(now).toISOString(),email:s.email,type:"visit"});
+if(log.length>100)log=log.slice(log.length-100);
+localStorage.setItem("chainlyid_activity",JSON.stringify(log));
+}catch(e){}})();
+</script>
+<!-- ChainlySSO SSO redirect v2: login diarahkan ke portal /chainlyid/ untuk otorisasi -->
+<style>
+#cidToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0B1F4A;color:#fff;border:1px solid #C9A227;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:700;box-shadow:0 18px 44px rgba(11,31,74,.35);z-index:10001;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center}
+#cidToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#cidToast.err{background:#7a1f1a;border-color:#e8a09a}
+</style>
+<script>
+(function(){
+"use strict";
+if(window.__chainlySSORedirect)return;window.__chainlySSORedirect=true;
+var NAMES={"lacakaduan":"LacakAduan","chainly-superapp":"Chainly SuperApp","chainlyverify":"ChainlyVerify","kampusku":"KampusKu","layananpublik":"LayananPublik","tokoku":"Tokoku","social-feed":"Social Feed","solpump":"SolPump","belajarku":"BelajarKu","ecosystem":"Chainly Ecosystem"};
+var parts=location.pathname.split("/").filter(Boolean);
+var slug=parts[parts.length-1]==="index.html"?parts[parts.length-2]:parts[parts.length-1];
+if(!NAMES[slug])return;
+var appPath="/"+slug+"/";
+function toast(msg,err){
+  var t=document.createElement("div");t.id="cidToast";if(err)t.className="err";t.textContent=msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(function(){t.classList.add("show")});
+  setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove()},400)},4200);
+}
+function goAuthorize(mode){
+  var url="/chainlyid/?authorize="+encodeURIComponent(slug)
+    +"&redirect="+encodeURIComponent(appPath)
+    +"&scope="+encodeURIComponent("openid profile email");
+  if(mode==="register")url+="&mode=register";
+  location.href=url;
+}
+// Return handling: ?chainlyid=approved|denied
+try{
+  var q=new URLSearchParams(location.search);
+  var res=q.get("chainlyid");
+  if(res==="approved"||res==="denied"){
+    q.delete("chainlyid");q.delete("code");
+    var clean=location.pathname+(q.toString()?"?"+q.toString():"")+location.hash;
+    history.replaceState(null,"",clean);
+    var show=function(){
+      if(res==="approved")toast("✓ Terhubung dengan ChainlySSO");
+      else toast("Akses ditolak — "+NAMES[slug]+" tidak terhubung ke ChainlySSO.",true);
+    };
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(show,350)});
+    else setTimeout(show,350);
+  }
+}catch(e){}
+// If this app was revoked/denied, show login button instead of chip
+function fixRevoked(){
+  try{
+    var rev=JSON.parse(localStorage.getItem("chainlyid_revoked")||"[]");
+    if(!Array.isArray(rev))return;
+    var isRev=rev.indexOf(appPath)>=0||rev.indexOf(NAMES[slug])>=0||rev.indexOf(slug)>=0;
+    if(!isRev)return;
+    var chip=document.getElementById("cidChip");
+    if(chip&&chip.parentNode){
+      var b=document.createElement("button");b.type="button";b.id="cidBtn";
+      b.innerHTML='<span class="cid-dot"></span><span class="cid-long">Masuk dengan&nbsp;</span>ChainlySSO';
+      chip.parentNode.replaceChild(b,chip);
+      var menu=document.getElementById("cidMenu");if(menu)menu.remove();
+    }
+  }catch(e){}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(fixRevoked,60)});
+else setTimeout(fixRevoked,60);
+// Intercept ChainlySSO login/register clicks -> redirect to portal authorize
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("button,a"):null;
+  if(!el)return;
+  if(el.id==="cidChip"||el.id==="cidOut"||el.closest("#cidMenu"))return;
+  var txt=(el.textContent||"").trim();
+  var isLogin=el.id==="cidBtn"||el.id==="heroLogin"||
+    (/ChainlySSO/.test(txt)&&/(Masuk|Daftar|Log in|Sign in|Register)/i.test(txt)&&!/Keluar|Logout|Sign out|Kelola|Manage/i.test(txt));
+  if(!isLogin)return;
+  // Ecosystem hero button when already logged in links to portal management - keep
+  try{
+    var s=JSON.parse(localStorage.getItem("chainlyid_session")||"null");
+    if(el.id==="heroLogin"&&s&&s.email)return;
+  }catch(err){}
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  goAuthorize(/(Daftar|Register)/i.test(txt)?"register":"login");
+},true);
+})();
+</script>
+<script src="/chainlyid/chainlysso.js" data-app="belajarku" data-app-name="BelajarKu" defer></script>
+
+<!-- Menu hide/unhide 3 tahap + UI/UX tidy (2026-12-20) -->
+<style>
+html,body{overflow-x:clip}
+img,video{max-width:100%}
+.drawer a,.drawer button.dlink{min-height:44px}
+.nav-links button{min-height:40px}
+.nav-search input{min-width:0}
+#menuRestoreBK{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:210;
+  width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);
+  font-size:1.25rem;cursor:pointer;display:none;place-items:center;box-shadow:0 10px 28px rgba(11,31,74,.22)}
+#menuRestoreBK:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header.nav{transition:transform .28s ease}
+@media(min-width:821px){
+  body.menu-rail .moodle-shell{grid-template-columns:76px minmax(0,1fr) 292px}
+  body.menu-rail .drawer-card h3,body.menu-rail .drawer .sub{display:none}
+  body.menu-rail .drawer a,body.menu-rail .drawer button.dlink{
+    justify-content:center;padding:12px 4px;font-size:0;min-height:48px}
+  body.menu-rail .drawer a>span:first-child,body.menu-rail .drawer button.dlink>span:first-child{font-size:1.2rem}
+  body.menu-rail .drawer button.dlink>span:not(:first-child){display:none}
+  body.menu-rail .drawer .small.muted{display:none!important}
+}
+@media(min-width:821px) and (max-width:1180px){
+  body.menu-rail .moodle-shell{grid-template-columns:76px minmax(0,1fr)}
+}
+@media(max-width:820px){
+  body.nav-autohide header.nav{transform:translateY(-110%)}
+  body.nav-autohide #menuRestoreBK{display:grid}
+  .drawer a,.drawer button.dlink{min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){header.nav{transition:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var KEY="belajarku_menu_state";
+var state="full";
+try{var s=localStorage.getItem(KEY);if(s==="rail"||s==="hidden"||s==="full")state=s;
+  else if(localStorage.getItem("belajarku_sidebar_hidden")==="1"&&window.innerWidth>820)state="hidden";}catch(e){}
+if(window.innerWidth<=820&&(state==="rail"||!s))state="hidden";
+var applying=false;
+function apply(persist){
+  applying=true;
+  document.body.classList.toggle("menu-rail",state==="rail");
+  document.body.classList.toggle("sidebar-hidden",state==="hidden");
+  document.body.dataset.menu=state;
+  if(persist!==false){try{
+    localStorage.setItem(KEY,state);
+    localStorage.setItem("belajarku_sidebar_hidden",state==="hidden"?"1":"0");
+  }catch(e){}}
+  var btn=document.getElementById("sidebarToggle");
+  if(btn){
+    var names={full:"Menu penuh — klik untuk ikon saja",rail:"Menu ikon — klik untuk sembunyikan",hidden:"Menu sembunyi — klik untuk tampilkan"};
+    btn.title=window.innerWidth<=820?(state==="hidden"?"Tampilkan menu":"Sembunyikan menu"):names[state];
+    btn.setAttribute("aria-expanded",String(state!=="hidden"));
+    btn.setAttribute("aria-label",btn.title);
+  }
+  var dr=document.getElementById("drawer");
+  if(dr)dr.setAttribute("aria-hidden",String(state==="hidden"));
+  setTimeout(function(){applying=false;},0);
+}
+function cycle(){
+  if(window.innerWidth<=820){state=(state==="hidden")?"full":"hidden";}
+  else{state=(state==="full")?"rail":(state==="rail")?"hidden":"full";}
+  document.body.classList.remove("nav-autohide");
+  apply();
+}
+var toggle=document.getElementById("sidebarToggle");
+if(toggle)toggle.onclick=cycle;
+/* Sinkron bila kode lama menyembunyikan drawer (backdrop / klik menu mobile / Escape) */
+new MutationObserver(function(){
+  if(applying)return;
+  var hidden=document.body.classList.contains("sidebar-hidden");
+  if(hidden&&state!=="hidden"){state="hidden";apply();}
+  else if(!hidden&&state==="hidden"){state="full";apply();}
+}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+/* Tooltip label saat rail */
+function titles(){
+  document.querySelectorAll(".drawer .dlink").forEach(function(b){
+    if(!b.title)b.title=(b.textContent||"").trim().replace(/\s+/g," ");
+  });
+}
+var drawer=document.getElementById("drawer");
+if(drawer)new MutationObserver(titles).observe(drawer,{childList:true});
+titles();
+/* Auto-hide header mobile + tombol pulih */
+var restore=document.createElement("button");
+restore.type="button";restore.id="menuRestoreBK";restore.textContent="☰";
+restore.setAttribute("aria-label","Tampilkan menu");
+var suppressUntil=0;
+restore.addEventListener("click",function(){
+  document.body.classList.remove("nav-autohide");
+  suppressUntil=(window.scrollY||0)+160;
+});
+document.body.appendChild(restore);
+var lastY=window.scrollY||0;
+window.addEventListener("scroll",function(){
+  var y=window.scrollY||0;
+  if(window.innerWidth<=820){
+    if(y>110&&y-lastY>6&&y>suppressUntil)document.body.classList.add("nav-autohide");
+    else if(lastY-y>6||y<40)document.body.classList.remove("nav-autohide");
+  }
+  lastY=y;
+},{passive:true});
+document.addEventListener("keydown",function(e){
+  if(e.key&&e.key.toLowerCase()==="m"&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+    var t=e.target;
+    if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;
+    cycle();
+  }
+});
+apply(false);
+})();
+</script>
+</body>
+</html>
