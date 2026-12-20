@@ -925,9 +925,9 @@ function createApp(dbPath) {
     res.json({ ok: true });
   });
 
-  /* ---------- ChainlyID SSO (demo IdP, OAuth2/OIDC authorization code + PKCE) ----------
+  /* ---------- ChainlySSO SSO (demo IdP, OAuth2/OIDC authorization code + PKCE) ----------
      Simulated identity provider hosted by this same server. No real external IdP.
-     BelajarKu is the client (client_id "belajarku"); ChainlyID issues signed JWT
+     BelajarKu is the client (client_id "belajarku"); ChainlySSO issues signed JWT
      id_token/access_token after login + consent. */
   const { signJwt, verifyJwt } = require('./jwt');
   const SSO_ISSUER = 'https://chainlyid.demo';
@@ -964,7 +964,7 @@ function createApp(dbPath) {
 
   app.get('/sso/authorize', (req, res) => {
     const error = validateAuthRequest(req.query);
-    if (error) return res.status(400).send(`ChainlyID: permintaan otorisasi tidak valid — ${error}`);
+    if (error) return res.status(400).send(`ChainlySSO: permintaan otorisasi tidak valid — ${error}`);
     res.sendFile(path.join(__dirname, '..', 'public', 'sso.html'));
   });
   app.get('/sso/callback', (req, res) =>
@@ -979,7 +979,7 @@ function createApp(dbPath) {
     const email = cleanStr(req.body.email, 120).toLowerCase();
     const user = db.prepare('SELECT * FROM chainly_users WHERE email=?').get(email);
     if (!user || !auth.verifyPassword(String(req.body.password || ''), user.password_hash)) {
-      return fail(res, 401, 'Email atau kata sandi ChainlyID salah.');
+      return fail(res, 401, 'Email atau kata sandi ChainlySSO salah.');
     }
     setChainlyCookie(res, user);
     res.json({ user: { id: user.id, name: user.name, email: user.email } });
@@ -993,7 +993,7 @@ function createApp(dbPath) {
     if (!isEmail(email)) return fail(res, 400, 'Format email tidak valid.');
     if (password.length < 8) return fail(res, 400, 'Kata sandi minimal 8 karakter.');
     if (db.prepare('SELECT 1 FROM chainly_users WHERE email=?').get(email)) {
-      return fail(res, 409, 'Email ChainlyID sudah terdaftar, silakan masuk.');
+      return fail(res, 409, 'Email ChainlySSO sudah terdaftar, silakan masuk.');
     }
     const info = db.prepare('INSERT INTO chainly_users (name,email,password_hash) VALUES (?,?,?)')
       .run(name, email, auth.hashPassword(password));
@@ -1009,7 +1009,7 @@ function createApp(dbPath) {
 
   app.post('/sso/consent', (req, res) => {
     const chainlyUser = readChainlyUser(req);
-    if (!chainlyUser) return fail(res, 401, 'Masuk ke ChainlyID terlebih dahulu.');
+    if (!chainlyUser) return fail(res, 401, 'Masuk ke ChainlySSO terlebih dahulu.');
     const error = validateAuthRequest(req.body);
     if (error) return fail(res, 400, error);
     const { state, scope } = req.body;
@@ -1072,7 +1072,7 @@ function createApp(dbPath) {
     const claims = verifyJwt(String(req.body.idToken || ''));
     if (!claims || claims.iss !== SSO_ISSUER || claims.aud !== SSO_CLIENT_ID ||
         claims.token_use !== 'id') {
-      return fail(res, 401, 'id_token ChainlyID tidak valid.');
+      return fail(res, 401, 'id_token ChainlySSO tidak valid.');
     }
     const chainlyId = Number(claims.sub);
     let user = db.prepare(`SELECT u.* FROM sso_links l JOIN users u ON u.id=l.user_id
@@ -1089,11 +1089,11 @@ function createApp(dbPath) {
         user = db.prepare('SELECT * FROM users WHERE id=?').get(info.lastInsertRowid);
         provisioned = true;
         notify(user.id, 'Selamat datang di BelajarKu!',
-          'Akunmu dibuat otomatis lewat ChainlyID. Selesaikan kursus untuk mendapat 500 poin per kursus.');
+          'Akunmu dibuat otomatis lewat ChainlySSO. Selesaikan kursus untuk mendapat 500 poin per kursus.');
       }
       db.prepare('INSERT INTO sso_links (user_id,chainly_user_id) VALUES (?,?)')
         .run(user.id, chainlyId);
-      securityEvent(user.id, 'sso_linked', `Terhubung dengan ChainlyID (${claims.email})`);
+      securityEvent(user.id, 'sso_linked', `Terhubung dengan ChainlySSO (${claims.email})`);
     }
     touchStreak(user.id);
     auth.setSessionCookie(res, user);
@@ -1119,8 +1119,8 @@ function createApp(dbPath) {
 
   app.post('/api/me/sso/revoke', requireAuth, (req, res) => {
     const info = db.prepare('DELETE FROM sso_links WHERE user_id=?').run(req.user.id);
-    if (!info.changes) return fail(res, 404, 'Tidak ada koneksi ChainlyID yang terhubung.');
-    securityEvent(req.user.id, 'sso_revoked', 'Koneksi ChainlyID dicabut');
+    if (!info.changes) return fail(res, 404, 'Tidak ada koneksi ChainlySSO yang terhubung.');
+    securityEvent(req.user.id, 'sso_revoked', 'Koneksi ChainlySSO dicabut');
     res.json({ ok: true });
   });
 

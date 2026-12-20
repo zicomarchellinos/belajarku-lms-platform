@@ -374,7 +374,7 @@ function seed(db) {
   db.prepare('INSERT INTO certificates (user_id,course_id,code,score) VALUES (?,?,?,?)')
     .run(studentIds[0], courseIds[5], 'BK-2026-DEMO01', 92);
 
-  // ChainlyID demo identity (fictional) for the SSO simulation.
+  // ChainlySSO demo identity (fictional) for the SSO simulation.
   db.prepare('INSERT INTO chainly_users (name,email,password_hash) VALUES (?,?,?)')
     .run('Arka Pradana', 'chainly@chainly.id', hashPassword('chainly-demo'));
 

@@ -1,6 +1,6 @@
 'use strict';
 /* BelajarKu SSO callback: validates state, exchanges code + PKCE verifier
-   for tokens at ChainlyID, then creates the local BelajarKu session. */
+   for tokens at ChainlySSO, then creates the local BelajarKu session. */
 (async function () {
   const msg = document.getElementById('callbackMsg');
   const params = new URLSearchParams(location.search);

@@ -1420,7 +1420,7 @@ async function viewAdmin() {
 }
 
 
-/* ---------------- ChainlyID SSO start (PKCE) ---------------- */
+/* ---------------- ChainlySSO SSO start (PKCE) ---------------- */
 async function startChainlySso(mode) {
   const random = (bytes) => Array.from(crypto.getRandomValues(new Uint8Array(bytes)),
     (b) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~'[b % 66]).join('');
@@ -1560,7 +1560,7 @@ async function viewPoints() {
   });
 }
 
-/* ---------------- security settings (PIN, 2FA, ChainlyID) ---------------- */
+/* ---------------- security settings (PIN, 2FA, ChainlySSO) ---------------- */
 function qrStyleGrid(secret) {
   // QR-style visual derived deterministically from the secret.
   // The manual key / otpauth URI below is the authoritative enrolment method.
@@ -1626,7 +1626,7 @@ async function viewSecurity() {
         </div>
       </section>
 
-      <section class="panel"><h2>ChainlyID SSO
+      <section class="panel"><h2>ChainlySSO SSO
         ${sso.linked ? `<span class="linked-badge">C ${t('linkedChainly')}</span>` : ''}</h2>
         ${sso.linked
           ? `<p><b>${esc(sso.linked.name)}</b> · ${esc(sso.linked.email)}<br>

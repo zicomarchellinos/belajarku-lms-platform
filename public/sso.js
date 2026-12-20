@@ -1,15 +1,15 @@
 'use strict';
-/* ChainlyID demo authorization page: login/register, then consent screen.
+/* ChainlySSO demo authorization page: login/register, then consent screen.
    Simulated IdP — no real external identity provider. */
 (function () {
   const params = new URLSearchParams(location.search);
   const lang = localStorage.getItem('belajarku-lang') || 'id';
   const L = lang === 'en' ? {
     tagline: 'One account for every Chainly app',
-    appLine: '<b>BelajarKu</b> wants to sign you in with ChainlyID',
-    login: 'Log in', register: 'Create ChainlyID', name: 'Full name',
-    email: 'ChainlyID email', password: 'Password',
-    demo: 'Demo account: <b>chainly@chainly.id</b> / <b>chainly-demo</b> (fictional). Or register a new ChainlyID.',
+    appLine: '<b>BelajarKu</b> wants to sign you in with ChainlySSO',
+    login: 'Log in', register: 'Create ChainlySSO', name: 'Full name',
+    email: 'ChainlySSO email', password: 'Password',
+    demo: 'Demo account: <b>chainly@chainly.id</b> / <b>chainly-demo</b> (fictional). Or register a new ChainlySSO.',
     consentTitle: 'Allow BelajarKu to access:',
     scopeProfile: ['Your profile', 'Name shown in BelajarKu'],
     scopeEmail: ['Your email address', 'Used as your BelajarKu account email'],
@@ -20,10 +20,10 @@
     working: 'Working…',
   } : {
     tagline: 'Satu akun untuk semua aplikasi Chainly',
-    appLine: '<b>BelajarKu</b> ingin masuk dengan ChainlyID kamu',
-    login: 'Masuk', register: 'Daftar ChainlyID', name: 'Nama lengkap',
-    email: 'Email ChainlyID', password: 'Kata sandi',
-    demo: 'Akun demo: <b>chainly@chainly.id</b> / <b>chainly-demo</b> (fiktif). Atau daftar ChainlyID baru.',
+    appLine: '<b>BelajarKu</b> ingin masuk dengan ChainlySSO kamu',
+    login: 'Masuk', register: 'Daftar ChainlySSO', name: 'Nama lengkap',
+    email: 'Email ChainlySSO', password: 'Kata sandi',
+    demo: 'Akun demo: <b>chainly@chainly.id</b> / <b>chainly-demo</b> (fiktif). Atau daftar ChainlySSO baru.',
     consentTitle: 'Izinkan BelajarKu mengakses:',
     scopeProfile: ['Profil kamu', 'Nama yang ditampilkan di BelajarKu'],
     scopeEmail: ['Alamat email kamu', 'Dipakai sebagai email akun BelajarKu'],

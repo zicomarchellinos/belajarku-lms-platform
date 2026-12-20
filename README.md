@@ -25,7 +25,7 @@ on the spot, ready to print/download and verify publicly by code.
 
 Demo certificate code for the public verification page: `BK-2026-DEMO01` (score 92/100).
 The demo student has completed 2 courses and starts with **1,000 points** to redeem.
-ChainlyID demo identity for SSO: `chainly@chainly.id` / `chainly-demo` (fictional).
+ChainlySSO demo identity for SSO: `chainly@chainly.id` / `chainly-demo` (fictional).
 
 ## Features
 
@@ -74,20 +74,20 @@ ChainlyID demo identity for SSO: `chainly@chainly.id` / `chainly-demo` (fictiona
 - **Security Settings page:** set/change PIN, enable/disable 2FA, security activity
   log, and redemption history.
 
-### ChainlyID SSO (Demo Simulation)
-- **"Masuk dengan ChainlyID" / "Daftar dengan ChainlyID"** buttons next to email login.
-- Branded Chainly navy/gold authorization flow — *"ChainlyID — Satu akun untuk semua
+### ChainlySSO SSO (Demo Simulation)
+- **"Masuk dengan ChainlySSO" / "Daftar dengan ChainlySSO"** buttons next to email login.
+- Branded Chainly navy/gold authorization flow — *"ChainlySSO — Satu akun untuk semua
   aplikasi Chainly"* — simulating OAuth2/OIDC **authorization code flow with PKCE
-  (S256) and state**: ChainlyID email/password (demo `chainly@chainly.id` /
-  `chainly-demo`, or register a new ChainlyID) → **consent screen** (profile, email,
+  (S256) and state**: ChainlySSO email/password (demo `chainly@chainly.id` /
+  `chainly-demo`, or register a new ChainlySSO) → **consent screen** (profile, email,
   BelajarKu points scopes; Izinkan/Batal) → redirect back with a code exchanged at
   `/sso/token` for signed **JWT id_token/access_token** (`client_id: belajarku`).
-- First SSO login **auto-provisions** a BelajarKu account linked to the ChainlyID
-  ("Terhubung dengan ChainlyID" badge); returning users go straight in. Wrong
+- First SSO login **auto-provisions** a BelajarKu account linked to the ChainlySSO
+  ("Terhubung dengan ChainlySSO" badge); returning users go straight in. Wrong
   password is rejected; cancelling consent returns to login with a message.
-- Profile/Security shows the linked ChainlyID, connected apps (BelajarKu, Chainly
+- Profile/Security shows the linked ChainlySSO, connected apps (BelajarKu, Chainly
   SuperApp, ChainlyVerify), and revoke-connection. Logging out of BelajarKu only
-  ends the local session; the ChainlyID session can be ended separately.
+  ends the local session; the ChainlySSO session can be ended separately.
 - *Demo SSO simulation hosted by this server — no real external identity provider.*
 
 ### Mentor
@@ -166,13 +166,13 @@ seeded automatically on first start at `data/belajarku.db`.
 | GET | `/api/me/security` | any | PIN/2FA status, activity log, redemptions |
 | POST | `/api/me/security/pin` | any | Set/change 6-digit PIN (scrypt-hashed) |
 | POST | `/api/me/security/2fa/setup` · `/2fa/enable` · `/2fa/disable` | any | TOTP 2FA enrolment (secret + otpauth URI) |
-| GET | `/sso/authorize?…` | public | ChainlyID authorization page (PKCE + state required) |
-| POST | `/sso/login` · `/sso/register` · `/sso/logout` | public | ChainlyID identity session |
-| POST | `/sso/consent` | ChainlyID | Consent decision → authorization code redirect |
+| GET | `/sso/authorize?…` | public | ChainlySSO authorization page (PKCE + state required) |
+| POST | `/sso/login` · `/sso/register` · `/sso/logout` | public | ChainlySSO identity session |
+| POST | `/sso/consent` | ChainlySSO | Consent decision → authorization code redirect |
 | POST | `/sso/token` | client | Exchange code + PKCE verifier → JWT id/access tokens |
 | GET | `/sso/userinfo` | Bearer | OIDC userinfo from access token |
 | POST | `/api/auth/sso` | public | Verify id_token → local session (auto-provision + link) |
-| GET | `/api/me/sso` · POST `/api/me/sso/revoke` | any | Linked ChainlyID, connected apps, revoke |
+| GET | `/api/me/sso` · POST `/api/me/sso/revoke` | any | Linked ChainlySSO, connected apps, revoke |
 
 ## Project Structure
 
@@ -183,14 +183,14 @@ belajarku/
 │   ├── app.js           # Express app: REST API, auth, quiz scoring, certificates
 │   ├── auth.js          # scrypt hashing + signed HttpOnly session cookie
 │   ├── totp.js          # RFC 6238 TOTP (SHA-1) for 2FA
-│   ├── jwt.js           # HS256 JWT for ChainlyID SSO tokens
+│   ├── jwt.js           # HS256 JWT for ChainlySSO SSO tokens
 │   ├── db.js            # SQLite schema (node:sqlite)
 │   └── seed.js          # 10 fictional courses, mentors, students, reviews
 ├── public/
 │   ├── index.html       # Moodle-style shell: navbar + left drawer
 │   ├── style.css        # LMS layout (blue #0f6cbf, blocks, topic sections)
 │   ├── app.js           # SPA: dashboard, course, quiz, certificate, points, security…
-│   ├── sso.html/.js/.css  # ChainlyID authorization page (navy/gold)
+│   ├── sso.html/.js/.css  # ChainlySSO authorization page (navy/gold)
 │   ├── sso-callback.html/.js  # SSO callback: state check + PKCE token exchange
 │   └── i18n.js          # ID / EN UI strings
 ├── tests/belajarku.test.js
@@ -240,7 +240,7 @@ diverifikasi publik dengan kodenya.
 
 Kode sertifikat demo untuk halaman verifikasi publik: `BK-2026-DEMO01` (skor 92/100).
 Siswa demo sudah menyelesaikan 2 kursus dan mulai dengan **1.000 poin** untuk ditukar.
-Identitas demo ChainlyID untuk SSO: `chainly@chainly.id` / `chainly-demo` (fiktif).
+Identitas demo ChainlySSO untuk SSO: `chainly@chainly.id` / `chainly-demo` (fiktif).
 
 ## Fitur
 
@@ -288,20 +288,20 @@ Identitas demo ChainlyID untuk SSO: `chainly@chainly.id` / `chainly-demo` (fikti
 - **Security Settings page:** set/change PIN, enable/disable 2FA, security activity
   log, and redemption history.
 
-### ChainlyID SSO (Demo Simulation)
-- **"Masuk dengan ChainlyID" / "Daftar dengan ChainlyID"** buttons next to email login.
-- Branded Chainly navy/gold authorization flow — *"ChainlyID — Satu akun untuk semua
+### ChainlySSO SSO (Demo Simulation)
+- **"Masuk dengan ChainlySSO" / "Daftar dengan ChainlySSO"** buttons next to email login.
+- Branded Chainly navy/gold authorization flow — *"ChainlySSO — Satu akun untuk semua
   aplikasi Chainly"* — simulating OAuth2/OIDC **authorization code flow with PKCE
-  (S256) and state**: ChainlyID email/password (demo `chainly@chainly.id` /
-  `chainly-demo`, or register a new ChainlyID) → **consent screen** (profile, email,
+  (S256) and state**: ChainlySSO email/password (demo `chainly@chainly.id` /
+  `chainly-demo`, or register a new ChainlySSO) → **consent screen** (profile, email,
   BelajarKu points scopes; Izinkan/Batal) → redirect back with a code exchanged at
   `/sso/token` for signed **JWT id_token/access_token** (`client_id: belajarku`).
-- First SSO login **auto-provisions** a BelajarKu account linked to the ChainlyID
-  ("Terhubung dengan ChainlyID" badge); returning users go straight in. Wrong
+- First SSO login **auto-provisions** a BelajarKu account linked to the ChainlySSO
+  ("Terhubung dengan ChainlySSO" badge); returning users go straight in. Wrong
   password is rejected; cancelling consent returns to login with a message.
-- Profile/Security shows the linked ChainlyID, connected apps (BelajarKu, Chainly
+- Profile/Security shows the linked ChainlySSO, connected apps (BelajarKu, Chainly
   SuperApp, ChainlyVerify), and revoke-connection. Logging out of BelajarKu only
-  ends the local session; the ChainlyID session can be ended separately.
+  ends the local session; the ChainlySSO session can be ended separately.
 - *Demo SSO simulation hosted by this server — no real external identity provider.*
 
 ### Poin, Voucher E-Wallet & Keamanan
@@ -322,21 +322,21 @@ Identitas demo ChainlyID untuk SSO: `chainly@chainly.id` / `chainly-demo` (fikti
 - **Halaman Pengaturan Keamanan:** atur/ganti PIN, aktif/nonaktif 2FA, log aktivitas
   keamanan, dan riwayat penukaran.
 
-### SSO ChainlyID (Simulasi Demo)
-- Tombol **"Masuk dengan ChainlyID" / "Daftar dengan ChainlyID"** di samping login email.
-- Alur otorisasi berbrand Chainly navy/gold — *"ChainlyID — Satu akun untuk semua
+### SSO ChainlySSO (Simulasi Demo)
+- Tombol **"Masuk dengan ChainlySSO" / "Daftar dengan ChainlySSO"** di samping login email.
+- Alur otorisasi berbrand Chainly navy/gold — *"ChainlySSO — Satu akun untuk semua
   aplikasi Chainly"* — mensimulasikan OAuth2/OIDC **authorization code flow dengan
-  PKCE (S256) dan state**: email/kata sandi ChainlyID (demo `chainly@chainly.id` /
-  `chainly-demo`, atau daftar ChainlyID baru) → **layar persetujuan** (scope profil,
+  PKCE (S256) dan state**: email/kata sandi ChainlySSO (demo `chainly@chainly.id` /
+  `chainly-demo`, atau daftar ChainlySSO baru) → **layar persetujuan** (scope profil,
   email, poin BelajarKu; Izinkan/Batal) → redirect kembali dengan code yang ditukar di
   `/sso/token` menjadi **JWT id_token/access_token** bertanda tangan
   (`client_id: belajarku`).
-- Login SSO pertama **membuat akun BelajarKu otomatis** yang terhubung ke ChainlyID
-  (badge "Terhubung dengan ChainlyID"); pengguna lama langsung masuk. Kata sandi salah
+- Login SSO pertama **membuat akun BelajarKu otomatis** yang terhubung ke ChainlySSO
+  (badge "Terhubung dengan ChainlySSO"); pengguna lama langsung masuk. Kata sandi salah
   ditolak; membatalkan persetujuan kembali ke login dengan pesan.
-- Profil/Keamanan menampilkan ChainlyID terhubung, aplikasi terhubung (BelajarKu,
+- Profil/Keamanan menampilkan ChainlySSO terhubung, aplikasi terhubung (BelajarKu,
   Chainly SuperApp, ChainlyVerify), dan cabut koneksi. Keluar dari BelajarKu hanya
-  mengakhiri sesi lokal; sesi ChainlyID bisa diakhiri terpisah.
+  mengakhiri sesi lokal; sesi ChainlySSO bisa diakhiri terpisah.
 - *Simulasi SSO demo yang di-host server ini — bukan IdP eksternal sungguhan.*
 
 ### Mentor

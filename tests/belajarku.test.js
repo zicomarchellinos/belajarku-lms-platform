@@ -467,7 +467,7 @@ async function ssoConsent(jar, decision = 'allow') {
   return { consent, verifier, state };
 }
 
-test('ChainlyID SSO: authorize page, wrong password, consent cancel, PKCE/state', async () => {
+test('ChainlySSO SSO: authorize page, wrong password, consent cancel, PKCE/state', async () => {
   const { verifier, challenge, state } = pkce();
   const page = await fetch(`${base}/sso/authorize?client_id=belajarku&redirect_uri=/sso/callback` +
     `&response_type=code&scope=openid%20profile%20email%20points&state=${state}` +
@@ -502,7 +502,7 @@ test('ChainlyID SSO: authorize page, wrong password, consent cancel, PKCE/state'
   assert.ok(cancel.data.redirectUrl.includes(`state=${cancelState}`));
 });
 
-test('ChainlyID SSO end-to-end: code -> JWT -> auto-provision -> returning -> revoke', async () => {
+test('ChainlySSO SSO end-to-end: code -> JWT -> auto-provision -> returning -> revoke', async () => {
   const { consent, verifier, state } = await ssoConsent('chainly', 'allow');
   assert.equal(consent.status, 200);
   const url = new URL(consent.data.redirectUrl, base);
@@ -571,7 +571,7 @@ test('ChainlyID SSO end-to-end: code -> JWT -> auto-provision -> returning -> re
   assert.equal(afterRevoke.data.linked, null);
 });
 
-test('ChainlyID register new identity then SSO provision', async () => {
+test('ChainlySSO register new identity then SSO provision', async () => {
   const reg = await req('POST', '/sso/register', { jar: 'chainly2', body: {
     name: 'Laras Ayu', email: 'laras@chainly.id', password: 'chainly-laras',
   } });
@@ -602,5 +602,5 @@ test('frontend shell is served (Moodle-style layout markers)', async () => {
   assert.match(js, /courseOverview|Course overview/);
   assert.match(js, /Skor|yourScore/);
   assert.match(js, /pointsWallet|Poin & Voucher/);
-  assert.match(js, /loginChainly|ChainlyID/);
+  assert.match(js, /loginChainly|ChainlySSO/);
 });
